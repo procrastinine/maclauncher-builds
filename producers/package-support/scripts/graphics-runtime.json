@@ -97,6 +97,13 @@
         "repository": "/repository"
       }
     },
+    "minhook": {
+      "path": "src/external/minhook",
+      "pin": {
+        "file": "src/modules/crossover/temporal/dxmt/minhook.json",
+        "repository": "/repository"
+      }
+    },
     "xess": {
       "path": "src/external/xess",
       "pin": {
@@ -591,7 +598,11 @@
             "{input:llvm-mingw}",
             "{output}",
             "--arch",
-            "{wineArch}"
+            "{wineArch}",
+            "--streamline",
+            "{source:streamline}",
+            "--minhook",
+            "{source:minhook}"
           ]
         }
       ]

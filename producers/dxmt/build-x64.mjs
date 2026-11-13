@@ -37,7 +37,7 @@ export async function prepare({work}) {
 export function compile({prepared}) {
   const compiled = path.join(prepared.work, 'bridge');
   run(process.execPath, [bridge, prepared.source, path.join(prepared.vendor, 'wine'),
-    prepared.tools, compiled, '--arch', 'x64']);
+    prepared.tools, compiled, '--arch', 'x64', '--renderer-only']);
   return {compiled};
 }
 

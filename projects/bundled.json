@@ -310,6 +310,15 @@
         }
       },
       {
+        "id": "minhook",
+        "provider": "github",
+        "url": "https://github.com/TsudaKageyu/minhook",
+        "repository": "TsudaKageyu/minhook",
+        "pin": {
+          "gitlink": "producers/package-support/src/external/minhook"
+        }
+      },
+      {
         "id": "libplacebo-scene",
         "repository": "haasn/libplacebo",
         "provider": "github",
@@ -528,6 +537,7 @@
         "producers/package-support/src/external/macfx-reshade-shaders",
         "producers/package-support/src/external/macfx-reshade/deps/spirv",
         "producers/package-support/src/external/macfx-vkd3d",
+        "producers/package-support/src/external/minhook",
         "producers/package-support/src/external/sdl-headers",
         "producers/package-support/src/external/sgsr2",
         "producers/package-support/src/external/spirv-cross",
