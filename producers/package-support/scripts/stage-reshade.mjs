@@ -29,8 +29,8 @@ const build = path.resolve(source, args[0] && !args[0].startsWith("--") ? args.s
 const options = {};
 while (args.length) {
   const key = args.shift(), value = args.shift();
-  if (!["--version", "--arch", "--output", "--declaration", "--source-root", "--owned-source", "--spirv-cross-source", "--isf", "--xess-host", "--fsr", "--fsr4", "--fsr4-source", "--asr", "--asr-source", "--sgsr2", "--sgsr2-source", "--fsr3-generation", "--anr-generation", "--godot", "--streamline", "--dxmt", "--winevulkan", "--xess", "--retroarch", "--libplacebo", "--neural"].includes(key) || !value || value.startsWith("--") || options[key])
-    throw new Error("Usage: node scripts/stage-reshade.mjs <source> [build] [--owned-source <source>] [--spirv-cross-source <checkout>] [--isf <payload>] [--xess-host <payload>] [--fsr <payload>] [--fsr4 <payload>] [--fsr4-source <checkout>] [--asr <payload>] [--asr-source <checkout>] [--sgsr2 <payload>] [--sgsr2-source <checkout>] [--fsr3-generation <payload>] [--anr-generation <payload>] [--godot <payload>] [--streamline <payload>] [--dxmt <payload>] [--winevulkan <complete module payload>] [--xess <payload>] [--retroarch <payload>] [--libplacebo <payload>] [--neural <payload>]");
+  if (!["--version", "--arch", "--output", "--declaration", "--source-root", "--owned-source", "--spirv-cross-source", "--isf", "--xess-host", "--fsr", "--fsr4", "--fsr4-source", "--asr", "--asr-source", "--sgsr2", "--sgsr2-source", "--fsr3-generation", "--anr-generation", "--godot", "--dxmt", "--winevulkan", "--xess", "--retroarch", "--libplacebo", "--neural"].includes(key) || !value || value.startsWith("--") || options[key])
+    throw new Error("Usage: node scripts/stage-reshade.mjs <source> [build] [--owned-source <source>] [--spirv-cross-source <checkout>] [--isf <payload>] [--xess-host <payload>] [--fsr <payload>] [--fsr4 <payload>] [--fsr4-source <checkout>] [--asr <payload>] [--asr-source <checkout>] [--sgsr2 <payload>] [--sgsr2-source <checkout>] [--fsr3-generation <payload>] [--anr-generation <payload>] [--godot <payload>] [--dxmt <payload>] [--winevulkan <complete module payload>] [--xess <payload>] [--retroarch <payload>] [--libplacebo <payload>] [--neural <payload>]");
   options[key] = ["--version","--arch"].includes(key) ? value : path.resolve(value);
 }
 const upstreamRoot=options["--source-root"]||path.resolve(import.meta.dirname,"..");
@@ -203,7 +203,6 @@ if(options["--retroarch"]) {
   }
 }
 const temporalInputs = new Map();
-const temporalExecutionArchitectures = new Map();
 if(options["--fsr4-source"]&&!options["--fsr4"])throw Error("An FSR 4 source checkout requires its provider payload.");
 if(options["--anr-generation"]){
   const directory=options["--anr-generation"],descriptor=JSON.parse(fs.readFileSync(path.join(directory,"provider.json"),"utf8"));
@@ -274,16 +273,11 @@ for(const name of ["asr","sgsr2"]){
   features.graphics.temporalProviderRegistryAPI=1;
 }
 const snapshotProviders=new Set();
-for (const name of ["godot", "streamline", "dxmt"]) {
+for (const name of ["godot", "dxmt"]) {
   const directory = options["--" + name];
   if (!directory) continue;
   const metadata = JSON.parse(fs.readFileSync(path.join(directory, name === "dxmt" ? "camera-bridge.json" : "provider.json")));
-  if(name === "streamline" && metadata.cameraBridge){
-    if(metadata.cameraBridge.architecture!=="x86_64")throw Error("Unsupported temporal camera host architecture");
-    temporalExecutionArchitectures.set("temporal/streamline/"+metadata.cameraBridge.unix,metadata.cameraBridge.architecture);
-  }
   const selected = name === "godot" ? ["libmaclauncher-godot-camera.dylib", "provider.json", "autoload.gd", "camera-effect.gd"]
-    : name === "streamline" ? ["sl.interposer.dll", "provider.json", ...(metadata.profiles||[]).map(row=>path.posix.join(row.directory,row.library)), ...(metadata.cameraBridge?[metadata.cameraBridge.windows,metadata.cameraBridge.unix]:[])]
     : [...Object.keys(metadata.files).filter(name=>name!=="source.tar.gz"), "camera-bridge.json"];
   if (name === "godot" ? metadata.abi !== 1 || metadata.complete !== true : metadata.schema !== 1)
     throw new Error("Unsupported camera bridge metadata.");
@@ -319,7 +313,7 @@ for (const [relative, file] of temporalInputs) {
  nativeFiles.push(relative);nativePaths.set(relative,file);
  const floors=[...execFileSync("xcrun",["vtool","-show-build",file],{encoding:"utf8"}).matchAll(/minos\s+(\d+(?:\.\d+)+)/g)].map(match=>match[1]);
  // DXMT runs in its separate Intel host; it is not loaded into the launcher.
- if(!relative.startsWith("temporal/dxmt/")&&!temporalExecutionArchitectures.has(relative))optionalLoad.set(relative,{architectures,minimumMacOS:["13.0",...floors].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).at(-1)});
+ if(!relative.startsWith("temporal/dxmt/"))optionalLoad.set(relative,{architectures,minimumMacOS:["13.0",...floors].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).at(-1)});
 }
 const nativeArchitectures = new Map();
 for (const file of nativeFiles) {
@@ -401,7 +395,7 @@ fs.mkdirSync(destination, { recursive: true });
 for (const directory of ["include", "effects"]) fs.mkdirSync(path.join(destination, directory), { recursive: true });
 addLicenses(destination,"ReShade",source);
 if(options["--xess-host"]){addLicenses(destination,"Intel-XeSS",xessSource);addLicense(destination,"Intel-XeSS headers",path.join(xessSource,"inc/MIT.txt"));addLicense(destination,"Intel-XeSS dependencies",path.join(xessSource,"third-party-programs.txt"));}
-for(const option of ["--godot","--streamline","--dxmt","--winevulkan"])if(options[option])includeLicenses(destination,`${options[option]}/licenses`);
+for(const option of ["--godot","--dxmt","--winevulkan"])if(options[option])includeLicenses(destination,`${options[option]}/licenses`);
 addLicenses(destination,"native filters",path.resolve(import.meta.dirname,"../src/modules/shared/reshade/native"));
 addLicense(destination,"MacShade",path.resolve(import.meta.dirname,"../src/modules/shared/reshade/native/licenses/macshade-BSD.txt"),"MacShade-BSD-3-Clause");
 addLicense(destination,"MetalDuck",path.resolve(import.meta.dirname,"../src/modules/shared/reshade/native/licenses/metalduck-MIT.txt"),"MetalDuck-MIT");
@@ -420,7 +414,7 @@ for (const [relative, input] of inputs) {
     throw Error("A WineVulkan module input changed while staging: "+relative);
   files.push({ path: relative, sha256: digest(fs.readFileSync(output)), size: fs.statSync(output).size,
     mode: executable ? 0o755 : 0o644, ...(externalModule?wineVulkan.componentMetadata.get(relative):executable ? { architectures: nativeArchitectures.get(relative),
-      ...(relative.startsWith("temporal/dxmt/") ? { executionArchitecture: "x86_64" } : temporalExecutionArchitectures.has(relative) ? { executionArchitecture: temporalExecutionArchitectures.get(relative) } : {}),
+      ...(relative.startsWith("temporal/dxmt/") ? { executionArchitecture: "x86_64" } : {}),
       ...(optionalLoad.has(relative)?{optionalLoad:{...optionalLoad.get(relative),architectures:nativeArchitectures.get(relative)}}:{}) } : {}) });
 }
 if(wineVulkan)for(const [relative,bytes]of wineVulkan.generated){
