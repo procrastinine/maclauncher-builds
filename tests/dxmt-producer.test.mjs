@@ -93,7 +93,7 @@ test('the declared DXMT builds keep separate arm64 SDK and x64 publisher inputs'
 test('the Wine window adapter retains both original call tables and appends one matching operation',t=>{
  const source=path.resolve(import.meta.dirname,'../producers/package-support/src/external/dxmt-camera');
  if(!fs.existsSync(path.join(source,'src/winemetal/unix/winemetal_unix.c')))return t.skip('Optional DXMT source is not initialized.');
- const root=temporary(t),files=['src/winemetal/winemetal.h','src/winemetal/winemetal_thunks.h','src/winemetal/winemetal_thunks.c','src/winemetal/unix/winemetal_unix.c','src/d3d11/d3d11_swapchain.cpp','src/d3d12/d3d12_swapchain.cpp'];
+ const root=temporary(t),files=['src/winemetal/winemetal.h','src/winemetal/winemetal_thunks.h','src/winemetal/winemetal_thunks.c','src/winemetal/unix/winemetal_unix.c','src/d3d11/d3d11_swapchain.cpp','src/d3d12/d3d12_swapchain.cpp','src/dxmt/dxmt_presenter.cpp'];
  for(const file of files){const target=path.join(root,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(source,file),target);}
  const unix=path.join(root,'src/winemetal/unix/winemetal_unix.c'),before=fs.readFileSync(unix,'utf8');
  const tables=text=>[...text.matchAll(/const void \*__wine_unix_call(?:_wow64)?_funcs\[\] = \{([\s\S]+?)\};/g)].map(match=>match[1].split(',').map(s=>s.trim()).filter(Boolean));
@@ -104,5 +104,8 @@ test('the Wine window adapter retains both original call tables and appends one 
  assert.ok(after.includes('objc_getClass("WineWindow")'));assert.ok(after.includes('pfn_release_win_data(win_data)'));
  assert.ok(after.includes('dispatch_async(dispatch_get_main_queue()'));assert.ok(!after.includes('dispatch_sync(dispatch_get_main_queue(), ^{ DXMTPlace'));
  for(const api of ['d3d11','d3d12'])assert.ok(fs.readFileSync(path.join(root,'src',api,api+'_swapchain.cpp'),'utf8').includes('UpdateMetalViewPlacement((intptr_t)hWnd, native_view_.handle)'));
+ const presenter=fs.readFileSync(path.join(root,'src/dxmt/dxmt_presenter.cpp'),'utf8');
+ assert.match(presenter,/source_format_ = format;/);
+ assert.match(presenter,/layer_format == WMTPixelFormatRGB10A2Unorm \? WMTPixelFormatBGR10A2Unorm : layer_format/);
  assert.throws(()=>applyWindowOverlay(root),/source anchor changed/);
 });
