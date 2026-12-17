@@ -2457,9 +2457,40 @@
       {
         "version": "MCLv13",
         "label": "AnyPS5 MCLv13"
+      },
+      {
+        "version": "MCLv14",
+        "label": "AnyPS5 MCLv14"
       }
     ],
     "build": [
+      {
+        "version": "MCLv14",
+        "architectures": [
+          "x64"
+        ],
+        "command": "tools/build-anyps5.mjs",
+        "submodules": [
+          "sources/anyps5",
+          "sources/anyps5-nghttp2"
+        ],
+        "recursiveSubmodules": true,
+        "tools": [
+          "cmake",
+          "ninja",
+          "pkgconf"
+        ],
+        "archives": [
+          {
+            "file": "producers/anyps5/dependencies.json",
+            "pointer": "/artifacts/0"
+          },
+          {
+            "file": "producers/anyps5/dependencies.json",
+            "pointer": "/artifacts/2"
+          }
+        ]
+      },
       {
         "version": "MCLv13",
         "architectures": [
