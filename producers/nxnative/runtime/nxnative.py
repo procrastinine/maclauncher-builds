@@ -315,7 +315,8 @@ def prepare(args):
     def prepare_host(_repo, destination, host_env, _logs, game):
         nonlocal host
         host = ROOT / 'bin/nxnative-host'
-        host_env['NXNATIVE_PROFILE'] = str(write_profile(profiles / (game.id + '.tsv'), programs_of(game)))
+        host_env['NXNATIVE_PROFILE'] = str(game.table('game.tsv'))   # the upstream profile, which MacLauncher's game settings read
+        host_env['DM_NXNATIVE_PROFILE'] = str(write_profile(profiles / (game.id + '.tsv'), programs_of(game)))
         cache = os.environ.get('NXNATIVE_UPSTREAM_HOST_CACHE')
         if cache and (not host.is_file() or tools.get('nativeSourceRevision') != snapshot['revision']):
             try:
@@ -323,7 +324,7 @@ def prepare(args):
                 for tool in ('clang', 'make'): subprocess.run(['/usr/bin/xcrun', '--find', tool], capture_output=True, check=True)
                 built = Path(cache) / snapshot['revision'] / game.id / 'dmhost'
                 built.parent.mkdir(parents=True, exist_ok=True)
-                upstream_env = dict(host_env); upstream_env.pop('NXNATIVE_PROFILE', None)
+                upstream_env = dict(host_env); upstream_env.pop('DM_NXNATIVE_PROFILE', None)
                 upstream_env['PATH'] = os.pathsep.join(part for part in upstream_env['PATH'].split(os.pathsep) if Path(part) != ROOT / 'bin')
                 host = upstream_host(_repo, built, upstream_env, _logs, game)
                 return host
@@ -346,11 +347,11 @@ def prepare(args):
             profile = write_profile(profiles / (game.id + '.tsv'), programs_of(game))
             if index is None: base['profile'] = profile
         else: profile = base['profile']
-        bound.arguments['env']['NXNATIVE_PROFILE'] = str(profile)   # the pipeline prebuild inside mac_run starts the host with this environment
+        bound.arguments['env'].update(NXNATIVE_PROFILE=str(game.table('game.tsv')), DM_NXNATIVE_PROFILE=str(profile))   # the pipeline prebuild inside mac_run starts the host with this environment
         parts = bound.arguments['parts'] if bound.arguments['parts'] is not None else {}
         bound.arguments['parts'] = parts
         command = original_run(*bound.args, **bound.kwargs)
-        parts['env']['NXNATIVE_PROFILE'] = profile
+        parts['env'].update(NXNATIVE_PROFILE=game.table('game.tsv'), DM_NXNATIVE_PROFILE=profile)
         if index is not None: return command
         facts = {key: metadata.get(key) for key in ('format', 'titleId', 'versions', 'selectedUpdate', 'keyRequirement', 'generation')}
         facts['keyRequirement'] = 'none' if keyless else 'encrypted' if metadata.get('encrypted') else 'unknown'

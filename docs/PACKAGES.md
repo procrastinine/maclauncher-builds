@@ -13,7 +13,7 @@ Some producers have their own reference page:
 - [FNA, OpenGMK, npengine and Impacto](NATIVE_ENGINES.md): source recipes, native dependencies and runtime profiles.
 - [AnyPS5](ANYPS5.md): the PS5 executable converter and the x86-64 macOS system libraries that converted games run with.
 - [mpv decoded-frame runtime](MPV.md): the native libmpv host that passes decoded video frames to MacLauncher's graphics presenter.
-- [nxnative native tools](NXNATIVE.md): the native host, package extractor and shader tools for nxnative.
+- [nxnative native tools](NXNATIVE.md): the native host, Metal tool entry point and launcher adapters for nxnative.
 - [MKXP-Z](MKXPZ.md): source-built filename normalization and its engine dependencies.
 - [Prosper](PROSPER.md): the Intel PS5 runtime and its source recipe.
 - [ReMinori](REMINORI.md): engine, movie bridge and dependency notices.
@@ -83,7 +83,7 @@ The internal `android-art-image-extractor` input package compiles AIM’s origin
 | [MKXP-Z](https://github.com/mkxp-z/mkxp-z) | `mkxpz` | macOS filename normalization for Apple Silicon |
 | [mpv decoded-frame host](MPV.md) | `mpv` | GPU video frames, audio timing and shared presentation |
 | [libnpengine](https://github.com/FGRE/libnpengine) | `npengine` | Script compiler, choice handling and native media runner |
-| [nxnative native tools](NXNATIVE.md) | `nxnative-tools` | ARM64 native host, package extraction, shader tools and launcher adapters; the upstream nxnative scripts are not included |
+| [nxnative native tools](NXNATIVE.md) | `nxnative-tools` | ARM64 native host for every game profile, Metal tool entry point and launcher adapters; the upstream nxnative scripts and committed tool executables are not included |
 | [ONScripter-EN](https://github.com/Galladite27/ONScripter-EN) | `onscripter-en` | Native Cocoa shell and portable SDL/media libraries |
 | [ONScripterYuri](https://github.com/YuriSizuku/OnscripterYuri) | `onsyuri` | Empty-page state reset and portable native libraries |
 | [OpenGMK](https://github.com/OpenGMK/OpenGMK) | `opengmk` | Native AppKit, graphics, audio and extensions |

@@ -4,7 +4,7 @@ Upstream builds one host per game: dm/games/game.py header_one writes that game'
 into game_profile.h as constants. The tools host serves every game, so this generator collects the
 values header_one writes for all profiles of the source and declares them as fields of one table
 (upstream's multi-program form, DM_GAME_MULTI) that the host fills at start from the file
-NXNATIVE_PROFILE names. A value that only some profiles set is tested by the host's preprocessor
+DM_NXNATIVE_PROFILE names. A value that only some profiles set is tested by the host's preprocessor
 (#ifdef DM_GAME_<key>); those tests become run-time tests of NXNATIVE_HAS_<key>.
 
 usage: profile.py <source root> <output directory>
@@ -78,7 +78,7 @@ def header(keys):
         name = spec['field']
         fields.append({'s': f'const char *{name};', 'u': f'uint64_t {name};', 'i': f'int {name};'}.get(spec['kind']) or f'const char *{name}[{spec["capacity"]}];')
         if spec['optional']: fields.append(f'int has_{name};')
-    lines = ['// Generated from the nxnative game profiles: the host fills dm_games from NXNATIVE_PROFILE at start', '#pragma once',
+    lines = ['// Generated from the nxnative game profiles: the host fills dm_games from DM_NXNATIVE_PROFILE at start', '#pragma once',
              '#include <stddef.h>', '#include <stdint.h>', '#define DM_GAME_MULTI 1', f'#define NXNATIVE_PROGRAMS {PROGRAMS}',
              'typedef struct { ' + ' '.join(fields) + ' } dm_game_t;', 'extern dm_game_t dm_games[NXNATIVE_PROGRAMS];', 'const dm_game_t *dm_game_cur(void);']
     for key, spec in keys.items():

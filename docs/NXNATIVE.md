@@ -1,10 +1,10 @@
 # nxnative native tools
 
-[nxnative](https://github.com/seedds/nxnative) is the runtime that MacLauncher uses for Nintendo Switch games. The `nxnative-tools` package built in this repository holds its native parts: an ARM64 native host, a package extractor, shader translator and compiler tools, Python dependencies at fixed versions, a .NET runtime and the launcher adapters. It requires Apple Silicon and macOS 26 or later, and it contains no Python interpreter or standard library, because MacLauncher provides a compatible CPython in a private environment. MacLauncher's [Nintendo Switch](https://github.com/procrastinine/maclauncher/blob/master/docs/game-types/SWITCH.md) page describes how games use the runtime.
+[nxnative](https://github.com/seedds/nxnative) is the runtime that MacLauncher uses for Nintendo Switch games. The `nxnative-tools` package built in this repository holds its native parts: an ARM64 native host that serves every game profile, the 32-bit ARM translator, Zstandard and glslang tools, Python dependencies at fixed versions, a Metal tool entry point and the launcher adapters. It requires Apple Silicon and macOS 26 or later, and it contains no Python interpreter or standard library, because MacLauncher provides a compatible CPython in a private environment. MacLauncher's [Nintendo Switch](https://github.com/procrastinine/maclauncher/blob/master/docs/game-types/SWITCH.md) page describes how games use the runtime.
 
 ## Upstream source
 
-The upstream nxnative scripts, game profiles and source data are not part of this package. MacLauncher downloads the selected upstream commit separately, or uses a local source directory instead, and the source is passed to the tools as described under [Preparation](#preparation). Each native-tools version records the commit and commit date of the source it was built from, independently of the scripts that MacLauncher selects.
+The upstream nxnative scripts, game profiles, source data and committed tool executables (`nx_extract`, the `dmsh_xlate` shader translator and SPIRV-Cross) are not part of this package. MacLauncher downloads the selected upstream commit separately, or uses a local source directory instead, and the source is passed to the tools as described under [Preparation](#preparation). Each native-tools version records the commit and commit date of the source it was built from in `runtime.json` (`sourceRequirement.nativeSourceRevision`, `nativeSourceCommittedAt`), together with that source's shader chain version.
 
 Earlier self-contained packages, which included source snapshots, were published under the project ID `nxnative`; the current producer publishes only `nxnative-tools`.
 
@@ -25,27 +25,27 @@ MacLauncher passes the selected interpreter and source to the tools in environme
 
 A downloaded source is identified by its exact upstream commit, and a local source directory by its path and content rather than a Git commit. Inspecting program metadata alone does not need a source.
 
-The package's command adapter checks the layout of the selected source and then uses its scripts. It does not check the source's files again, because MacLauncher verifies a downloaded source when it installs it. The adapter copies the source into a writable workspace keyed by the tools version and the source, so the selected source tree is not modified.
+The package's command adapter checks the layout of the selected source, copies it into a writable workspace keyed by the tools version and the source (as APFS clones where the volume supports them), marks the committed tool executables executable and then runs the upstream script for a Mac build. The selected source tree is not modified. The adapter replaces the script's prerequisite check with one that needs no Xcode, `xcodebuild` or Homebrew: the Python modules, the package's Zstandard and glslang tools, a running Apple Metal compiler, the source's shader translator (`--source-sha`) and its SPIRV-Cross. A multi-program application's `programs.tsv` keeps the save and temporary folders that MacLauncher gives the first program.
+
+### Game profiles
+
+Upstream builds one host for each game from the profile constants that `dm/games/game.py` (`header_one`) writes into `game_profile.h`. The package's host serves every game instead. At build time, `overlays/profile.py` collects the values `header_one` writes for every profile of the pinned source and declares them as one table in upstream's multi-program form (`DM_GAME_MULTI`, `dm_games`, `dm_game_cur()`); values only some profiles set get a presence flag, and the host's preprocessor tests of them become run-time tests. `overlays/profile.c`, compiled into the host, fills the table at start from the file that `DM_NXNATIVE_PROFILE` names and stops with an error on an unknown value or a missing required value. `runtime/profile-keys.json` lists the values, their forms and list capacities.
+
+During preparation the adapter writes that file for the game, and for each program of a multi-program application, from the selected source's `header_one`, and passes it to every host start, including the pipeline prebuild and the program table. A source that writes values the host does not know needs native tools built from a source with those values.
 
 ### Shader chain
 
-The native host accepts its own compiled shader-chain format. Before extraction, preparation computes the selected source's shader chain with the fingerprints of the package's tools and rejects an incompatible format. The workspace contains the production inputs that the selected shader-chain tool declares, including the vendored translator lowering sources. The adapter passes the path of the package's SPIRV-Cross explicitly and accepts the upstream toolchain callback arguments.
-
-Compatibility is therefore decided by the actual interfaces and the format version, not by a list of allowed source commits, and a source change that requires a different native format needs native tools that support that format.
-
-The package keeps only the compiled shader translator, with the libraries it needs, and the generated toolchain metadata. The Python tools, profiles and tables come from the upstream source. The upstream font tool generates the Nintendo button fonts from system fonts.
+The host loads only the shader libraries of its own chain version. Before extraction, preparation computes the selected source's chain version with its committed `dmsh_chain.lock`, checks that the source's `dmsh_chain.h` holds it and compares it with the version recorded in `runtime.json`; a different version needs matching native tools. Compatibility is therefore decided by the actual interfaces and the format version, not by a list of allowed source commits. The source's own `own_compilers.py` decides which Metal compiler versions may build the libraries.
 
 ### Metal compilation
 
-A Metal compiler call without an optimization override keeps its output as explicit MSL source objects, which the native loader compiles through the system Metal API. A call that requests `-O1` runs the Apple Metal compiler with the original arguments, including `-fpreserve-invariance`, and produces native AIR and metallib files. Native AIR and source objects cannot be linked together.
-
-The package declares that it needs Apple's Metal toolchain, which is checked before preparation. Apple's compiler files are downloaded separately from Apple and are not part of this package; MacLauncher passes the root of the verified `Metal.xctoolchain` in `MCL_APPLE_METAL_TOOLCHAIN_ROOT`. The adapter keeps the caller's explicit compiler options and SDK selection; when the caller names no SDK, it uses the declared target SDK version. The routes through the system compiler and through source objects remain available.
+Every Metal compile runs Apple's Metal compiler with the arguments the upstream tools give it. The package's `bin/xcrun` comes first on the preparation's `PATH` and serves only the macOS SDK. Without `MCL_APPLE_METAL_TOOLCHAIN_ROOT` it passes each request to the system `xcrun`. MacLauncher sets that variable to the root of a verified `Metal.xctoolchain`, downloaded separately from Apple and not part of this package, when no system compiler is available. `xcrun -f metal` and `-f metallib` then name `libexec/metal` and `libexec/metallib`, which run the toolchain's tools; `--show-sdk-path` names a placeholder that those entry points remove, and a compile without an SDK receives the target SDK version declared in `runtime.json` (`requirements.metalCompiler.targetSDKVersion`). The package checks the compiler before preparation.
 
 ## Producer
 
-This repository includes the native source as the submodule `sources/nxnative`, fixed at an exact commit, and keeps its own recipes and platform adapters in `producers/nxnative`, where `source.json`, `dependencies.json` and `nx-extract.lock.json` select the native inputs. The recipes never modify the submodule checkout, and its source is not included in the runtime release.
+This repository includes the native source as the submodule `sources/nxnative`, fixed at an exact commit, and keeps its own recipes and platform adapters in `producers/nxnative`, where `source.json` and `dependencies.json` select the native inputs. The recipes never modify the submodule checkout, and its source is not included in the runtime release.
 
-Building requires Node 24 or later, the .NET SDK and the macOS SDK declared in `source.json`. Output archives use the standard [package format](PACKAGES.md#package-tools), under the project `nxnative-tools`.
+Building requires Node 24 or later and the macOS SDK declared in `source.json`. The host is built with the source's own Makefile for one registered profile, with the generated profile table ahead of that profile's header on the include path. When the build machine has the Apple Metal toolchain, the host's own shaders are embedded compiled; otherwise the host compiles them at run time, as upstream's `host_msl.py` provides. Output archives use the standard [package format](PACKAGES.md#package-tools), under the project `nxnative-tools`.
 
 | Script | Purpose |
 | --- | --- |
@@ -57,13 +57,13 @@ A refresh requires a new version and leaves earlier packages unchanged. It reuse
 
 ## GitHub build
 
-The shared [Runtime build workflow](../.github/workflows/runtime-build.yml) uses [build-nxnative.mjs](../tools/build-nxnative.mjs) for the ARM64 tools package. Its registry entry selects the upstream source and the exact SPIRV-Cross, glslang and Zstandard sources. CMake and Ninja are declared Homebrew build tools. The recipe downloads .NET SDK 10.0.401 into its own work directory, checks its SHA-256 and requires macOS SDK 27.0. The [SDK declaration](../producers/nxnative/dotnet-sdk.json) also records Microsoft's SHA-512.
+The shared [Runtime build workflow](../.github/workflows/runtime-build.yml) uses [build-nxnative.mjs](../tools/build-nxnative.mjs) for the ARM64 tools package. Its registry entry selects the upstream source and the exact glslang and Zstandard sources. CMake and Ninja are declared Homebrew build tools. The recipe requires macOS SDK 27.0.
 
 ```sh
-node tools/init-runtime-sources.mjs --project nxnative-tools --version MCLv9
+node tools/init-runtime-sources.mjs --project nxnative-tools --version MCLv10
 node tools/build-runtime.mjs --project nxnative-tools --arch arm64 \
-  --version MCLv9 --work /absolute/path/to/new-work \
+  --version MCLv10 --work /absolute/path/to/new-work \
   --output /absolute/path/to/new-output
 ```
 
-The output contains the package declaration and runtime payload. Downloaded build SDKs, the Python interpreter used to prepare the package and upstream source stay outside that payload. [Verifying MacLauncher Builds](../VERIFYING.md) describes archive checks and rebuild comparisons.
+The output contains the package declaration and runtime payload. The Python interpreter used to prepare the package and the upstream source stay outside that payload. [Verifying MacLauncher Builds](../VERIFYING.md) describes archive checks and rebuild comparisons.
