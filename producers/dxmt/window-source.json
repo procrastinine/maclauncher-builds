@@ -1,10 +1,12 @@
 {
   "repository": "https://github.com/dttdrv/mullion",
-  "revision": "d7d99957a8e93fab31ab331bb53f8087e30bf077",
+  "revision": "4a1038d89a1cfbd5277b3aaa80a569d88f96be7b",
   "license": "LGPL-2.1-or-later",
   "files": [
     "src/winemetal/unix/winemetal_unix.c",
+    "src/winemetal/unix/mullion_placement.h",
     "src/mullion/mullion_window.hpp"
   ],
-  "adaptation": "Wine Cocoa window presentation and client placement"
+  "adaptation": "Wine Cocoa window presentation, client placement and emulated display mode scaling",
+  "version": "v0.5.1"
 }

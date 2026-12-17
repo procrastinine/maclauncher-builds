@@ -1,14 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-// Window presentation adapted from dttdrv/mullion d7d99957a8e93fab31ab331bb53f8087e30bf077.
+// Window presentation adapted from dttdrv/mullion v0.5.1 (4a1038d89a1cfbd5277b3aaa80a569d88f96be7b).
 // The original legacy mac-driver path remains available. The added path owns
 // only its layer/view and addresses Wine's existing Cocoa window by its HWND.
 const placement = `struct WMTWindowPlacement {
   uint64_t top_level;
   int32_t x, y, width, height;
   int32_t top_level_width, top_level_height;
-  uint32_t screen_width;
+  int32_t window_width, window_height;
+  uint32_t screen_width, screen_height;
 };
 `;
 const native = `
@@ -29,6 +30,28 @@ const native = `
 @implementation DXMTMetalHost
 @end
 
+// A display mode emulated by Wine scales uniformly into the screen by the larger of the two axis
+// ratios; a borderless window that fills the screen is centred on both axes, and the view never
+// exceeds the window's content.
+static NSRect DXMTPlacementRect(struct WMTWindowPlacement placement, NSSize screen, NSSize content, BOOL flipped) {
+  double scale_x = placement.screen_width / screen.width;
+  double scale_y = placement.screen_height ? placement.screen_height / screen.height : scale_x;
+  double scale = fmax(scale_x, scale_y);
+  if (scale <= 0) scale = 1;
+  BOOL borderless = placement.window_width == placement.top_level_width && placement.window_height == placement.top_level_height;
+  if (borderless && content.width == screen.width && content.height == screen.height && content.width > 0 && content.height > 0 &&
+      placement.top_level_width > 0 && placement.top_level_height > 0)
+    scale = fmax(placement.top_level_width / content.width, placement.top_level_height / content.height);
+  if (content.width > 0) scale = fmax(scale, placement.top_level_width / content.width);
+  if (content.height > 0) scale = fmax(scale, placement.top_level_height / content.height);
+  double width = placement.top_level_width / scale, height = placement.top_level_height / scale;
+  // Wine draws a border as wide below as beside the client area, and the caption and menu above it.
+  double border = (content.width - width) / 2, above = borderless ? (content.height - height) / 2 : content.height - height - border;
+  NSRect area = NSMakeRect(border + placement.x / scale, above + placement.y / scale, placement.width / scale, placement.height / scale);
+  if (!flipped) area.origin.y = content.height - NSMaxY(area);
+  return area;
+}
+
 static BOOL DXMTPlace(DXMTMetalHost *host, struct WMTWindowPlacement placement) {
   if (!placement.screen_width || placement.width <= 0 || placement.height <= 0) return NO;
   for (NSWindow *window in [NSApp windows]) {
@@ -37,13 +60,9 @@ static BOOL DXMTPlace(DXMTMetalHost *host, struct WMTWindowPlacement placement) 
       continue;
     NSView *content = window.contentView;
     NSScreen *screen = NSScreen.screens.firstObject;
-    if (!screen || screen.frame.size.width <= 0) return NO;
-    CGFloat scale = placement.screen_width / screen.frame.size.width;
-    CGFloat border = (content.bounds.size.width - placement.top_level_width / scale) / 2;
-    CGFloat above = content.bounds.size.height - placement.top_level_height / scale - border;
-    NSRect area = NSMakeRect(border + placement.x / scale, above + placement.y / scale,
-                            placement.width / scale, placement.height / scale);
-    if (!content.isFlipped) area.origin.y = content.bounds.size.height - NSMaxY(area);
+    if (!content || !screen || screen.frame.size.width <= 0 || screen.frame.size.height <= 0 ||
+        content.bounds.size.width <= 0 || content.bounds.size.height <= 0) return NO;
+    NSRect area = DXMTPlacementRect(placement, screen.frame.size, content.bounds.size, content.isFlipped);
     if (!host->view) {
       host->view = [[DXMTMetalView alloc] initWithFrame:area];
       host->view.layer = host->layer;
@@ -51,7 +70,7 @@ static BOOL DXMTPlace(DXMTMetalHost *host, struct WMTWindowPlacement placement) 
     }
     if (host->view.superview != content)
       [content addSubview:host->view positioned:NSWindowAbove relativeTo:nil];
-    host->view.frame = area;
+    if (!NSEqualRects(host->view.frame, area)) host->view.frame = area;
     return YES;
   }
   return NO;
@@ -88,13 +107,16 @@ const windows = `
 static struct WMTWindowPlacement DXMTWindowPlacement(intptr_t hwnd) {
   DPI_AWARENESS_CONTEXT awareness = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
   HWND window = (HWND)hwnd, top = GetAncestor(window, GA_ROOT);
-  RECT client = {0}, around = {0};
-  GetClientRect(window, &client); GetClientRect(top, &around);
+  RECT client = {0}, around = {0}, frame = {0};
+  GetClientRect(window, &client); GetClientRect(top, &around); GetWindowRect(top, &frame);
   MapWindowPoints(window, top, (POINT *)&client, 2);
   struct WMTWindowPlacement result = {
     (uint64_t)(uintptr_t)top, client.left, client.top, client.right-client.left, client.bottom-client.top,
-    around.right, around.bottom, (uint32_t)GetSystemMetrics(SM_CXSCREEN)
+    around.right, around.bottom, frame.right-frame.left, frame.bottom-frame.top,
+    (uint32_t)GetSystemMetrics(SM_CXSCREEN), (uint32_t)GetSystemMetrics(SM_CYSCREEN)
   };
+  // A minimized window keeps its last placement.
+  if (IsIconic(top)) result.width = result.height = 0;
   if (awareness) SetThreadDpiAwarenessContext(awareness);
   return result;
 }
@@ -106,7 +128,7 @@ function edit(root, file, before, after) {
 }
 export function applyWindowOverlay(root) {
   const prefix='src/winemetal/';
-  edit(root,prefix+'unix/winemetal_unix.c','#include <dlfcn.h>','#include <dlfcn.h>\n#include <objc/message.h>\n#include <string.h>');
+  edit(root,prefix+'unix/winemetal_unix.c','#include <dlfcn.h>','#include <dlfcn.h>\n#include <math.h>\n#include <objc/message.h>\n#include <string.h>');
   edit(root,prefix+'winemetal.h','WINEMETAL_API obj_handle_t CreateMetalViewFromHWND',placement+'\nWINEMETAL_API void UpdateMetalViewPlacement(intptr_t hwnd, obj_handle_t view);\n\nWINEMETAL_API obj_handle_t CreateMetalViewFromHWND');
   edit(root,prefix+'winemetal_thunks.h','struct unixcall_create_metal_view_from_hwnd {','struct unixcall_update_metal_view_placement {\n  obj_handle_t view;\n  struct WMTWindowPlacement placement;\n};\n\nstruct unixcall_create_metal_view_from_hwnd {\n  struct WMTWindowPlacement placement;');
   edit(root,prefix+'winemetal_thunks.h','struct unixcall_enumerate {',`#include <stddef.h>
@@ -115,10 +137,10 @@ export function applyWindowOverlay(root) {
 #else
 #define DXMT_WINDOW_ASSERT(condition) _Static_assert(condition, #condition)
 #endif
-DXMT_WINDOW_ASSERT(sizeof(struct WMTWindowPlacement) == 40);
-DXMT_WINDOW_ASSERT(sizeof(struct unixcall_update_metal_view_placement) == 48);
-DXMT_WINDOW_ASSERT(offsetof(struct unixcall_create_metal_view_from_hwnd, hwnd) == 40);
-DXMT_WINDOW_ASSERT(sizeof(struct unixcall_create_metal_view_from_hwnd) == 72);
+DXMT_WINDOW_ASSERT(sizeof(struct WMTWindowPlacement) == 48);
+DXMT_WINDOW_ASSERT(sizeof(struct unixcall_update_metal_view_placement) == 56);
+DXMT_WINDOW_ASSERT(offsetof(struct unixcall_create_metal_view_from_hwnd, hwnd) == 48);
+DXMT_WINDOW_ASSERT(sizeof(struct unixcall_create_metal_view_from_hwnd) == 80);
 #undef DXMT_WINDOW_ASSERT
 
 struct unixcall_enumerate {`);
