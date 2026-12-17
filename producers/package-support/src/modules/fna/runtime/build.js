@@ -12,7 +12,7 @@ const sdl3 = require("../../../../../dependencies/sdl3.json");
 const archives = require("./archives.json");
 const { throwIfAborted } = require('../../../../../../lib/abort.cjs');
 
-const PROFILE = "26.10-MCLv1";
+const PROFILE = "26.12-MCLv1";
 const FNA_REVISION = upstreamRevision("fna", "fna");
 const FNA3D_REVISION = upstreamRevision("fna", "fna3d");
 const DOTNET_VERSION = "8.0.32";
@@ -53,6 +53,17 @@ function frameworkResources(root) {
   });
   if (!resources.length) throw new Error("Invalid FNA embedded resource inventory.");
   return resources;
+}
+// Release versions as each pinned source declares them.
+function sourceVersions(root) {
+  const declared = (file, pattern) => {
+    const match = pattern.exec(fs.readFileSync(path.join(root, file), "utf8"));
+    if (!match) throw new Error("Pinned source " + file + " has no version declaration.");
+    return match[1];
+  };
+  const header = (file, prefix) => ["MAJOR", "MINOR"].map(part => declared(file, new RegExp("#define " + prefix + "_" + part + "_VERSION\\s+(\\d+)"))).join(".");
+  return { framework: declared("src/Properties/AssemblyInfo.cs", /\[assembly: AssemblyVersion\("(\d+(?:\.\d+){1,3})"\)\]/),
+    fna3d: header("lib/FNA3D/include/FNA3D.h", "FNA3D"), faudio: header("lib/FAudio/include/FAudio.h", "FAUDIO") };
 }
 function applyOpenGLPolicy(root) {
   const file = path.join(root, "lib", "FNA3D", "src", "FNA3D_Driver_OpenGL.c");
@@ -240,10 +251,11 @@ function describeRuntime({ unpacked, temporary, framework, fna3dRoot, faudioRoot
     addLicense(unpacked, "FNA3D stb_image_write", path.join(__dirname, "licenses/LICENSE-FNA3D-stb-image-write.txt"));
     addLicense(unpacked, "FAudio stb", path.join(__dirname, "licenses/LICENSE-FAudio-stb.txt"));
     addLicense(unpacked, "FAudio stb_vorbis", path.join(__dirname, "licenses/LICENSE-FAudio-stb-vorbis.txt"));
-    fs.writeFileSync(path.join(unpacked, "fna-runtime.json"), JSON.stringify({ profile: PROFILE, frameworkVersion: "26.10.0.0",
+    const versions = sourceVersions(framework);
+    fs.writeFileSync(path.join(unpacked, "fna-runtime.json"), JSON.stringify({ profile: PROFILE, frameworkVersion: versions.framework,
       dotnetVersion: DOTNET_VERSION, upstreamRevision: FNA_REVISION, architecture: "arm64",
       capabilities: CAPABILITIES,
-      nativeVersions: { sdl: "3.4.18", fna3d: "26.10", faudio: "26.10" },
+      nativeVersions: { sdl: "3.4.18", fna3d: versions.fna3d, faudio: versions.faudio },
       nativeSources: { fna3d: { revision: FNA3D_REVISION } },
       embeddedResources: embeddedResources.map(resource => ({ name: resource.name, sha256: Native.hashFile(resource.file) })),
       videoSupport: false, files: Object.fromEntries([...new Set(files)].map(file => [file, Native.hashFile(path.join(unpacked, file))])) }, null, 2));
@@ -252,4 +264,4 @@ function describeRuntime({ unpacked, temporary, framework, fna3dRoot, faudioRoot
 
 
 module.exports = { PROFILE, FNA_REVISION, FNA3D_REVISION, DOTNET_VERSION, PACKAGES, compileRuntime, describeRuntime,
-  __test: { applyNativeIdentity, applyGameIdentity, frameworkFiles, frameworkResources, applyOpenGLPolicy, stageAbiSource, resolveBuildTool, writeCompilerResponse, runtimeConfig, hostDependencies, CAPABILITIES } };
+  __test: { sourceVersions, applyNativeIdentity, applyGameIdentity, frameworkFiles, frameworkResources, applyOpenGLPolicy, stageAbiSource, resolveBuildTool, writeCompilerResponse, runtimeConfig, hostDependencies, CAPABILITIES } };
