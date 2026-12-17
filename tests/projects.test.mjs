@@ -14,7 +14,7 @@ test('project registry covers every selected package and excludes direct upstrea
  const registry=readProjects(root),ids=new Set(registry.projects.map(value=>value.id));
  const catalogs=fs.readdirSync(path.join(root,'catalogs')).filter(name=>name.endsWith('.json')&&name!=='index.json');
  for(const file of catalogs)assert.ok(ids.has(file.slice(0,-5)),file+' has no registered producer');
- const mpv=resolveProject('mpv',root);assert.equal(mpv.delivery,'downloadable');assert.equal(mpv.producer.sourceDirectory,'producers/mpv-render/v7');assert.equal(mpv.upstreams[0].revision,'41f6a645068483470267271e1d09966ca3b9f413');
+ const mpv=resolveProject('mpv',root);assert.equal(mpv.delivery,'downloadable');assert.equal(mpv.producer.sourceDirectory,'producers/mpv-render/v7');assert.equal(mpv.upstreams[0].revision,'b0841e8c4d156b8403dc1876c4cbd9011eb583f3');
  assert.ok(mpv.packageProfiles.some(value=>value.version===mpv.build.version));
  for(const file of catalogs){const project=file.slice(0,-5),value=JSON.parse(fs.readFileSync(path.join(root,'catalogs',file)));validateCatalog(value,{project,repository:registry.repository,allowEmpty:Array.isArray(value.packages)&&value.packages.length===0});}
  for(const id of ['nwjs','renpy'])assert.throws(()=>resolveProject(id,root),/Unknown/);

@@ -1,7 +1,10 @@
 diff --git a/video/out/vo_libmpv.c b/video/out/vo_libmpv.c
 --- a/video/out/vo_libmpv.c
 +++ b/video/out/vo_libmpv.c
-@@ -465,3 +465,29 @@ int mpv_render_context_get_info(mpv_render_context *ctx,
+@@ -462,6 +462,32 @@ int mpv_render_context_get_info(mpv_render_context *ctx,
+     mp_mutex_lock(&ctx->lock);
+ 
+     switch (param.type) {
 +    case 0x4d4c0001: {
 +        // Additive MacLauncher render-source metadata. The caller supplies a
 +        // bounded versioned record; upstream frame ownership stays unchanged.
