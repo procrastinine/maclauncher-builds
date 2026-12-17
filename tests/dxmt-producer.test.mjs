@@ -9,6 +9,7 @@ import {buildRecord} from '../lib/projects.mjs';
 import {applyWindowOverlay} from '../producers/dxmt/window-overlay.mjs';
 import {applyCompatibilityOverlay} from '../producers/dxmt/compatibility-overlay.mjs';
 import {applyStreamlineCapture} from '../producers/dxmt/streamline-capture.mjs';
+import {applyNvidiaIdentityOverlay,nvidiaDriverIdentity} from '../producers/dxmt/nvidia-identity-overlay.mjs';
 const dxmtSource=path.resolve(import.meta.dirname,'../producers/dxmt/source');
 const temporary=t=>{const root=fs.mkdtempSync(path.join(os.tmpdir(),'dxmt-producer-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));return root;};
 
@@ -167,4 +168,30 @@ test('the Streamline capture compiles for x64 code only and joins the NGX librar
  assert.match(fs.readFileSync(path.join(root,'src/nvngx/minhook-hde64.c'),'utf8'),/^#if defined\(__x86_64__\)\n#include "\.\.\/\.\.\/minhook\/src\/hde\/hde64\.c"\n#endif\n$/);
  assert.ok(fs.existsSync(path.join(root,'streamline/include/sl.h'))&&fs.existsSync(path.join(root,'include/image-budget.hpp')));
  assert.throws(()=>applyStreamlineCapture(root,{streamline,minhook,owned,shared}),/NGX build source anchor changed/);
+});
+
+test('NVEXT reports one NVIDIA release driver through NvAPI, DXGI and the display driver keys',t=>{
+ if(!fs.existsSync(path.join(dxmtSource,'src/nvapi/nvapi.cpp')))return t.skip('Optional DXMT source is not initialized.');
+ const root=temporary(t);
+ for(const file of ['src/dxgi/dxgi_interfaces.h','src/dxgi/dxgi.cpp','src/dxgi/dxgi_factory.cpp','src/dxgi/dxgi_adapter.cpp','src/nvapi/nvapi.cpp']){
+  const target=path.join(root,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(dxmtSource,file),target);}
+ fs.mkdirSync(path.join(root,'include'));
+ const identity=applyNvidiaIdentityOverlay(root),read=file=>fs.readFileSync(path.join(root,file),'utf8');
+ assert.equal(nvidiaDriverIdentity({release:'560.94',branch:'r560_00'}).windows,'32.0.15.6094');
+ // Unreal Engine's NVIDIA conversion of the registry version: the last six characters without the dot, then NNN.NN.
+ const unified=version=>{const digits=version.slice(-6).replace('.','');return digits.slice(0,3)+'.'+digits.slice(3);};
+ assert.equal(unified(identity.windows),identity.release);assert.equal(identity.nvapi,Number(identity.release.replace('.','')));
+ const header=read('include/dxmt_nvidia_identity.h'),[a,b,c,d]=identity.parts;
+ assert.match(header,new RegExp('nvapi_driver_version = '+identity.nvapi+';'));
+ assert.ok(header.includes('driver_version[] = L"'+identity.windows+'";'));
+ assert.ok(header.includes(`umd_version = (${a}ull << 48) | (${b}ull << 32) | (${c}ull << 16) | ${d}ull;`));
+ const nvapi=read('src/nvapi/nvapi.cpp');
+ assert.doesNotMatch(nvapi,/99999|r\{\}_000/);assert.equal(nvapi.split('nvidia_identity::nvapi_driver_version').length,3);
+ assert.match(read('src/dxgi/dxgi_adapter.cpp'),/QuadPart = g_extension_enabled == VendorExtension::Nvidia \? nvidia_identity::umd_version : ~0ull;/);
+ assert.match(read('src/dxgi/dxgi_factory.cpp'),/try \{\n#ifdef _WIN32\n    if \(g_extension_enabled == VendorExtension::Nvidia\)\n      RecordNvidiaDriverIdentity\(true\);/);
+ const dxgi=read('src/dxgi/dxgi.cpp');
+ assert.match(dxgi,/RegDeleteValueW\(key3, name2\);\n    RecordNvidiaDriverIdentity\(false\);/);
+ assert.ok(dxgi.includes('L"SYSTEM\\\\CurrentControlSet\\\\Control\\\\Class\\\\{4d36e968-e325-11ce-bfc1-08002be10318}"'));
+ assert.ok(dxgi.indexOf('GetDesktopWindow();')<dxgi.indexOf('EnumDisplayDevicesW(nullptr, i, &device, 0)'));
+ assert.throws(()=>applyNvidiaIdentityOverlay(root),/NVIDIA identity source anchor changed/);
 });

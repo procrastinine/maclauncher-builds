@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 import inputs from './inputs.json' with {type:'json'};
 import {applyWindowOverlay} from './window-overlay.mjs';
 import {applyCompatibilityOverlay} from './compatibility-overlay.mjs';
+import {applyNvidiaIdentityOverlay} from './nvidia-identity-overlay.mjs';
 import {applyStreamlineCapture} from './streamline-capture.mjs';
 import {buildInput,llvmMingwInput} from '../../tools/build-input.mjs';
 import {declaredSource,stageSource,findBuildTool,run} from '../../tools/build-source.mjs';
@@ -88,7 +89,7 @@ export async function prepare({arch,work}){
  const {applyTemporalD3D12}=await import(path.join(owned(),'d3d12-overlay.mjs'));
  applyCameraOverlay(source);applyTemporalD3D12(source);
  applyStreamlineCapture(source,{streamline,minhook,owned:owned(),shared:appPath('src/modules/shared/reshade/native')});
- const windowAbi=applyWindowOverlay(source);applyCompatibilityOverlay(source);configureVersion(source,revision);
+ const windowAbi=applyWindowOverlay(source);applyCompatibilityOverlay(source);applyNvidiaIdentityOverlay(source);configureVersion(source,revision);
  const result={arch,source,sourceRoot,revision,sourceFacts,windowAbi,llvmSource:native,sdk,compiler,tools,work,streamline,minhook};
  write(path.join(work,'source-inputs.json'),{revision,sourceFacts,archives:[inputs.llvm,inputs.llvmCmake,sdkInput,...(sdkInput.notices||[]),llvmMingwInput()]});
  return result;
