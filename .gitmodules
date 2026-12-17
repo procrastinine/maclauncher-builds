@@ -54,7 +54,7 @@
 
 [submodule "producers/package-support/src/external/fsr4-metal"]
 	path = producers/package-support/src/external/fsr4-metal
-	url = https://github.com/UzenUPoZiTiV4ik/fsr4-native-macos
+	url = https://github.com/mfxswitch/omniscaler
 
 # FSR4 helper headers use their matching SDK snapshot alongside the separate model-weight input.
 

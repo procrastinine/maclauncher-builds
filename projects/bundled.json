@@ -365,8 +365,8 @@
       {
         "id": "fsr4",
         "provider": "github",
-        "url": "https://github.com/UzenUPoZiTiV4ik/fsr4-native-macos",
-        "repository": "UzenUPoZiTiV4ik/fsr4-native-macos",
+        "url": "https://github.com/mfxswitch/omniscaler",
+        "repository": "mfxswitch/omniscaler",
         "pin": {
           "gitlink": "producers/package-support/src/external/fsr4-metal"
         }

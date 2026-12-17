@@ -1,7 +1,9 @@
 # FSR 4 Metal provider notices
 
 The native FSR 4.1.1 and 4.1.2 implementation is adapted from
-[fsr4-native-macos](https://github.com/UzenUPoZiTiV4ik/fsr4-native-macos/tree/e9d12070dd9b81dc7ec1725368c71a4d3859a108)
+[omniscaler](https://github.com/mfxswitch/omniscaler/tree/2f65640865ff77e2b1267b3d9041097687097439)
+by mfxswitch, a continuation of
+[fsr4-native-macos](https://github.com/UzenUPoZiTiV4ik/fsr4-native-macos)
 by UzenUPoZiTiV4ik. The runtime and native Metal implementation declare
 `SPDX-License-Identifier: MIT` in their source files.
 
@@ -37,7 +39,7 @@ THE SOFTWARE.
 
 FSR4 Lite uses the upstream folded coefficients, rounding and inference-reuse
 policy. FSR4 Lite2 replaces six layers with integer weights from
-[fsr4-shader-performance-overrides](https://github.com/zgauthier2000/fsr4-shader-performance-overrides/tree/69cc9b9979a8fe90b97b1ed2f20e94487df261e2),
+[fsr4-shader-performance-overrides](https://github.com/zgauthier2000/fsr4-shader-performance-overrides/tree/e751c4b98a90979eab0e3b94d54946292d881201),
 under GPL-2.0-or-later. The original source archive is retained in the producer source inputs. Its license
 is retained as `third_party/fsr411/LICENSE.Lite2.txt` in the runtime.
 Their hashes and distinct profile identities are recorded in `provider.json`.
@@ -45,4 +47,4 @@ Lite2 uses the unchanged Lite network for Ultra Performance; its six trained
 layers apply to the normal model family. The exact-fast default retains the
 original AMD model coefficients.
 
-The MIT provider and user-side preparation code support FSR 4.1.2 Lite and Lite Lossy. AMD Lite model data and translated shaders are imported or downloaded from upstream into the local profile, separately from this package. The distinct 4.1.2 Lossy profile uses GPL-2.0-or-later training data from the October 29 upstream release; its source archive and decoded weights are retained in the corresponding source inputs.
+The MIT provider and user-side preparation code support FSR 4.1.2 Lite and Lite Lossy. AMD Lite model data and translated shaders are imported or downloaded from upstream into the local profile, separately from this package. The distinct 4.1.2 Lossy profile uses GPL-2.0-or-later training data from the November 22 upstream release; its source archive and decoded weights are retained in the corresponding source inputs.

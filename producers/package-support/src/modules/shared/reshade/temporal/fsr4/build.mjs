@@ -11,9 +11,10 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const here = import.meta.dirname, app = appPath('src/modules/shared/reshade/temporal/fsr4'),
-      {adaptHelpers, adaptRuntime, adaptLiteSession} = await import(pathToFileURL(path.join(app, 'adapt-runtime.mjs')).href),
+      {adaptHelpers, adaptRuntime, adaptLiteSession, adaptReducedGrid} = await import(pathToFileURL(path.join(app, 'adapt-runtime.mjs')).href),
       pin = JSON.parse(await fs.readFile(path.join(app, 'source.json'))),
       lite2 = JSON.parse(await fs.readFile(path.join(here, 'lite2.json'))),
+      graphicsInputs = JSON.parse(await fs.readFile(path.join(here, '../../../../../../scripts/graphics-runtime.json'))).inputs,
       [ sourceArg, destinationArg, ...flags ] = process.argv.slice(2);
 if (!sourceArg || !destinationArg)
   throw Error(
@@ -67,33 +68,25 @@ async function compile() {
     await fs.mkdir(path.join(work, 'tools/bin'), {recursive : true});
     await fs.writeFile(path.join(work, 'tools/bin', name), bytes, {mode : 0o755});
   }
-  const replace = (value, before, after) => {
-    if (value.split(before).length !== 2)
-      throw Error('FSR4 compiler adaptation changed.');
-    return value.replace(before, after);
-  };
-  let compiler =
-      await fs.readFile(path.join(work, 'tools/compile_fsr411.py'), 'utf8');
-  compiler =
-      replace(compiler, 'digest.update(run(["xcrun", "metal", "--version"]))',
-              'digest.update(b"maclauncher-msl-source-v1")');
-  compiler = replace(
-      compiler,
-      '        run(["xcrun", "metal", "-std=macos-metal2.3", optimization, *stage_math,\n             "-c", metal, "-o", air], output / f"{name}.metal.log")\n        run(["xcrun", "metallib", air, "-o", lib_path])',
-      '        # Portable MSL is compiled by Metal during resource preparation.');
-  compiler = compiler.replaceAll('.metallib', '.metal');
-  await fs.writeFile(path.join(work, 'tools/compile_fsr411.py'), compiler);
-  compiler = compiler.replace('speck=args.profile == "lossy2"', 'speck=args.profile == "lossy2" and os.environ.get("MACLAUNCHER_LEGACY_LOSSY2") != "1"');
-  await fs.writeFile(path.join(work, 'tools/compile_fsr411.py'), compiler);
-  await fs.writeFile(path.join(work, 'src/fsr412_session.inc'), adaptLiteSession(await fs.readFile(path.join(work, 'src/fsr412_session.inc'), 'utf8')));
+  // Generated MSL is compiled by Metal during resource preparation
+  // (compile_fsr411.py --source-only). The legacy Lite 2 graph keeps its
+  // original POST.
+  const compilerFile = path.join(work, 'tools/fsr411/compile_fsr411.py');
+  const compiler = await fs.readFile(compilerFile, 'utf8');
+  if (compiler.split('speck=args.profile == "lossy2"').length !== 2)
+    throw Error('FSR4 compiler adaptation changed.');
+  await fs.writeFile(compilerFile, compiler.replace('speck=args.profile == "lossy2"', 'speck=args.profile == "lossy2" and os.environ.get("MACLAUNCHER_LEGACY_LOSSY2") != "1"'));
+  const runtimeSource = path.join(work, 'src/fsr41x');
+  await fs.writeFile(path.join(runtimeSource, 'fsr412_session.inc'), adaptLiteSession(await fs.readFile(path.join(runtimeSource, 'fsr412_session.inc'), 'utf8')));
+  await fs.writeFile(path.join(runtimeSource, 'fsr41x_reduced_grid.h'), adaptReducedGrid(await fs.readFile(path.join(runtimeSource, 'fsr41x_reduced_grid.h'), 'utf8')));
   const runtime = adaptRuntime(
-      await fs.readFile(path.join(work, 'src/fsr411_runtime.h'), 'utf8'));
-  await fs.writeFile(path.join(work, 'src/fsr411_runtime.h'), runtime.source);
-  await fs.writeFile(path.join(work, 'src/fsr411_helpers.metal'),
+      await fs.readFile(path.join(runtimeSource, 'fsr411_runtime.h'), 'utf8'));
+  await fs.writeFile(path.join(runtimeSource, 'fsr411_runtime.h'), runtime.source);
+  await fs.writeFile(path.join(runtimeSource, 'shaders/fsr411_helpers.metal'),
                      adaptHelpers(await fs.readFile(
-                         path.join(source, 'src/fsr411_helpers.metal'), 'utf8')));
+                         path.join(source, 'src/fsr41x/shaders/fsr411_helpers.metal'), 'utf8')));
   await fs.writeFile(
-      path.join(work, 'src/fsr4_log.h'),
+      path.join(work, 'src/common/fsr4_log.h'),
       '#pragma once\nstatic inline void fsr4_logf(const char*,...){}\n');
   const build = path.join(work, 'build');
   await fs.mkdir(build, {recursive : true});
@@ -116,7 +109,8 @@ async function compile() {
   await python('tools/fsr411/fetch_lossy2_weights.py',['--archive',options['--lossy412-archive'],'--out',lossy412Weights]);
   for (const tier of [ 1080, 2160, 4320 ])
     for (const ultra of [ 0, 1 ])
-      for (const profile of pin.profiles.filter(p=>!p.userData)) {
+      // Reduced-grid profiles reuse their base profile's graphs.
+      for (const profile of pin.profiles.filter(p=>!p.userData&&!p.reducedGrid)) {
         const legacy=profile.id==='lite2', profileBuild=legacy?path.join(build,'legacy-lite2'):build;
         const weights=profile.id==='lossy2-412'?lossy412Weights:options['--lite2-weights'];
         const environment={FSR4_LOSSY2_WEIGHTS:weights,MACLAUNCHER_LEGACY_LOSSY2:legacy?'1':'0'};
@@ -126,7 +120,7 @@ async function compile() {
                                   : '_' + profile.upstreamProfile,
               native = path.join(
                   profileBuild, `fsr411_native_${tier}${suffix}${profileSuffix}`);
-        await python('tools/gen_fsr411_native.py', [
+        await python('tools/fsr411/gen_fsr411_native.py', [
           '--tier', String(tier), '--profile', profile.nativeProfile,
           '--preset', ultra ? 'ultraperformance' : 'normal', '--lossy2-weights',
           weights, '--outdir', native
@@ -135,7 +129,7 @@ async function compile() {
           for (const low of [ 0, 1 ])
             for (const jitter of [ 0, 1 ])
               for (const exposure of [ 0, 1 ])
-                await python('tools/compile_fsr411.py', [
+                await python('tools/fsr411/compile_fsr411.py', [
                   '--root',
                   work,
                   '--builddir',
@@ -159,10 +153,20 @@ async function compile() {
                   '--auto-exposure',
                   String(exposure),
                   '--ultra-performance',
-                  String(ultra)
+                  String(ultra),
+                  '--source-only'
                 ], environment);
       }
+  // The Full reduced-grid heads come from the MIT 4.1.1 tables; Lite heads
+  // are written during user-side preparation of the 4.1.2 Lite data.
+  if (pin.profiles.some(p=>p.reducedGrid&&!p.userData))
+    for (const preset of ['normal', 'ultraperformance'])
+      await python('tools/fsr412/rg_heads_weights.py', ['--model', 'full', '--preset', preset,
+        '--root', work, '--output', path.join(build, `rg_heads_full_${preset}.bin`)]);
   await fs.mkdir(path.join(payload, 'build/libraries'), {recursive : true});
+  for (const file of await fs.readdir(build))
+    if (/^rg_heads_full_\w+\.bin$/.test(file))
+      await fs.copyFile(path.join(build, file), path.join(payload, 'build', file));
   const copied = new Set();
   for (const namespace of ['', 'legacy-lite2']) {
   const sourceBuild=path.join(build,namespace);
@@ -196,18 +200,16 @@ async function compile() {
           await fs.copyFile(path.join(sourceBuild, dir, file), path.join(to, file));
   }
   }
-  await fs.mkdir(path.join(payload, 'src'), {recursive : true});
-  for (const file
-           of ['fsr411_model.h', 'fsr411_helpers.metal', 'fsr411_mpp.metal',
-               'fsr411_simd.metal', 'fsr411_reference.metal'])
-    await fs.copyFile(path.join(work, 'src', file),
-                      path.join(payload, 'src', file));
-  await fs.copyFile(path.join(work,'tools/fsr411_msl.py'),path.join(payload,'fsr411_msl.py'));
-  for(const file of ['fsr411_model.h','fsr411_simd_weights.h','fsr411_mpp_policy.h','fsr411_scratch_layout.h','fsr412_mpp_policy.h','fsr412_neural_tile.h'])
-    await fs.copyFile(path.join(work,'src',file),path.join(payload,'src',file));
-  await fs.mkdir(path.join(payload,'preparation/fsr412'),{recursive:true});
-  for(const file of ['compile_fsr412.py','optimization.py','model_data.py','native_model.py','lossy_weights.py','lossy_shaders.py','new_look.py','neural_tiling.py','fetch_lossy_weights.py','shader_catalog.json'])
-    await fs.copyFile(path.join(work,'tools/fsr412',file),path.join(payload,'preparation/fsr412',file));
+  // The runtime compiles the model headers and Metal sources from the
+  // upstream source layout; the Lite preparation tools keep theirs.
+  for (const name of await fs.readdir(runtimeSource, {recursive : true}))
+    if (/\.h$|^shaders\/[^/]+\.metal$/.test(name)) {
+      await fs.mkdir(path.dirname(path.join(payload, 'src/fsr41x', name)), {recursive : true});
+      await fs.copyFile(path.join(runtimeSource, name), path.join(payload, 'src/fsr41x', name));
+    }
+  for (const name of ['fsr412', 'common'])
+    await fs.cp(path.join(work, 'tools', name), path.join(payload, 'preparation', name),
+                {recursive : true, filter : file => !file.split(path.sep).includes('__pycache__')});
   await fs.copyFile(path.join(app,'prepare-model.py'),path.join(payload,'preparation/prepare-model.py'));
   await fs.mkdir(path.join(payload, 'third_party/fsr411'), {recursive : true});
   await fs.rm(path.join(payload, 'third_party/fsr411/weights_lossy2.npz'),
@@ -219,7 +221,7 @@ async function compile() {
   await fs.copyFile(options['--lite2-weights'],
                     path.join(destination, 'source-inputs/weights_lossy2.npz'));
   await fs.copyFile(lossy412Weights,path.join(destination,'source-inputs/weights_lossy412.npz'));
-  await fs.copyFile(options['--lossy412-archive'],path.join(destination,'source-inputs/lossy412-release.7z'));
+  await fs.copyFile(options['--lossy412-archive'],path.join(destination,'source-inputs/lossy412-release.zip'));
   for (const arch of ['arm64', 'x86_64'])
     await run('xcrun', [
       'clang++',
@@ -233,7 +235,9 @@ async function compile() {
       '-mmacosx-version-min=13.0',
       '-Werror=unguarded-availability',
       '-I',
-      path.join(work, 'src'),
+      runtimeSource,
+      '-I',
+      path.join(work, 'src/common'),
       path.join(work, 'owned/provider.mm'),
       '-framework',
       'Foundation',
@@ -297,8 +301,8 @@ async function assemble() {
     maximumOutput : [ 7680, 4320 ],
     library : 'libmaclauncher-fsr4.dylib',
     resolvedPaths : [ 'build/fsr411_native_' ],
-    sourceInputs : [ {path:'source-inputs/weights_lossy412.npz',sha256:'1e619693f4a3e191e8128946a133560e317ed425b04724637ebedec8d2deaa35',license:'GPL-2.0-or-later'},
-      {path:'source-inputs/lossy412-release.7z',sha256:'140249629eb4867737a60fb400a801aaa9900d24d857bbe5d12b8156c28d2121',url:'https://github.com/zgauthier2000/fsr4-shader-performance-overrides/releases/download/dll-2026-10-29/fsr4.1.2-cyboman-rx7000-2026-10-29.7z',license:'GPL-2.0-or-later'}, {
+    sourceInputs : [ {path:'source-inputs/weights_lossy412.npz',sha256:hash(await fs.readFile(path.join(destination,'source-inputs/weights_lossy412.npz'))),license:'GPL-2.0-or-later'},
+      {path:'source-inputs/lossy412-release.zip',sha256:hash(await fs.readFile(options['--lossy412-archive'])),url:graphicsInputs['lossy412-archive'].url,license:'GPL-2.0-or-later'}, {
       path : 'source-inputs/weights_lossy2.npz',
       size : (await fs.stat(options['--lite2-weights'])).size,
       sha256 : lite2.sha256,

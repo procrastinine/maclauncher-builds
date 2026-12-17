@@ -21,6 +21,6 @@ export function stageFSR4Provider({directory,upstream}){
   if(!upstream)throw Error("Supply the exact FSR 4 source checkout for this provider.");
   files.set("provider.json",path.join(directory,"provider.json"));
   return {files:new Map([...files].map(([name,file])=>["temporal/fsr4/"+name,file])),owned,profiles:[...metadata.supportedProfiles],
-    source:{directory:upstream,relative:"third_party/fsr4-native-macos",commit:revision},
-    pins:[` ${revision} third_party/fsr4-native-macos`,` ${sourceRevision(lite2)} third_party/fsr4-lite2-weights`,...fsr4SourceCommits(upstream).map((commit,index)=>` ${commit} third_party/fsr4-input-${index+1}`)]};
+    source:{directory:upstream,relative:"third_party/omniscaler",commit:revision},
+    pins:[` ${revision} third_party/omniscaler`,` ${sourceRevision(lite2)} third_party/fsr4-lite2-weights`,...fsr4SourceCommits(upstream).map((commit,index)=>` ${commit} third_party/fsr4-input-${index+1}`)]};
 }

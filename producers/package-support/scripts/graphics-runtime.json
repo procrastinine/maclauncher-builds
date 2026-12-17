@@ -293,8 +293,8 @@
     "lossy412-archive": {
       "kind": "file",
       "description": "FSR 4.1.2 Lossy training source release",
-      "url": "https://github.com/zgauthier2000/fsr4-shader-performance-overrides/releases/download/dll-2026-10-29/fsr4.1.2-cyboman-rx7000-2026-10-29.7z",
-      "sha256": "140249629eb4867737a60fb400a801aaa9900d24d857bbe5d12b8156c28d2121"
+      "url": "https://github.com/zgauthier2000/fsr4-shader-performance-overrides/releases/download/dll-2026-11-22/fsr4.1.2-cyboman-rx6000-2026-11-22.zip",
+      "sha256": "2d81d93647e5c78c04401cf1437bd706e2c634ac72ed051817571c5c98be7d15"
     },
     "anr-converter-headers": {
       "kind": "archive",
