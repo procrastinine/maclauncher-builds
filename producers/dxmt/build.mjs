@@ -125,7 +125,7 @@ export async function compile({work,prepared}){
  const nativeArgs=['-arch',machine.native,'-mmacosx-version-min='+inputs.minimumMacOS,'-O2','-g0',...maps];
  fs.writeFileSync(native,nativeFile({clang,clangxx,args:nativeArgs,arch:prepared.arch}));
  run(meson,['setup',build,prepared.source,'--cross-file',cross,'--native-file',native,'--prefix','/','--buildtype','release',
-  '-Dnative_llvm_path='+llvm,'-Dwine_install_path='+prepared.sdk,'-Dwine_builtin_dll=true','-Denable_tests=false','-Denable_nvngx=true','-Denable_d3d12=true'],{env:{...env,CFLAGS:maps.join(' '),CXXFLAGS:maps.join(' ')}});
+  '-Dnative_llvm_path='+llvm,'-Dwine_install_path='+prepared.sdk,'-Dwine_builtin_dll=true','-Denable_tests=false','-Denable_nvapi=true','-Denable_nvngx=true','-Denable_d3d12=true'],{env:{...env,CFLAGS:maps.join(' '),CXXFLAGS:maps.join(' ')}});
  run(meson,['compile','-C',build,'-j','6'],{env});
  run(meson,['install','-C',build,'--destdir',staged,'--no-rebuild'],{env});
  const result={...prepared,staged};write(path.join(work,'compiled.json'),result);return result;
