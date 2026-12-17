@@ -9,46 +9,19 @@ function replace(source,before,after,file){
 export function applyHostKernelOverlay(root){
  const changes=[];
  const edit=(relative,adapt)=>{const file=path.join(root,'core/libs',relative);const before=fs.readFileSync(file,'utf8');const after=adapt(before,relative);fs.writeFileSync(file,after);changes.push(relative);};
- edit('prx/libkernel/System/src/Process.cpp',(source,file)=>{
-  source='#ifdef __APPLE__\n#include <crt_externs.h>\n#endif\n'+source;
-  source=replace(source,'#else\n        std::ifstream stream("/proc/self/cmdline", std::ios::binary);',`#elif defined(__APPLE__)
-        const auto count = ::_NSGetArgc();
-        const auto values = ::_NSGetArgv();
-        if (!count || !values || !*values || *count <= 0)
-            throw std::runtime_error("Cannot read process arguments");
-        for (int index = 0; index < *count; ++index) {
-            if ((*values)[index] == nullptr) throw std::runtime_error("Invalid process argument vector");
-            arguments.emplace_back((*values)[index]);
-        }
-#else
-        std::ifstream stream("/proc/self/cmdline", std::ios::binary);`,file);
-  return source;
- });
  edit('prx/libc/src/HostErrno.cpp',(source,file)=>{
-  source=replace(source,'extern "C" int GuestErrnoFromHost_nid_no_patch(int error) {',`extern "C" int GuestErrnoFromHost_nid_no_patch(int error) {
-#ifdef __APPLE__
-    // Darwin and the guest share the original BSD errno values through 81.
+  return replace(source,'    return error > 0 && error <= 34 ? error : GuestEio;\n}',`#ifdef __APPLE__
+    // Darwin and the guest share the original BSD errno values through 81; these Darwin codes have guest equivalents.
     if (error > 0 && error <= 81) return error;
     switch (error) {
-        case EOVERFLOW: return GuestEoverflow;
         case EBADEXEC: case EBADARCH: case ESHLIBVERS: case EBADMACHO: return 8;
-        case ECANCELED: return 85;
-        case EIDRM: return 82;
-        case ENOMSG: return 83;
-        case EILSEQ: return 86;
         case ENOATTR: return 87;
-        case EBADMSG: return 89;
-        case EMULTIHOP: return 90;
-        case ENOLINK: return 91;
-        case EPROTO: return 92;
-        case EOPNOTSUPP: return 45;
         case ENOTCAPABLE: return 93;
-        case ENOTRECOVERABLE: return 95;
-        case EOWNERDEAD: return 96;
         default: return GuestEio;
     }
-#else`,file);
-  return replace(source,'    return error > 0 && error <= 34 ? error : GuestEio;\n}','    return error > 0 && error <= 34 ? error : GuestEio;\n#endif\n}',file);
+#endif
+    return error > 0 && error <= 34 ? error : GuestEio;
+}`,file);
  });
  for(const relative of ['prx/libkernel/File/src/Open.cpp','prx/libkernel/File/src/Stdio.cpp'])edit(relative,(source,file)=>{
   source='#ifdef __APPLE__\n#include "prx/libc/include/HostErrno.hpp"\n#endif\n'+source;
@@ -56,31 +29,6 @@ export function applyHostKernelOverlay(root){
   const start=source.indexOf(marker),end=source.indexOf('\n}',start);
   if(start<0||end<0||source.indexOf(marker,start+1)>=0)throw Error('AnyPS5 Darwin errno boundary changed: '+file);
   return source.slice(0,start)+marker+'\n#ifdef __APPLE__\n    return SceKernelError(GuestErrnoFromHost_nid_no_patch(error));\n#else'+source.slice(start+marker.length,end)+'\n#endif'+source.slice(end);
- });
- fs.copyFileSync(new URL('./DarwinPipe.hpp',import.meta.url),path.join(root,'core/libs/prx/libkernel/File/src/DarwinPipe.hpp'));
- edit('prx/libkernel/File/src/Stdio.cpp',(source,file)=>{
-  source='#ifdef __APPLE__\n#include "DarwinPipe.hpp"\n#endif\n'+source;
-  source=replace(source,'    const int result = ::pipe2(native, hostFlags);',
-   '#ifdef __APPLE__\n    const int result = AnyPS5Darwin::CreatePipe(native, hostFlags);\n#else\n    const int result = ::pipe2(native, hostFlags);\n#endif',file);
-  // Upstream moved shared statvfs conversion out of the descriptor's scope.
-  source=replace(source,`#ifdef __APPLE__
-    struct statfs mount{};
-    if (::fstatfs(descriptor, &mount) == 0 && (mount.f_flags & MNT_NOEXEC)) fs->f_flags |= KERNEL_MNT_NOEXEC;
-#else
-    if (host.f_flag & ST_NOEXEC) fs->f_flags |= KERNEL_MNT_NOEXEC;
-#endif`,`#ifndef __APPLE__
-    if (host.f_flag & ST_NOEXEC) fs->f_flags |= KERNEL_MNT_NOEXEC;
-#endif`,file);
-  source=replace(source,'    if (::fstatvfs(descriptor, &host) != 0) return SceErrorFromErrno(errno) & 0xffff;',`    if (::fstatvfs(descriptor, &host) != 0) return SceErrorFromErrno(errno) & 0xffff;
-#ifdef __APPLE__
-    struct statfs mount{};
-    if (::fstatfs(descriptor, &mount) == 0 && (mount.f_flags & MNT_NOEXEC)) fs->f_flags |= KERNEL_MNT_NOEXEC;
-#endif`,file);
-  return replace(source,'    if (::statvfs(path.c_str(), &host) != 0) return SceErrorFromErrno(errno == ENOENT ? NotFoundError_nid_no_patch(path) : errno) & 0xffff;',`    if (::statvfs(path.c_str(), &host) != 0) return SceErrorFromErrno(errno == ENOENT ? NotFoundError_nid_no_patch(path) : errno) & 0xffff;
-#ifdef __APPLE__
-    struct statfs mount{};
-    if (::statfs(path.c_str(), &mount) == 0 && (mount.f_flags & MNT_NOEXEC)) fs->f_flags |= KERNEL_MNT_NOEXEC;
-#endif`,file);
  });
  edit('prx/libkernel/Socket/src/Socket.cpp',(source,file)=>{
   source='#ifdef __APPLE__\n#include <sys/select.h>\n#endif\n'+source;
@@ -116,10 +64,6 @@ export function applyHostKernelOverlay(root){
     std::vector<struct pollfd>`,file);
   return replace(source,'    return result;\n}\n\n#else\n\nint HostPoll','    return result;\n#endif\n}\n\n#else\n\nint HostPoll',file);
  });
- edit('prx/libkernel/Socket/include/SocketError.hpp',(source,file)=>replace(source,'        case EOPNOTSUPP: return 45;',`        case EOPNOTSUPP: return 45;
-#if ENOTSUP != EOPNOTSUPP
-        case ENOTSUP: return 45;
-#endif`,file));
  edit('prx/libc/src/HeapDiagnostics.cpp',(source,file)=>{
   source='#ifdef __APPLE__\n#include <pthread.h>\n#endif\n'+source;
   return replace(source,'#else\n    return static_cast<unsigned long>(::syscall(SYS_gettid));',`#elif defined(__APPLE__)
@@ -133,7 +77,12 @@ export function applyHostKernelOverlay(root){
  edit('prx/libc/include/GuestWriteWatch.hpp',(source,file)=>replace(source,
   'bool GuestWriteWatchAvailable_nid_postfix();',
   'bool GuestWriteWatchAvailable_nid_postfix();\n#ifdef __APPLE__\nbool GuestWriteWatchChainSignal_nid_no_patch(int signal, void (*handler)(int));\n#endif',file));
- edit('prx/libc/src/GuestWriteWatch.cpp',(source,file)=>{
+ edit('prx/libc/src/GuestWriteWatch.cpp',(whole,file)=>{
+  // The Linux read-trap class has the same signal members, so these edits are made inside the Darwin class only.
+  const classStart='#elif defined(__APPLE__)\nclass Watch {',classEnd='\nconst bool g_opened = (Watch::Get(), true);\n#elif defined(APS5_WINDOWS_READ_TRAPS)';
+  const from=whole.indexOf(classStart),to=whole.indexOf(classEnd,from);
+  if(from<0||to<0||whole.indexOf(classStart,from+1)>=0||whole.indexOf(classEnd,to+1)>=0)throw Error('AnyPS5 Darwin write-watch class changed');
+  let source=whole.slice(from,to+classEnd.length);
   source=replace(source,'        erase(begin, end);\n        _ranges.emplace(begin, Range{end, std::move(pages)});',`        if (auto host = _ranges.upper_bound(begin); host != _ranges.begin() && std::prev(host)->second.end >= end) {
             --host;
             auto& range = host->second;
@@ -146,9 +95,8 @@ export function applyHostKernelOverlay(root){
         }
         erase(begin, end);
         _ranges.emplace(begin, Range{end, std::move(pages)});`,file);
-  const apple=source.indexOf('#elif defined(__APPLE__)\nclass Watch {');
-  const method=source.indexOf('    void Register(std::uintptr_t begin, std::uintptr_t end) {',apple);
-  if(method<apple)throw Error('AnyPS5 Darwin write-watch class changed');
+  const method=source.indexOf('    void Register(std::uintptr_t begin, std::uintptr_t end) {');
+  if(method<0)throw Error('AnyPS5 Darwin write-watch class changed');
   source=source.slice(0,method)+
    '    bool ChainSignal(int signal, void (*handler)(int)) {\n        if (!_available || (signal != SIGBUS && signal != SIGSEGV)) return false;\n        (signal == SIGBUS ? _guestBus : _guestSegv).store(handler, std::memory_order_release);\n        return true;\n    }\n\n'+source.slice(method);
   source=replace(source,'        const auto& previous = signal == SIGBUS ? watch._previousBus : watch._previousSegv;',
@@ -156,7 +104,6 @@ export function applyHostKernelOverlay(root){
   source=replace(source,'    struct sigaction _previousBus {};',
    '    using HostHandler = void (*)(int);\n    static_assert(std::atomic<HostHandler>::is_always_lock_free);\n    std::atomic<HostHandler> _guestBus{SIG_ERR};\n    std::atomic<HostHandler> _guestSegv{SIG_ERR};\n    struct sigaction _previousBus {};',file);
   // Report faults that write-watch does not own, with frames and loaded images, using write(2) only.
-  source=replace(source,'#include <mach/semaphore.h>\n','#include <mach/semaphore.h>\n#include <execinfo.h>\n#include <mach-o/dyld.h>\n',file);
   source=replace(source,'    static void fault(int signal, siginfo_t* info, void* context) {',String.raw`    // A fault that write-watch does not own is reported on standard error before it is chained or takes the
     // default action: the signal, the fault address, the faulting thread's frames and the loaded images. Only
     // write(2) is used. A fault loop reports its first four faults.
@@ -208,9 +155,10 @@ export function applyHostKernelOverlay(root){
 
     static void fault(int signal, siginfo_t* info, void* context) {`,file);
   // Line-buffered standard output keeps the last log lines when the process ends abnormally.
-  source=replace(source,'const bool g_opened = (Watch::Get(), true);\n#endif\n\n}',
-   '[[maybe_unused]] const bool g_lineBufferedOutput = ::isatty(STDOUT_FILENO) == 0 && std::setvbuf(stdout, nullptr, _IOLBF, 0) == 0;\nconst bool g_opened = (Watch::Get(), true);\n#endif\n\n}',file);
-  return replace(source,'bool GuestWriteWatchAvailable_nid_postfix() {',
+  source=replace(source,classEnd,'\n[[maybe_unused]] const bool g_lineBufferedOutput = ::isatty(STDOUT_FILENO) == 0 && std::setvbuf(stdout, nullptr, _IOLBF, 0) == 0;'+classEnd,file);
+  whole=whole.slice(0,from)+source+whole.slice(to+classEnd.length);
+  whole=replace(whole,'#include <mach/semaphore.h>\n','#include <mach/semaphore.h>\n#include <execinfo.h>\n#include <mach-o/dyld.h>\n',file);
+  return replace(whole,'bool GuestWriteWatchAvailable_nid_postfix() {',
    '#ifdef __APPLE__\nbool GuestWriteWatchChainSignal_nid_no_patch(int signal, void (*handler)(int)) {\n    return Watch::Get().ChainSignal(signal, handler);\n}\n#endif\n\nbool GuestWriteWatchAvailable_nid_postfix() {',file);
  });
  edit('prx/libkernel/System/src/Signals.cpp',(source,file)=>{
@@ -219,8 +167,8 @@ export function applyHostKernelOverlay(root){
   source='#ifdef __APPLE__\n#include "prx/libc/include/GuestWriteWatch.hpp"\n#endif\n'+source;
   source=replace(source,'void ResetToDefault(int guest) {',
    'bool InstallHostHandler(int native, void (*handler)(int)) {\n#ifdef __APPLE__\n    if (GuestWriteWatch::GuestWriteWatchChainSignal_nid_no_patch(native, handler)) return true;\n#endif\n    return std::signal(native, handler) != SIG_ERR;\n}\nvoid ResetToDefault(int guest) {',file);
-  source=replace(source,'    if (const int native = NativeSignal(guest)) std::signal(native, SIG_DFL);',
-   '    if (const int native = NativeSignal(guest)) (void)InstallHostHandler(native, SIG_DFL);',file);
+  source=replace(source,'    if (const int native = NativeSignal(guest)) {\n        std::signal(native, SIG_DFL);',
+   '    if (const int native = NativeSignal(guest)) {\n        (void)InstallHostHandler(native, SIG_DFL);',file);
   return replace(source,'    if (std::signal(native, hostHandler) == SIG_ERR) {',
    '    if (!InstallHostHandler(native, hostHandler)) {',file);
  });

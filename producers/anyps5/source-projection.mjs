@@ -156,9 +156,7 @@ export const RUNTIME_OVERLAYS=[
  ["macos-ngs2","applyNgs2Overlay"],
  ["macos-module-ordering","applyModuleOrderingOverlay"],
  ["macos-mesh-compute","applyMeshComputeOverlay"],
- ["depth-render-control","applyDepthRenderControlOverlay"],
  ["completion-wake","applyCompletionWakeOverlay"],
- ["progress-reap","applyProgressReapOverlay"],
  ["bda-range-memo","applyBdaRangeMemoOverlay"],
  ["present-retire-count","applyPresentRetireCountOverlay"],
  ["flip-overlap","applyFlipOverlapOverlay"],
@@ -166,7 +164,6 @@ export const RUNTIME_OVERLAYS=[
  ["arm-imports","applyArmImportRuntimeOverlay"],
  ["arm-imports","applyArmImportConverterOverlay"],
  ["arm-faults","applyArmFaultOverlay"],
- ["draw-pass-state","applyDrawPassStateOverlay"],
 ];
 
 export async function prepareSourceProjection({source,repositories},projection,{overlays=RUNTIME_OVERLAYS}={}){

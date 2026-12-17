@@ -102,6 +102,10 @@
       "repository": "https://github.com/vgmstream/vgmstream.git"
     },
     {
+      "path": "3rdparty/jemalloc",
+      "repository": "https://github.com/jemalloc/jemalloc.git"
+    },
+    {
       "path": "3rdparty/ogg",
       "repository": "https://github.com/xiph/ogg.git"
     },
@@ -171,8 +175,28 @@
       "repository": "https://github.com/publicsuffix/list"
     },
     {
+      "path": "3rdparty/libwpe",
+      "repository": "https://github.com/WebPlatformForEmbedded/libwpe.git"
+    },
+    {
       "path": "3rdparty/icu",
       "repository": "https://github.com/unicode-org/icu.git"
+    },
+    {
+      "path": "3rdparty/pixman",
+      "repository": "https://gitlab.freedesktop.org/pixman/pixman.git"
+    },
+    {
+      "path": "3rdparty/cairo",
+      "repository": "https://gitlab.freedesktop.org/cairo/cairo.git"
+    },
+    {
+      "path": "3rdparty/libpng",
+      "repository": "https://github.com/pnggroup/libpng.git"
+    },
+    {
+      "path": "3rdparty/libyuv",
+      "repository": "https://chromium.googlesource.com/libyuv/libyuv"
     }
   ],
   "artifacts": [
