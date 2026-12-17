@@ -1,6 +1,8 @@
+diff --git a/src/dxvk/dxvk_device_info.cpp b/src/dxvk/dxvk_device_info.cpp
+index 0720e78..0b25f61 100644
 --- a/src/dxvk/dxvk_device_info.cpp
 +++ b/src/dxvk/dxvk_device_info.cpp
-@@ -494,7 +494,8 @@
+@@ -506,7 +506,8 @@ namespace dxvk {
        // have known performance regressions currently.
        // Keep this disabled on Turnip for now to give the driver as much information
        // about resources used as possible; CPU overhead should not matter there.
@@ -9,4 +11,4 @@
 +                               || m_properties.vk12.driverID == VK_DRIVER_ID_MESA_RADV
                                 || m_properties.vk12.driverID == VK_DRIVER_ID_MESA_NVK
                                 || m_properties.vk12.driverID == VK_DRIVER_ID_MESA_LLVMPIPE
-                                || m_properties.vk12.driverID == VK_DRIVER_ID_INTEL_OPEN_SOURCE_MESA
+                                || m_properties.vk12.driverID == VK_DRIVER_ID_INTEL_OPEN_SOURCE_MESA;

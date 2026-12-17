@@ -1,0 +1,22 @@
+From: Philip Rebohle <philip.rebohle@tu-dortmund.de>
+Subject: [PATCH] dxvk: fix hud not rendering on composition path
+
+Upstream DXVK 882df4655e72c71a1a3da22405c86104b0357878 (2026-12-14), after
+v3.2.1. DXVK 3.2 left the HUD image's sampled view uncreated when the HUD
+moved out of the swap chain blitter, so a swap chain that composites the
+HUD in the present shader drew the HUD and never showed it. DXVK's zlib
+notice applies.
+
+diff --git a/src/dxvk/dxvk_swapchain_blitter.cpp b/src/dxvk/dxvk_swapchain_blitter.cpp
+index 9de90037..e29b543b 100644
+--- a/src/dxvk/dxvk_swapchain_blitter.cpp
++++ b/src/dxvk/dxvk_swapchain_blitter.cpp
+@@ -482,7 +482,7 @@ namespace dxvk {
+     m_hudRtv = m_hudImage->createView(viewInfo);
+ 
+     viewInfo.usage          = VK_IMAGE_USAGE_SAMPLED_BIT;
+-    // m_hudSrv = m_hudImage->createView(viewInfo);
++    m_hudSrv = m_hudImage->createView(viewInfo);
+   }
+ 
+ 

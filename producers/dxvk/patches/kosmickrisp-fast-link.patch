@@ -1,6 +1,8 @@
+diff --git a/src/dxvk/dxvk_device.cpp b/src/dxvk/dxvk_device.cpp
+index 0ac710c..fe3b1b2 100644
 --- a/src/dxvk/dxvk_device.cpp
 +++ b/src/dxvk/dxvk_device.cpp
-@@ -118,6 +118,7 @@
+@@ -116,6 +116,7 @@ namespace dxvk {
      // interpoation qualifiers in vertex shaders.
      return m_features.extGraphicsPipelineLibrary.graphicsPipelineLibrary
          && m_properties.extGraphicsPipelineLibrary.graphicsPipelineLibraryIndependentInterpolationDecoration

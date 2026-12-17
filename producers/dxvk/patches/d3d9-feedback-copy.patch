@@ -2,9 +2,10 @@ From: Avery Felts <averyfelts@aol.com>
 Date: Wed, 28 Oct 2026 23:41:58 -0600
 Subject: [PATCH] d3d9: snapshot render targets sampled by a hazardous draw
 
-Independent DXVK 3.1.1 adaptation of the render-target feedback-copy change
+Independent DXVK adaptation of the render-target feedback-copy change
 by Avery Felts in metalsharp/DXVK-MacOS b400bccffe46a1836e743f7220f5423c28ce3af7
-(review snapshot a7ed93c450a215fbd96f59d9f6129ef46b92de65).
+(review snapshot 5d67811308a38e4c2a5af6a8090b4cddaddfab9d, v3.1.1-macos.5),
+rebased onto DXVK 3.2.1.
 
 Use the existing texture slot mapping. Reuse allocations only; refresh contents
 for every hazardous draw, including after writes, copies, clears and replacement.
@@ -12,10 +13,10 @@ Preserve depth/stencil feedback barriers and layouts. No sampler de-aliasing,
 shared-content mode or feature admission changes. DXVK's zlib notice applies.
 
 diff --git a/src/d3d9/d3d9_device.cpp b/src/d3d9/d3d9_device.cpp
-index 9b72bb2e..0845a83f 100644
+index 6de0072..fa96157 100644
 --- a/src/d3d9/d3d9_device.cpp
 +++ b/src/d3d9/d3d9_device.cpp
-@@ -6418,7 +6418,9 @@ namespace dxvk {
+@@ -6407,7 +6407,9 @@ namespace dxvk {
        uint8_t RT : 1;
        uint8_t DS : 1;
      } hazardState;
@@ -26,7 +27,7 @@ index 9b72bb2e..0845a83f 100644
      hazardState.DS = m_textureSlotTracking.unresolvableHazardDS != 0;
  
      EmitCs([
-@@ -6443,7 +6445,7 @@ namespace dxvk {
+@@ -6432,7 +6434,7 @@ namespace dxvk {
          VK_ACCESS_SHADER_READ_BIT);
      });
  
@@ -35,7 +36,7 @@ index 9b72bb2e..0845a83f 100644
        auto tex = GetCommonTexture(m_state.textures[samplerIdx]);
  
        if (unlikely(!tex->MarkTransitionedToHazardLayout())) {
-@@ -6816,7 +6818,7 @@ namespace dxvk {
+@@ -6805,7 +6807,7 @@ namespace dxvk {
      VkImageAspectFlags feedbackLoopAspects = 0u;
  
      if (m_hazardLayout == VK_IMAGE_LAYOUT_ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT) {
@@ -44,7 +45,7 @@ index 9b72bb2e..0845a83f 100644
          feedbackLoopAspects |= VK_IMAGE_ASPECT_COLOR_BIT;
        if (m_textureSlotTracking.unresolvableHazardDS != 0)
          feedbackLoopAspects |= VK_IMAGE_ASPECT_DEPTH_BIT;
-@@ -7277,6 +7279,77 @@ namespace dxvk {
+@@ -7266,6 +7268,77 @@ namespace dxvk {
    }
  
  
@@ -122,7 +123,7 @@ index 9b72bb2e..0845a83f 100644
    void D3D9DeviceEx::BindTexture(DWORD StateSampler) {
      bool srgb = m_state.samplerStates[StateSampler][D3DSAMP_SRGBTEXTURE] & 0x1;
      D3D9CommonTexture* commonTex = GetCommonTexture(m_state.textures[StateSampler]);
-@@ -7367,7 +7440,11 @@ namespace dxvk {
+@@ -7356,7 +7429,11 @@ namespace dxvk {
      if (unlikely(!UseProgrammablePS()) && m_dirty.test(D3D9DeviceDirtyFlag::FFPixelShader))
        UpdateFixedFunctionPS();
  
@@ -135,7 +136,7 @@ index 9b72bb2e..0845a83f 100644
        EmitFeedbackLoopBarriers();
  
      if (likely(UploadVBOs)) {
-@@ -7409,10 +7486,16 @@ namespace dxvk {
+@@ -7398,10 +7475,16 @@ namespace dxvk {
      if (unlikely(activeDirtySamplers))
        UndirtySamplers(activeDirtySamplers);
  
@@ -153,10 +154,10 @@ index 9b72bb2e..0845a83f 100644
        BindBlendState();
  
 diff --git a/src/d3d9/d3d9_device.h b/src/d3d9/d3d9_device.h
-index 83d72c2f..846b25e5 100644
+index ce62183..af8982b 100644
 --- a/src/d3d9/d3d9_device.h
 +++ b/src/d3d9/d3d9_device.h
-@@ -940,6 +940,13 @@ namespace dxvk {
+@@ -937,6 +937,13 @@ namespace dxvk {
  
      void EmitFeedbackLoopBarriers();
  
@@ -170,7 +171,7 @@ index 83d72c2f..846b25e5 100644
      void UpdateActiveFetch4(uint32_t stateSampler);
  
      void UploadManagedTexture(D3D9CommonTexture* pResource);
-@@ -1639,6 +1646,19 @@ namespace dxvk {
+@@ -1641,6 +1648,19 @@ namespace dxvk {
  
      VkImageLayout                   m_hazardLayout = VK_IMAGE_LAYOUT_GENERAL;
  
@@ -191,7 +192,7 @@ index 83d72c2f..846b25e5 100644
  
      DxvkDepthBiasRepresentation     m_depthBiasRepresentation = { VK_DEPTH_BIAS_REPRESENTATION_LEAST_REPRESENTABLE_VALUE_FORMAT_EXT, false };
 diff --git a/src/d3d9/d3d9_options.cpp b/src/d3d9/d3d9_options.cpp
-index e46864e2..cae8633e 100644
+index bc98dc9..c31dc27 100644
 --- a/src/d3d9/d3d9_options.cpp
 +++ b/src/d3d9/d3d9_options.cpp
 @@ -58,6 +58,12 @@ namespace dxvk {
@@ -208,7 +209,7 @@ index e46864e2..cae8633e 100644
      this->forceAspectRatio              = config.getOption<std::string> ("d3d9.forceAspectRatio",              "");
      this->forceRefreshRate              = config.getOption<int32_t>     ("d3d9.forceRefreshRate",              0u);
 diff --git a/src/d3d9/d3d9_options.h b/src/d3d9/d3d9_options.h
-index e69a39a6..f298eacb 100644
+index afb1311..9712406 100644
 --- a/src/d3d9/d3d9_options.h
 +++ b/src/d3d9/d3d9_options.h
 @@ -110,6 +110,9 @@ namespace dxvk {
