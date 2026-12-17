@@ -2605,9 +2605,41 @@
       {
         "version": "MCLv15",
         "label": "AnyPS5 MCLv15"
+      },
+      {
+        "version": "MCLv16",
+        "label": "AnyPS5 MCLv16"
       }
     ],
     "build": [
+      {
+        "version": "MCLv16",
+        "architectures": [
+          "arm64"
+        ],
+        "command": "tools/build-anyps5-fex.mjs",
+        "submodules": [
+          "sources/anyps5",
+          "sources/anyps5-nghttp2",
+          "sources/fex"
+        ],
+        "recursiveSubmodules": true,
+        "tools": [
+          "cmake",
+          "ninja",
+          "pkgconf"
+        ],
+        "archives": [
+          {
+            "file": "producers/nxnative/dependencies.json",
+            "pointer": "/python"
+          },
+          {
+            "file": "producers/anyps5/dependencies.json",
+            "pointer": "/artifacts/1"
+          }
+        ]
+      },
       {
         "version": "MCLv15",
         "architectures": [
