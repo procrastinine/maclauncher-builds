@@ -120,10 +120,14 @@
       {
         "version": "0.2.7",
         "label": "MacLauncher Android 0.2.7"
+      },
+      {
+        "version": "0.2.8",
+        "label": "MacLauncher Android 0.2.8"
       }
     ],
     "build": {
-      "version": "0.2.7",
+      "version": "0.2.8",
       "command": "tools/build-android.mjs",
       "architectures": [
         "arm64"
