@@ -62,3 +62,4 @@ xsystem35=2.20.0-MCLv10
 xsys35-decompiler=1.14.0-MCLv8
 maclauncher-steam-bridge=1.0.5
 anyps5-fex=MCLv15
+maclauncher-steam-bridge=1.0.6

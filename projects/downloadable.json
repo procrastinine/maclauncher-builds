@@ -3660,10 +3660,14 @@
       {
         "version": "1.0.5",
         "label": "Steam client bridge 1.0.5"
+      },
+      {
+        "version": "1.0.6",
+        "label": "Steam client bridge 1.0.6"
       }
     ],
     "build": {
-      "version": "1.0.5",
+      "version": "1.0.6",
       "command": "producers/steam-bridge/build.mjs",
       "architectures": [
         "universal"
