@@ -8,7 +8,9 @@ import path from 'node:path';
 // Windows registry, where Wine records a version for the Mac GPU's own vendor. Upstream DXMT answers
 // NvAPI with 99999, CheckInterfaceSupport with ~0 and leaves the registry to Wine; Unreal Engine then
 // reports an NVIDIA driver with known issues. This overlay makes all three report one NVIDIA release
-// driver while NVEXT is enabled, and removes the NVIDIA provider name from the registry when it is not.
+// driver while NVEXT is enabled. The registry values are the session's only: Wine's own DriverVersion is
+// kept beside them and put back, and the NVIDIA ProviderName removed, when the last NVEXT process in the
+// Wine session ends, and again when DXGI starts with NVEXT off.
 // The adapted files remain under DXMT's LGPL-2.1 terms.
 export const NVIDIA_DRIVER={release:'581.29',branch:'r580_00'};
 
@@ -45,21 +47,37 @@ constexpr wchar_t provider_name[] = L"NVIDIA";
 
 const registry=`// Applications find an adapter's driver key through EnumDisplayDevices, or by matching DriverDesc in the
 // display adapter class key, and read its DriverVersion and ProviderName.
+static const WCHAR kWineDriverVersion[] = L"DXMTWineDriverVersion";
+
+static bool ReadDriverString(HKEY key, const WCHAR *name, WCHAR (&value)[64]) {
+  DWORD type = 0, size = sizeof(value) - sizeof(WCHAR);
+  memset(value, 0, sizeof(value));
+  return !RegQueryValueExW(key, name, nullptr, &type, (BYTE *)value, &size) && type == REG_SZ;
+}
+
+static void WriteDriverString(HKEY key, const WCHAR *name, const WCHAR *value) {
+  RegSetValueExW(key, name, 0, REG_SZ, (const BYTE *)value, (DWORD)((wcslen(value) + 1) * sizeof(WCHAR)));
+}
+
 static void RecordNvidiaDriverKey(HKEY parent, const WCHAR *path, bool enabled) {
   HKEY key = nullptr;
   if (RegOpenKeyExW(parent, path, 0, KEY_QUERY_VALUE | KEY_SET_VALUE, &key))
     return;
-  WCHAR provider[64] = {};
-  DWORD type = 0, size = sizeof(provider) - sizeof(WCHAR);
+  WCHAR value[64], wine[64];
   if (!RegQueryValueExW(key, L"DriverDesc", nullptr, nullptr, nullptr, nullptr)) {
     if (enabled) {
-      RegSetValueExW(key, L"DriverVersion", 0, REG_SZ, (const BYTE *)nvidia_identity::driver_version,
-                     sizeof(nvidia_identity::driver_version));
-      RegSetValueExW(key, L"ProviderName", 0, REG_SZ, (const BYTE *)nvidia_identity::provider_name,
-                     sizeof(nvidia_identity::provider_name));
-    } else if (!RegQueryValueExW(key, L"ProviderName", nullptr, &type, (BYTE *)provider, &size) &&
-               type == REG_SZ && !wcscmp(provider, nvidia_identity::provider_name)) {
-      RegDeleteValueW(key, L"ProviderName");
+      if (ReadDriverString(key, L"DriverVersion", value) && wcscmp(value, nvidia_identity::driver_version))
+        WriteDriverString(key, kWineDriverVersion, value);
+      WriteDriverString(key, L"DriverVersion", nvidia_identity::driver_version);
+      WriteDriverString(key, L"ProviderName", nvidia_identity::provider_name);
+    } else {
+      if (ReadDriverString(key, L"ProviderName", value) && !wcscmp(value, nvidia_identity::provider_name))
+        RegDeleteValueW(key, L"ProviderName");
+      if (ReadDriverString(key, kWineDriverVersion, wine)) {
+        if (ReadDriverString(key, L"DriverVersion", value) && !wcscmp(value, nvidia_identity::driver_version))
+          WriteDriverString(key, L"DriverVersion", wine);
+        RegDeleteValueW(key, kWineDriverVersion);
+      }
     }
   }
   RegCloseKey(key);
@@ -89,23 +107,57 @@ void RecordNvidiaDriverIdentity(bool enabled) {
   RegCloseKey(adapters);
 }
 
+// Every process that reports the NVIDIA identity holds one count of a semaphore named in the Wine session;
+// the process that releases the last count puts Wine's own values back.
+static std::once_flag identity_user_once;
+static HANDLE identity_users = nullptr;
+
+void HoldNvidiaDriverIdentity() {
+  std::call_once(identity_user_once, [] {
+    identity_users = CreateSemaphoreW(nullptr, 0, 0x7fffffff, L"dxmt-nvidia-driver-identity");
+    if (identity_users)
+      ReleaseSemaphore(identity_users, 1, nullptr);
+  });
+  RecordNvidiaDriverIdentity(true);
+}
+
+static void ReleaseNvidiaDriverIdentity() {
+  if (!identity_users)
+    return;
+  LONG others = 0;
+  WaitForSingleObject(identity_users, 0);
+  if (ReleaseSemaphore(identity_users, 1, &others))
+    WaitForSingleObject(identity_users, 0);
+  if (!others)
+    RecordNvidiaDriverIdentity(false);
+  CloseHandle(identity_users);
+  identity_users = nullptr;
+}
+
 static void InitializeVendorExtensionNV() {`;
 
 export function applyNvidiaIdentityOverlay(root,driver=NVIDIA_DRIVER){
   const identity=nvidiaDriverIdentity(driver);
   fs.writeFileSync(path.join(root,'include/dxmt_nvidia_identity.h'),header(identity));
   edit(root,'src/dxgi/dxgi_interfaces.h','extern VendorExtension g_extension_enabled;\n',
-    'extern VendorExtension g_extension_enabled;\n#ifdef _WIN32\nvoid RecordNvidiaDriverIdentity(bool enabled);\n#endif\n');
-  edit(root,'src/dxgi/dxgi.cpp','#include "winemetal.h"\n','#include "winemetal.h"\n#include "dxmt_nvidia_identity.h"\n#include <wchar.h>\n');
+    'extern VendorExtension g_extension_enabled;\n#ifdef _WIN32\nvoid HoldNvidiaDriverIdentity();\n#endif\n');
+  edit(root,'src/dxgi/dxgi.cpp','#include "winemetal.h"\n','#include "winemetal.h"\n#include "dxmt_nvidia_identity.h"\n#include <cstring>\n#include <wchar.h>\n');
   edit(root,'src/dxgi/dxgi.cpp','static void InitializeVendorExtensionNV() {',registry);
   edit(root,'src/dxgi/dxgi.cpp','    RegDeleteValueW(key3, name2);\n','    RegDeleteValueW(key3, name2);\n    RecordNvidiaDriverIdentity(false);\n');
+  edit(root,'src/dxgi/dxgi.cpp',`  if (reason != DLL_PROCESS_ATTACH)
+    return TRUE;
+`,`  if (reason == DLL_PROCESS_DETACH)
+    ReleaseNvidiaDriverIdentity();
+  if (reason != DLL_PROCESS_ATTACH)
+    return TRUE;
+`);
   edit(root,'src/dxgi/dxgi_factory.cpp',`                                                void **ppFactory) {
   try {
 `,`                                                void **ppFactory) {
   try {
 #ifdef _WIN32
     if (g_extension_enabled == VendorExtension::Nvidia)
-      RecordNvidiaDriverIdentity(true);
+      HoldNvidiaDriverIdentity();
 #endif
 `);
   edit(root,'src/dxgi/dxgi_adapter.cpp','#include "dxgi_options.hpp"\n','#include "dxgi_options.hpp"\n#include "dxmt_nvidia_identity.h"\n');

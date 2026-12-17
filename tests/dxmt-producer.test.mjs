@@ -188,10 +188,16 @@ test('NVEXT reports one NVIDIA release driver through NvAPI, DXGI and the displa
  const nvapi=read('src/nvapi/nvapi.cpp');
  assert.doesNotMatch(nvapi,/99999|r\{\}_000/);assert.equal(nvapi.split('nvidia_identity::nvapi_driver_version').length,3);
  assert.match(read('src/dxgi/dxgi_adapter.cpp'),/QuadPart = g_extension_enabled == VendorExtension::Nvidia \? nvidia_identity::umd_version : ~0ull;/);
- assert.match(read('src/dxgi/dxgi_factory.cpp'),/try \{\n#ifdef _WIN32\n    if \(g_extension_enabled == VendorExtension::Nvidia\)\n      RecordNvidiaDriverIdentity\(true\);/);
+ assert.match(read('src/dxgi/dxgi_factory.cpp'),/try \{\n#ifdef _WIN32\n    if \(g_extension_enabled == VendorExtension::Nvidia\)\n      HoldNvidiaDriverIdentity\(\);/);
  const dxgi=read('src/dxgi/dxgi.cpp');
  assert.match(dxgi,/RegDeleteValueW\(key3, name2\);\n    RecordNvidiaDriverIdentity\(false\);/);
  assert.ok(dxgi.includes('L"SYSTEM\\\\CurrentControlSet\\\\Control\\\\Class\\\\{4d36e968-e325-11ce-bfc1-08002be10318}"'));
  assert.ok(dxgi.indexOf('GetDesktopWindow();')<dxgi.indexOf('EnumDisplayDevicesW(nullptr, i, &device, 0)'));
+ // The values last only for the NVEXT session: Wine's own version is kept beside them and put back by the last
+ // NVEXT process to end, or by DXGI starting with NVEXT off.
+ assert.match(dxgi,/if \(reason == DLL_PROCESS_DETACH\)\n    ReleaseNvidiaDriverIdentity\(\);\n  if \(reason != DLL_PROCESS_ATTACH\)/);
+ assert.match(dxgi,/wcscmp\(value, nvidia_identity::driver_version\)\)\n        WriteDriverString\(key, kWineDriverVersion, value\);/);
+ assert.match(dxgi,/!wcscmp\(value, nvidia_identity::driver_version\)\)\n          WriteDriverString\(key, L"DriverVersion", wine\);\n        RegDeleteValueW\(key, kWineDriverVersion\);/);
+ assert.match(dxgi,/if \(!others\)\n    RecordNvidiaDriverIdentity\(false\);/);
  assert.throws(()=>applyNvidiaIdentityOverlay(root),/NVIDIA identity source anchor changed/);
 });
