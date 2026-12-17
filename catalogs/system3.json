@@ -7,6 +7,45 @@
       "schemaVersion": 2,
       "id": "system3",
       "version": "1.8.0-MCLv10",
+      "arch": "arm64",
+      "launcherArchitectures": [
+        "arm64"
+      ],
+      "minimumMacOS": "13.0",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "4302a235c6337b6eef964974f1519c375a639e13c31f397d62b6711ffe3fd180",
+      "sourceSha256": "4302a235c6337b6eef964974f1519c375a639e13c31f397d62b6711ffe3fd180",
+      "updatePolicy": "manual",
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "c26c2058a129e95367280011832bb8356d3acaf0"
+      },
+      "asset": {
+        "filename": "system3-1.8.0-MCLv10-arm64.tar.gz",
+        "sha256": "c950d7e7fe5e0e60e1feb737ca18e8d88b1013716cf9ecf1fed89d0ec8ffe4bf",
+        "bytes": 3488578,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/system3%2Fv1.8.0-MCLv10%2Farm64/system3-1.8.0-MCLv10-arm64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "c26c2058a129e95367280011832bb8356d3acaf0",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50029211595",
+        "runAttempt": "1",
+        "definitionDigest": "b7c2126b62690c4a8aedfe50403dc0ff5773706b856df56dbca9563cb716e71a"
+      },
+      "tag": "system3/v1.8.0-MCLv10/arm64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "system3",
+      "version": "1.8.0-MCLv10",
       "arch": "x64",
       "launcherArchitectures": [
         "arm64",
