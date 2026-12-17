@@ -2995,6 +2995,10 @@
       {
         "version": "11.20-MCLv3",
         "label": "Wine 11.20 graphics attachment helpers"
+      },
+      {
+        "version": "12.0-rc1-MCLv4",
+        "label": "Wine 12.0-rc1 graphics attachment helpers"
       }
     ],
     "build": [
@@ -3030,7 +3034,7 @@
         ]
       },
       {
-        "version": "11.20-MCLv3",
+        "version": "12.0-rc1-MCLv4",
         "command": "tools/build-winevulkan-scene.mjs",
         "architectures": [
           "arm64"
