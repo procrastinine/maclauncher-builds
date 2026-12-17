@@ -1158,6 +1158,38 @@ index 8f7e70e..e110c62 100644
    RNE,
    Dash,
    CHLCC,
+diff --git a/src/userconfig.cpp b/src/userconfig.cpp
+index 07b646a..d624843 100644
+--- a/src/userconfig.cpp
++++ b/src/userconfig.cpp
+@@ -109,6 +109,7 @@ TOML11_DEFINE_CONVERSION_NON_INTRUSIVE(
+   Display
+ )
+ 
++#ifndef IMPACTO_DISABLE_IMGUI
+ TOML11_DEFINE_CONVERSION_NON_INTRUSIVE(
+   Impacto::UserConfig::Config,
+   ResolutionWidth,
+@@ -121,6 +122,19 @@ TOML11_DEFINE_CONVERSION_NON_INTRUSIVE(
+   LoggingToFile,
+   SwapConfirmCancelButtons
+ )
++#else
++TOML11_DEFINE_CONVERSION_NON_INTRUSIVE(
++  Impacto::UserConfig::Config,
++  ResolutionWidth,
++  ResolutionHeight,
++  LogFile,
++  LogLvl,
++  LogChannels,
++  LoggingToConsole,
++  LoggingToFile,
++  SwapConfirmCancelButtons
++)
++#endif
+ 
+ TOML11_DEFINE_CONVERSION_NON_INTRUSIVE(
+   Impacto::UserConfig::AdvancedConfig,
 diff --git a/src/userconfig.h b/src/userconfig.h
 index c7ef32c..25da677 100644
 --- a/src/userconfig.h
