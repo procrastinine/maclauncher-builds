@@ -22,6 +22,11 @@ export function helperClientSource(source, {upstreamHandshake=false}={}) {
   if(compare<0||compareEnd<compare)throw Error('Pinned wide-string comparison boundary changed');
   selected+='\n'+source.slice(compare,compareEnd)+source.slice(start,end);
  }
- selected=selected.replace('steamclient_module = LoadLibraryA("steamclient64.dll");','#ifdef _WIN64\n    steamclient_module = LoadLibraryA("steamclient64.dll");\n#else\n    steamclient_module = LoadLibraryA("steamclient.dll");\n#endif');
+ // Load the Steam client by name, the 64-bit or 32-bit one for the helper's own CPU, as before NotProton 1.3.1.
+ // Upstream's absolute "C:\\Program Files (x86)\\Steam" path does not exist in the launcher's prefixes. The one
+ // load statement is replaced in either form; any other count stops the build.
+ const load=/steamclient_module\s*=\s*LoadLibrary(?:Ex)?A\([^;]*\);/g;
+ if(selected.match(load)?.length!==1)throw Error('Pinned steamclient load boundary changed');
+ selected=selected.replace(load,'#ifdef _WIN64\n    steamclient_module = LoadLibraryA("steamclient64.dll");\n#else\n    steamclient_module = LoadLibraryA("steamclient.dll");\n#endif');
  return selected;
 }

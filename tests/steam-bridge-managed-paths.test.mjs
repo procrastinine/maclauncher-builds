@@ -45,3 +45,20 @@ int main(){
  const upstream=fs.readFileSync(new URL('../sources/steam-bridge-notproton/steam-shim/steam.cpp',import.meta.url),'utf8');
  assert.doesNotMatch(helperClientSource(upstream,{upstreamHandshake:true}),/static void set_(?:client_dll_paths|install_paths|active_process_pid)/);
 });
+test('managed helper loads the Steam client by name for each CPU from the pinned and earlier load statement',requirements({sourceTree:'sources/steam-bridge-notproton'}),()=>{
+ const upstream=fs.readFileSync(new URL('../sources/steam-bridge-notproton/steam-shim/steam.cpp',import.meta.url),'utf8');
+ const load=/steamclient_module\s*=\s*LoadLibrary(?:Ex)?A\([^;]*\);/g;
+ assert.equal(upstream.match(load)?.length,1,'the pinned source has one steamclient load statement');
+ // NotProton 1.3.1 loads an absolute "C:\Program Files (x86)\Steam" path; earlier pins loaded steamclient64.dll by name.
+ const earlier=upstream.replace(load,'steamclient_module = LoadLibraryA("steamclient64.dll");');
+ const byName=/#ifdef _WIN64\s+steamclient_module = LoadLibraryA\("steamclient64\.dll"\);\s+#else\s+steamclient_module = LoadLibraryA\("steamclient\.dll"\);\s+#endif/g;
+ for(const source of [upstream,earlier])for(const upstreamHandshake of [false,true]){
+  const output=helperClientSource(source,{upstreamHandshake});
+  assert.equal(output.match(byName)?.length,1,'one by-name load under _WIN64 and one otherwise');
+  assert.equal(output.match(/LoadLibrary(?:Ex)?A\(/g)?.length,2,'no other ANSI library load');
+  assert.doesNotMatch(output,/Program Files/);
+  assert.doesNotMatch(output,/set_platform_env|SetEnvironmentVariableW\(L"SteamPath"/);
+ }
+ assert.throws(()=>helperClientSource(upstream.replace(load,'')),/Pinned steamclient load boundary changed/);
+ assert.throws(()=>helperClientSource(upstream.replace(load,m=>m+'\n    '+m)),/Pinned steamclient load boundary changed/);
+});
