@@ -123,7 +123,7 @@ RPGMakerDecrypter builds from its exact upstream source commit with separate `os
 | --- | --- | --- |
 | [KosmicKrisp](https://gitlab.freedesktop.org/mesa/mesa) geometry/transform-feedback adaptation | `vulkan-kosmickrisp-gles32` | MacLauncher geometry-shader and transform-feedback implementation |
 | [MoltenVK](https://github.com/KhronosGroup/MoltenVK) scene recording adaptation | `vulkan-moltenvk-scene` | MoltenVK 1.4.2 that records scene operations on the original Metal command buffer and forwards temporal frames to MacLauncher graphics |
-| [VKD3D-Proton](https://github.com/HansKristian-Work/vkd3d-proton) | `vkd3d-proton` | VKD3D-Proton 3.2 with MetalFX upscaling for DLSS Super Resolution and Ray Reconstruction, and an NGX core that records each evaluation as a temporal frame |
+| [VKD3D-Proton](https://github.com/HansKristian-Work/vkd3d-proton) | `vkd3d-proton` | VKD3D-Proton 3.2 with MetalFX upscaling for DLSS Super Resolution and Ray Reconstruction, an NGX core that records each evaluation as a temporal frame, and HDR10 and scRGB swapchain colour spaces when `DXVK_HDR=1` is set |
 | WineVulkan scene adapter | `winevulkan-scene` | Scene recording in the Wine Vulkan layer of CrossOver 26.3, forwarding to the original native and WOW64 code |
 | [FidelityFX](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK) API adapter | `fidelityfx-api` | Proxies for the FidelityFX API Vulkan and Direct3D 12 DLLs that keep the original exports and record upscale dispatches as temporal frames |
 | GameMaker OpenGL helper | `gamemaker-opengl-helper` | Software OpenGL integration for selected official GameMaker runners |
