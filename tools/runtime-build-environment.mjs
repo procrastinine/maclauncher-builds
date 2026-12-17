@@ -23,7 +23,7 @@ export function runtimeBuildEnvironment(build,{environment=process.env,platform=
    }
   }
   if(platform==='darwin'&&names.size){
-   // Tools installed from the locked wheels (build-tools.mjs) are linked like Linux tools; the rest are formulae.
+   // Tools installed from the locked wheels and release archives (build-tools.mjs) are linked like Linux tools; the rest are formulae.
    const selected=darwinToolSelection([...names],cpu);
    const search={...environment,PATH:[path.join(installedToolsDirectory(environment),'bin'),environment.PATH].filter(Boolean).join(path.delimiter)};
    for(const name of selected.commands){

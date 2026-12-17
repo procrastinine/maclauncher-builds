@@ -14,6 +14,7 @@
     "tools/build-runtime.mjs",
     "tools/cleanup-runner.mjs",
     "tools/darwin-build-requirements.txt",
+    "tools/darwin-build-archives.json",
     "tools/linux-build-requirements.txt",
     "tools/network-action.cjs",
     "tools/output-warnings.mjs"

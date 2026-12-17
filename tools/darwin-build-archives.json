@@ -1,0 +1,14 @@
+{
+ "git-lfs": {
+  "version": "3.8.1",
+  "commands": {"git-lfs": "git-lfs-3.8.1/git-lfs"},
+  "x64": {"url": "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-darwin-amd64-v3.8.1.zip", "sha256": "4292b3518e717e53c20a6c2c0696e2069a21e97500ad14b80b06bd52de8f3b72"},
+  "arm64": {"url": "https://github.com/git-lfs/git-lfs/releases/download/v3.8.1/git-lfs-darwin-arm64-v3.8.1.zip", "sha256": "0ba10e897e0496412cd86eacaed4ed554c97ddc29bc5c709d28faa5eaaa2222c"}
+ },
+ "go": {
+  "version": "1.27.5",
+  "commands": {"go": "go/bin/go", "gofmt": "go/bin/gofmt"},
+  "x64": {"url": "https://go.dev/dl/go1.27.5.darwin-amd64.tar.gz", "sha256": "830cfc7aa9cac957f03908131bee2a0e0e5d5b22f1596e2b5dcdd8740e1ee597"},
+  "arm64": {"url": "https://go.dev/dl/go1.27.5.darwin-arm64.tar.gz", "sha256": "fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0"}
+ }
+}

@@ -41,7 +41,7 @@ export function prepareBuildHost({build,label,runner,rustToolchain,install=true,
    const toolEnvironment={...current(),HOMEBREW_NO_AUTO_UPDATE:'1',HOMEBREW_NO_INSTALL_CLEANUP:'1',HOMEBREW_NO_INSTALL_UPGRADE:'1'};delete toolEnvironment.GITHUB_PATH;
    installTools(build.tools,{platform,cpu,environment:toolEnvironment,execute:run});
   }
-  if(platform==='linux'&&build.tools.includes('uv')||platform==='darwin'&&darwinToolSelection(build.tools,cpu).wheels.length)paths.push(path.join(installedToolsDirectory(environment),'bin'));
+  if(platform==='linux'&&build.tools.includes('uv')||platform==='darwin'&&darwinToolSelection(build.tools,cpu).commands.length)paths.push(path.join(installedToolsDirectory(environment),'bin'));
  }
  if(build.rustComponents?.length||build.rustTargets?.length){
   if(rustToolchain)env.RUSTUP_TOOLCHAIN=rustToolchain;
