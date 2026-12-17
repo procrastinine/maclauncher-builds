@@ -32,6 +32,13 @@
       "ninja",
       "Jinja2",
       "MarkupSafe"
+    ],
+    "host": [
+      "cmake",
+      "ninja",
+      "meson",
+      "pkgconf",
+      "uv"
     ]
   },
   "wheels": [
@@ -97,6 +104,41 @@
       "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
       "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
       "bytes": 134899
+    },
+    {
+      "name": "cmake",
+      "version": "4.5.1",
+      "url": "https://files.pythonhosted.org/packages/f2/d5/aff5921cd3d6aaedac40498690de967c324445c031084f4f0f3bd7acfc77/cmake-4.5.1-py3-none-macosx_10_10_universal2.whl",
+      "sha256": "0186dbbe478778bf84be5285ae3ed7efdf16cd7956aa10b150b52d3d3846c853",
+      "bytes": 56761098
+    },
+    {
+      "name": "pkgconf",
+      "version": "3.0.7.post0",
+      "url": "https://files.pythonhosted.org/packages/df/ea/3d7f83f95f53190d1b9abb9f67b5dfdc3ece092110a0bc1fc60115dcfad9/pkgconf-3.0.7.post0-py3-none-macosx_10_9_x86_64.whl",
+      "sha256": "3a688f02e12602b4a2be79d9a54ed598d5c44fc2fe042a7501aae53054e4688d",
+      "bytes": 65321
+    },
+    {
+      "name": "pkgconf",
+      "version": "3.0.7.post0",
+      "url": "https://files.pythonhosted.org/packages/bf/67/fcd20a9e78fd6bba952e982a86e98e0240a95a216143eab389cbef045d43/pkgconf-3.0.7.post0-py3-none-macosx_11_0_arm64.whl",
+      "sha256": "47cbf6889d84297b9a4e1741ae016daa4e198f3ec8bab7ce74554cc50b77cce4",
+      "bytes": 63377
+    },
+    {
+      "name": "uv",
+      "version": "0.13.6",
+      "url": "https://files.pythonhosted.org/packages/33/55/ff10d3f756c39a239e492e57262bd22fcda412a9f85a268175447cf33b09/uv-0.13.6-py3-none-macosx_10_12_x86_64.whl",
+      "sha256": "95f042b95e67ef8c3d3569bb6e9d895e592002c5e871cf3f1afe407c9d77a294",
+      "bytes": 17172613
+    },
+    {
+      "name": "uv",
+      "version": "0.13.6",
+      "url": "https://files.pythonhosted.org/packages/f4/14/77230cc4f6a73a31578cb8070a5f67f58a76946ead643ae8a4155620d6da/uv-0.13.6-py3-none-macosx_11_0_arm64.whl",
+      "sha256": "51361029b7cf91185d0092c4b356d110b4ad629e9cb11593f1e006ac72a72ca9",
+      "bytes": 14344205
     }
   ]
 }
