@@ -7,6 +7,45 @@
       "schemaVersion": 2,
       "id": "xsystem4",
       "version": "MCLv11",
+      "arch": "arm64",
+      "launcherArchitectures": [
+        "arm64"
+      ],
+      "minimumMacOS": "13.0",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "0c732b1bb5bf0d218c8f9cdc6e4442ddfe5e3e78e2e11cd49694eab8542332c9",
+      "sourceSha256": "0c732b1bb5bf0d218c8f9cdc6e4442ddfe5e3e78e2e11cd49694eab8542332c9",
+      "updatePolicy": "manual",
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "5610fe733f1bb5a4a841b13cc56ad84fc12952e6"
+      },
+      "asset": {
+        "filename": "xsystem4-MCLv11-arm64.tar.gz",
+        "sha256": "062b8fb28a91cbef04021dc33a91269d2f506819adbe451eb3210def22aefcd1",
+        "bytes": 21407571,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/xsystem4%2FvMCLv11%2Farm64/xsystem4-MCLv11-arm64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "5610fe733f1bb5a4a841b13cc56ad84fc12952e6",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50163488689",
+        "runAttempt": "1",
+        "definitionDigest": "8f99f672cdff7e6b50d476bf485830b9398613410c837c93282f5ff1bd88702b"
+      },
+      "tag": "xsystem4/vMCLv11/arm64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "xsystem4",
+      "version": "MCLv11",
       "arch": "x64",
       "launcherArchitectures": [
         "arm64",
