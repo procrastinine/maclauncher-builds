@@ -1,5 +1,5 @@
 diff --git a/libs/vkd3d/command.c b/libs/vkd3d/command.c
-index c6f6ee8..4cf8400 100644
+index c97af6a0..02d66afa 100644
 --- a/libs/vkd3d/command.c
 +++ b/libs/vkd3d/command.c
 @@ -24,6 +24,7 @@
@@ -10,7 +10,7 @@ index c6f6ee8..4cf8400 100644
  #ifdef VKD3D_ENABLE_RENDERDOC
  #include "vkd3d_renderdoc.h"
  #endif
-@@ -6572,6 +6573,13 @@ HRESULT STDMETHODCALLTYPE d3d12_command_list_QueryInterface(d3d12_command_list_i
+@@ -6573,6 +6574,13 @@ HRESULT STDMETHODCALLTYPE d3d12_command_list_QueryInterface(d3d12_command_list_i
          return S_OK;
      }
  
@@ -24,7 +24,7 @@ index c6f6ee8..4cf8400 100644
      if (IsEqualGUID(iid, &IID_ID3DDestructionNotifier))
      {
          ID3DDestructionNotifier_AddRef(&command_list->destruction_notifier.ID3DDestructionNotifier_iface);
-@@ -9432,6 +9440,35 @@ static void STDMETHODCALLTYPE d3d12_command_list_Dispatch(d3d12_command_list_ifa
+@@ -9455,6 +9463,35 @@ static void STDMETHODCALLTYPE d3d12_command_list_Dispatch(d3d12_command_list_ifa
      d3d12_command_list_check_compute_barrier(list);
  }
  
@@ -60,7 +60,7 @@ index c6f6ee8..4cf8400 100644
  static void STDMETHODCALLTYPE d3d12_command_list_CopyBufferRegion(d3d12_command_list_iface *iface,
          ID3D12Resource *dst, UINT64 dst_offset, ID3D12Resource *src, UINT64 src_offset, UINT64 byte_count)
  {
-@@ -23037,6 +23074,7 @@ static struct d3d12_command_list *unsafe_impl_from_ID3D12CommandList(ID3D12Comma
+@@ -23325,6 +23362,7 @@ static struct d3d12_command_list *unsafe_impl_from_ID3D12CommandList(ID3D12Comma
  }
  
  extern CONST_VTBL struct ID3D12GraphicsCommandListExt2Vtbl d3d12_command_list_vkd3d_ext_vtbl;
@@ -68,7 +68,7 @@ index c6f6ee8..4cf8400 100644
  
  static void d3d12_command_list_init_attachment_info(VkRenderingAttachmentInfo *attachment_info)
  {
-@@ -23138,6 +23176,7 @@ static HRESULT d3d12_command_list_init(struct d3d12_command_list *list, struct d
+@@ -23426,6 +23464,7 @@ static HRESULT d3d12_command_list_init(struct d3d12_command_list *list, struct d
      list->type = type;
  
      list->ID3D12GraphicsCommandListExt_iface.lpVtbl = &d3d12_command_list_vkd3d_ext_vtbl;
@@ -77,10 +77,10 @@ index c6f6ee8..4cf8400 100644
      hash_map_init(&list->query_resolve_lut,
              vkd3d_query_lookup_entry_hash,
 diff --git a/libs/vkd3d/meson.build b/libs/vkd3d/meson.build
-index 873a89f..74e6110 100644
+index 2ed3fc31..b415f1a7 100644
 --- a/libs/vkd3d/meson.build
 +++ b/libs/vkd3d/meson.build
-@@ -71,6 +71,7 @@ vkd3d_src = [
+@@ -69,6 +69,7 @@ vkd3d_src = [
    'cache.c',
    'command.c',
    'command_list_vkd3d_ext.c',
@@ -89,10 +89,10 @@ index 873a89f..74e6110 100644
    'd3dkmt.c',
    'device.c',
 diff --git a/libs/vkd3d/vkd3d_private.h b/libs/vkd3d/vkd3d_private.h
-index 8024485..a5155c8 100644
+index 058cad17..9550a41a 100644
 --- a/libs/vkd3d/vkd3d_private.h
 +++ b/libs/vkd3d/vkd3d_private.h
-@@ -3412,6 +3412,8 @@ struct d3d12_command_list
+@@ -3448,6 +3448,8 @@ struct d3d12_command_list
  {
      d3d12_command_list_iface ID3D12GraphicsCommandList_iface;
      d3d12_command_list_vkd3d_ext_iface ID3D12GraphicsCommandListExt_iface;

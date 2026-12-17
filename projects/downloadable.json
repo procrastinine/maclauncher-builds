@@ -3813,10 +3813,14 @@
       {
         "version": "3.1-MCLv2",
         "label": "VKD3D-Proton 3.1 with signed NGX forwarding"
+      },
+      {
+        "version": "3.2-MCLv3",
+        "label": "VKD3D-Proton 3.2 with signed NGX forwarding"
       }
     ],
     "build": {
-      "version": "3.1-MCLv2",
+      "version": "3.2-MCLv3",
       "command": "tools/build-vkd3d-proton.mjs",
       "architectures": [
         "universal"

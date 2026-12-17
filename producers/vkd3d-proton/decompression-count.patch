@@ -11,7 +11,7 @@ Source-Revision: 161d7a8495d041d2901d07ff3b4fffeed9be1a4b
 Original-Commit: 7ae988220f8212439527da17b3149a9f0a30b18b
 SPDX-License-Identifier: LGPL-2.1-or-later
 
-Applied to vkd3d-proton 4522cc1a8b1347f1ab1b0f7b14a23ed9444d95d1.
+Applied to vkd3d-proton 16ff748bd71a8662ac993fdf66f79370357608c4 (v3.2).
 Scalar layout keeps the three count words at offsets 0, 4 and 8, the
 reserved word at offset 12 and the region records at offset 16.
 ---
@@ -20,6 +20,7 @@ reserved word at offset 12 and the region records at offset 16.
  2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/libs/vkd3d/shaders/cs_emit_nv_memory_decompression_regions.comp b/libs/vkd3d/shaders/cs_emit_nv_memory_decompression_regions.comp
+index 2978f0bb..932a0291 100644
 --- a/libs/vkd3d/shaders/cs_emit_nv_memory_decompression_regions.comp
 +++ b/libs/vkd3d/shaders/cs_emit_nv_memory_decompression_regions.comp
 @@ -43,7 +43,7 @@ struct memory_region_t {
@@ -41,6 +42,7 @@ diff --git a/libs/vkd3d/shaders/cs_emit_nv_memory_decompression_regions.comp b/l
    // Compute absolute VAs for vkCmdDecompressMemoryIndirectCountNV
    region_buffer.memory_regions[out_index] = memory_region_t(
 diff --git a/libs/vkd3d/shaders/cs_emit_nv_memory_decompression_workgroups.comp b/libs/vkd3d/shaders/cs_emit_nv_memory_decompression_workgroups.comp
+index aea1124c..2a53b5b6 100644
 --- a/libs/vkd3d/shaders/cs_emit_nv_memory_decompression_workgroups.comp
 +++ b/libs/vkd3d/shaders/cs_emit_nv_memory_decompression_workgroups.comp
 @@ -48,7 +48,7 @@ struct memory_region_t {
