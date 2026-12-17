@@ -890,10 +890,14 @@
       {
         "version": "0.10.8.937-MCLv2",
         "label": "impacto Windows-game profile 0.10.8.937-MCLv2"
+      },
+      {
+        "version": "0.10.9.1155-MCLv3",
+        "label": "impacto Windows-game profile 0.10.9.1155-MCLv3"
       }
     ],
     "build": {
-      "version": "0.10.8.937-MCLv2",
+      "version": "0.10.9.1155-MCLv3",
       "command": "tools/build-impacto.mjs",
       "architectures": [
         "arm64"
