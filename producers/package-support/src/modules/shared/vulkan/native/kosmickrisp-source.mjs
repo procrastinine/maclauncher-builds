@@ -53,7 +53,10 @@ edit('vulkan/kk_shader.c', s => {
          aux[i]->info.workgroup_size[0] = i ? 1 : KK_POLY_WG_SIZE;
          aux[i]->info.workgroup_size[1] = aux[i]->info.workgroup_size[2] = 1;
          msl_preprocess_nir(aux[i]);
-         kk_compile_msl(pdev, aux[i], state, &shader->gs_aux[i]);
+         /* KK_WORKAROUND_19: the count kernel runs on the geometry grid, which
+          * can be indirect; the pre-GS kernel is one direct thread. */
+         kk_compile_msl(pdev, aux[i], state, &shader->gs_aux[i],
+                        i == 0 && apply_wa19);
       }`);
  s=s.replace('         kk_msl_copy(&vs->gs_main, &s->gs_main);', `         kk_msl_copy(&vs->gs_main, &s->gs_main);
          info->has_geometry = true;
