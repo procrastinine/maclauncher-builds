@@ -43,6 +43,7 @@ export async function assemble({project:id,version,arch,output,work,compiled:{so
   addLicense(work,"SHA1",path.join(root,'producers/package-support/src/modules/gamemaker/runtime/licenses/butterscotch/LICENSE-sha1.txt'));
   addLicense(work,"stb_ds",path.join(root,'producers/package-support/src/modules/gamemaker/runtime/licenses/butterscotch/LICENSE-stb-ds.txt'));
   addLicense(work,"stb_image",path.join(root,'producers/package-support/src/modules/gamemaker/runtime/licenses/butterscotch/LICENSE-stb-image.txt'));
+  addLicense(work,"Wuffs",path.join(root,'producers/package-support/src/modules/gamemaker/runtime/licenses/butterscotch/LICENSE-wuffs.txt'));
   addLicense(work,"stb_image_write",path.join(root,'producers/package-support/src/modules/gamemaker/runtime/licenses/butterscotch/LICENSE-stb-image-write.txt'));
   addLicense(work,"stb_vorbis",path.join(root,'producers/package-support/src/modules/gamemaker/runtime/licenses/butterscotch/LICENSE-stb-vorbis.txt'));
   addLicense(work,"Khronos platform",path.join(root,'producers/package-support/src/modules/gamemaker/runtime/licenses/butterscotch/LICENSE-khrplatform.txt'));
