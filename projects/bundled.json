@@ -1387,10 +1387,14 @@
       {
         "version": "MCLv8",
         "label": "Android Java converter MCLv8"
+      },
+      {
+        "version": "MCLv9",
+        "label": "Android Java converter MCLv9"
       }
     ],
     "build": {
-      "version": "MCLv8",
+      "version": "MCLv9",
       "command": "tools/build-android-java-converter.mjs",
       "architectures": [
         "arm64"
