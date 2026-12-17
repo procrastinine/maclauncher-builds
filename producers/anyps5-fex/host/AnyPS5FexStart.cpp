@@ -241,6 +241,13 @@ int ChangeMask(int How, const Set* Requested, Set* Previous) {
   return 0;
 }
 } // namespace GuestSignals
+// libkernel_sys's aio announces a completion with a queued value signal (SIGEV_SIGNAL, SIGEV_THREAD_ID). No guest signal
+// is delivered on this route, so none is queued: the send is done and leaves no ticket to take back.
+extern "C" int SendValueSignal_nid_no_patch(int, std::int32_t, std::int64_t, std::int64_t, bool, std::uint64_t* Ticket) {
+  *Ticket = 0;
+  return 0; // SignalSendDone
+}
+extern "C" void TakeValueSignal_nid_no_patch(int, std::uint64_t) {}
 
 extern "C" {
 // siginterrupt's set: a handler installed with signal() for a signal in it has no SA_RESTART.
@@ -1097,6 +1104,28 @@ void* dlopen_nid_postfix(const char* Path, int Flags) {
     Found = Names.end() - 1;
   }
   return reinterpret_cast<void*>(RuntimeModules::HostLibraryHandles + (Found - Names.begin()));
+}
+// libSceSysmodule's own arm64 code unloads and closes what it loaded: a guest module stays loaded (StopUnloadModule),
+// and a handle dlopen returned stays valid for its module or host library; any other handle fails.
+int sceKernelStopUnloadModule(int Handle, std::size_t Arguments, const void* ArgumentPointer, std::uint32_t Flags, const void* Options, int* Result) {
+  return RuntimeModules::StopUnloadModule(Handle, Arguments, reinterpret_cast<std::uint64_t>(ArgumentPointer), Flags, Options, Result);
+}
+int dlclose_nid_postfix(void* Handle) {
+  const auto Value = reinterpret_cast<std::intptr_t>(Handle);
+  if (Value == 1) {
+    return 0;
+  }
+  if (Value >= RuntimeModules::HostLibraryHandles) {
+    std::lock_guard Guard(RuntimeModules::HostLibrariesLock);
+    return static_cast<std::size_t>(Value - RuntimeModules::HostLibraryHandles) < RuntimeModules::HostLibraries.size() ? 0 : -1;
+  }
+  return Value >= 1 && static_cast<std::size_t>(Value) <= Modules.size() ? 0 : -1;
+}
+// AnyPS5's arm64 libraries (libSceAgcDriver, libScePosixForWebKit) call sceKernelDebugRaiseException directly; it reports
+// the codes and continues, as the guest's import does.
+int sceKernelDebugRaiseException(int First, int Second) {
+  Guest::RaiseException(First, Second);
+  return 0;
 }
 }
 

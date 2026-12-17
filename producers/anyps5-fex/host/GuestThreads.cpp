@@ -61,6 +61,7 @@ struct Attributes {
   int Policy = 2; // SCHED_OTHER
   int Priority = 700;
   std::uint64_t Affinity = 0x7f;
+  int Scope = 2; // PTHREAD_SCOPE_SYSTEM
 };
 
 struct Thread {
@@ -86,6 +87,13 @@ struct Thread {
 thread_local Thread* Self = nullptr;
 Thread InitialThread;
 std::atomic<int> NextThreadId {1};
+// Every record Create and AdoptHostThread make, for libkernel's live-thread queries (GuestThreads::LiveThreads).
+std::mutex RegistryMutex;
+std::vector<Thread*> Registry;
+void Register(Thread* T) {
+  std::lock_guard Guard(RegistryMutex);
+  Registry.push_back(T);
+}
 
 struct Key {
   bool Used = false;
@@ -220,6 +228,7 @@ int Create(std::uint64_t* Out, const std::uint64_t* AttributeSlot, std::uint64_t
   T->Detached = T->Settings.DetachState == CreateDetached;
   T->Name = Name ? Name : "";
   T->Id = NextThreadId.fetch_add(1);
+  Register(T);
   T->ThreadPointer = Ps5::AllocateStaticTls();
   reinterpret_cast<std::uint64_t*>(T->ThreadPointer)[2] = reinterpret_cast<std::uint64_t>(T);
   *Out = reinterpret_cast<std::uint64_t>(T);
@@ -948,7 +957,10 @@ int Rename(std::uint64_t Handle, const char* Name) {
     return EINVAL;
   }
   auto* T = ThreadOf(Handle);
-  T->Name = Name;
+  {
+    std::lock_guard Lock(T->Lock);
+    T->Name = Name;
+  }
   if (T == &Current()) {
     pthread_setname_np(T->Name.substr(0, 63).c_str());
   }
@@ -1344,6 +1356,11 @@ struct HostAdoption {
     if (Stack.second) {
       ReturnStack(Stack);
     }
+    // An adopted host thread's record ends with the thread (a thread Create started ends in Start).
+    if (Self && Self != &InitialThread) {
+      std::lock_guard Lock(Self->Lock);
+      Self->Finished = true;
+    }
   }
 };
 thread_local HostAdoption Adoption;
@@ -1354,6 +1371,7 @@ void AdoptHostThread() {
     T = new Thread;
     T->Id = NextThreadId.fetch_add(1);
     T->Name = "host";
+    Register(T);
     T->Detached = true;
     T->ThreadPointer = Ps5::AllocateStaticTls();
     reinterpret_cast<std::uint64_t*>(T->ThreadPointer)[2] = reinterpret_cast<std::uint64_t>(T);
@@ -1386,6 +1404,37 @@ void AdoptInitialThread(std::uint64_t ThreadPointer) {
 void SetInitialStack(std::uint64_t Base, std::uint64_t Size) {
   InitialThread.Settings.StackAddr = Base;
   InitialThread.Settings.StackSize = Size;
+}
+
+std::vector<LiveThread> LiveThreads() {
+  std::vector<LiveThread> Live;
+  {
+    std::lock_guard Lock(InitialThread.Lock);
+    if (InitialThread.Started) {
+      Live.push_back({InitialThread.Id, InitialThread.Name});
+    }
+  }
+  std::lock_guard Guard(RegistryMutex);
+  for (Thread* T : Registry) {
+    std::lock_guard Lock(T->Lock);
+    if (T->Started && !T->Finished) {
+      Live.push_back({T->Id, T->Name});
+    }
+  }
+  return Live;
+}
+
+bool IsInitialThread() {
+  return Self == &InitialThread;
+}
+
+bool IsLive(std::uint64_t Handle) {
+  auto* T = ThreadOf(Handle);
+  if (!T) {
+    return false;
+  }
+  std::lock_guard Lock(T->Lock);
+  return T->Started && !T->Finished;
 }
 
 } // namespace GuestThreads
@@ -1526,6 +1575,109 @@ int pthread_mutex_isowned_np_nid_postfix(std::uint64_t* Slot) {
 // libkernel_sys's scePthreadSetDefaultstacksize and pthread_attr_setdefaultstacksize_np.
 bool SetDefaultStackSize_nid_no_patch(std::size_t Size) {
   return SetDefaultstacksize(Size) == 0;
+}
+// libkernel_sys, libSceNpCommon, libSceFont and libSceCommonDialog call these directly as well.
+int scePthreadDetach(std::uint64_t Handle) {
+  return SceOf<&Detach, std::uint64_t>(Handle);
+}
+int scePthreadAttrSetdetachstate(std::uint64_t* Attributes, int State) {
+  return SceOf<&AttrSetdetachstate, std::uint64_t*, int>(Attributes, State);
+}
+std::uint64_t scePthreadGetspecific(std::uint32_t Key) {
+  return SceGetspecific(Key);
+}
+int scePthreadMutexattrSetprotocol(std::uint64_t* Attributes, int Protocol) {
+  return SceOf<&MutexattrSetprotocol, std::uint64_t*, int>(Attributes, Protocol);
+}
+int pthread_mutex_init_nid_postfix(std::uint64_t* Slot, const std::uint64_t* Attributes) {
+  return MutexInit(Slot, Attributes);
+}
+int pthread_mutexattr_init_nid_postfix(std::uint64_t* Attributes) {
+  return MutexattrInit(Attributes);
+}
+std::uint64_t pthread_self_nid_postfix() {
+  return SelfHandle();
+}
+// No thread is cancelled on this route (KernelThreadRecord.cpp): the cancel state is kept per thread and testing for
+// cancellation does nothing.
+int scePthreadSetcancelstate(int State, int* Previous) {
+  static thread_local int CancelState = 0; // PTHREAD_CANCEL_ENABLE
+  if (State != 0 && State != 1) {
+    return Sce(EINVAL);
+  }
+  if (Previous) {
+    *Previous = CancelState;
+  }
+  CancelState = State;
+  return 0;
+}
+void scePthreadTestcancel() {}
+// A PS5 process does not fork, so the handlers are accepted and never run.
+int pthread_atfork_nid_postfix(void (*)(), void (*)(), void (*)()) {
+  return 0;
+}
+int pthread_attr_getscope_nid_postfix(const std::uint64_t* Slot, int* Scope) {
+  if (!Slot || !*Slot || !Scope) {
+    return EINVAL;
+  }
+  *Scope = reinterpret_cast<const Attributes*>(*Slot)->Scope;
+  return 0;
+}
+int pthread_attr_setscope_nid_postfix(std::uint64_t* Slot, int Scope) {
+  if (!Slot || !*Slot || (Scope != 0 && Scope != 2)) {
+    return EINVAL;
+  }
+  reinterpret_cast<Attributes*>(*Slot)->Scope = Scope;
+  return 0;
+}
+// The concurrency level is a hint that FreeBSD records and returns.
+static std::atomic<int> Concurrency {0};
+int pthread_getconcurrency_nid_postfix() {
+  return Concurrency.load(std::memory_order_relaxed);
+}
+int pthread_setconcurrency_nid_postfix(int Level) {
+  if (Level < 0) {
+    return EINVAL;
+  }
+  Concurrency.store(Level, std::memory_order_relaxed);
+  return 0;
+}
+// libkernel's CPU-clock id of a thread (its CPU clock bit and the thread's id); no thread's CPU clock is registered on
+// this route (GuestThreadCpuNanos in KernelThreadRecord.cpp), so reading that clock fails as for an unknown thread.
+int pthread_getcpuclockid_nid_postfix(std::uint64_t Handle, int* ClockId) {
+  if (!Handle) {
+    return EINVAL;
+  }
+  if (!ClockId) {
+    return EFAULT;
+  }
+  *ClockId = static_cast<int>(0x80000000u | static_cast<std::uint32_t>(ThreadOf(Handle)->Id));
+  return 0;
+}
+// pthread_join with a CLOCK_REALTIME deadline.
+int pthread_timedjoin_np_nid_postfix(std::uint64_t Handle, std::uint64_t* Value, const GuestTimespec* Deadline) {
+  if (!Deadline || Deadline->Seconds < 0 || Deadline->Nanoseconds < 0 || Deadline->Nanoseconds >= 1'000'000'000) {
+    return EINVAL;
+  }
+  auto* T = ThreadOf(Handle);
+  if (!T) {
+    return ESRCH;
+  }
+  if (T == Self) {
+    return EDEADLK;
+  }
+  std::unique_lock Lock(T->Lock);
+  if (T->Detached) {
+    return EINVAL;
+  }
+  if (!T->Done.wait_until(Lock, DeadlineOf(Deadline, 0), [T] { return T->Finished; })) {
+    return ETIMEDOUT;
+  }
+  T->Detached = true;
+  if (Value) {
+    *Value = T->Result;
+  }
+  return 0;
 }
 }
 

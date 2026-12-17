@@ -5,7 +5,10 @@
 #include "FexGuest.h"
 
 #include <cstddef>
+#include <cstdint>
+#include <string>
 #include <utility>
+#include <vector>
 
 namespace GuestThreads {
 
@@ -22,5 +25,17 @@ bool OwnsExport(const char* Name);
 void AdoptInitialThread(std::uint64_t ThreadPointer);
 // The initial thread's guest stack, as its attributes report it.
 void SetInitialStack(std::uint64_t Base, std::uint64_t Size);
+
+// The threads that have started and not finished, the initial thread first, with their ids and names, for libkernel's
+// live-thread queries (KernelThreadRecord.cpp).
+struct LiveThread {
+  std::int64_t Id;
+  std::string Name;
+};
+std::vector<LiveThread> LiveThreads();
+// Whether the calling thread runs the guest's initial thread.
+bool IsInitialThread();
+// Whether a pthread handle names a thread that has started and not finished.
+bool IsLive(std::uint64_t Handle);
 
 } // namespace GuestThreads
