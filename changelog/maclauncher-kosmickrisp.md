@@ -1,5 +1,13 @@
 # MacLauncher KosmicKrisp
 
+## 27.0.0-devel-MCLv16
+
+The driver is built from Mesa e93e5c6d7ad (November 28, 2026). Mesa now provides 4-byte index buffer alignment on macOS 26, Xcode capture control and command buffer labels through debug utils, input attachment views with base layer and level offsets, linear filtering of 32-bit float formats and BC formats where the GPU supports them, native image view minimum LOD and the additional texel buffer formats on M6, the constant address space for constant global loads, and the reworked workarounds 10, 14 and 19.
+
+Workaround 19, for threadgroup spills under indirect compute dispatch on M1 and M2, applies to the compute kernels of geometry pipelines. Graphics pipelines that name a color attachment format the GPU cannot render to fail creation. Occlusion queries that span several Metal render encoders accumulate their samples. Index buffer ranges passed to Metal contain only complete indices. Rendering without attachments sizes its render target to include the render-area offset. Finished MSL source text keeps only its used length. A native command buffer holds at most 4096 encoders before recording continues in a new one. Internal copies, blits and clears that set their own set zero leave the application's set zero push descriptors in place. Geometry unrolls skip draws with no instances and scan for restart indices only when primitive restart is on. Compute pipelines release their precompiled NIR after compilation, and serialized NIR keeps only its used length.
+
+Applications that the driver configuration marks as using the depth bounds test only to cull work (the idTech engine) are reported depthBounds in every emulation mode and draw without the depth bounds test on Apple7 to Apple9.
+
 ## 27.0.0-devel-MCLv15
 
 On macOS, an opaque Vulkan swapchain publishes its composition mode to the presentation layer while keeping the native Metal layer non-opaque. Its final blit writes alpha one.

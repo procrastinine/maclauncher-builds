@@ -2181,10 +2181,14 @@
       {
         "version": "27.0.0-devel-MCLv9",
         "label": "KosmicKrisp geometry and transform feedback 27.0.0-devel-MCLv9"
+      },
+      {
+        "version": "27.0.0-devel-MCLv10",
+        "label": "KosmicKrisp geometry and transform feedback 27.0.0-devel-MCLv10"
       }
     ],
     "build": {
-      "version": "27.0.0-devel-MCLv9",
+      "version": "27.0.0-devel-MCLv10",
       "command": "tools/build-vulkan-kosmickrisp.mjs",
       "architectures": [
         "arm64"
@@ -3913,10 +3917,14 @@
       {
         "version": "27.0.0-devel-MCLv15",
         "label": "MacLauncher KosmicKrisp 27.0.0-devel-MCLv15"
+      },
+      {
+        "version": "27.0.0-devel-MCLv16",
+        "label": "MacLauncher KosmicKrisp 27.0.0-devel-MCLv16"
       }
     ],
     "build": {
-      "version": "27.0.0-devel-MCLv15",
+      "version": "27.0.0-devel-MCLv16",
       "command": "producers/kosmickrisp/build-runtime.mjs",
       "architectures": [
         "arm64",
