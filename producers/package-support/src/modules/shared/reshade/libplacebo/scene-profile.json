@@ -2,12 +2,12 @@
   "SOURCE": {
     "origin": "https://github.com/haasn/libplacebo.git",
     "gitlink": "producers/package-support/src/external/libplacebo",
-    "version": "7.360.1",
+    "version": "7.387.0",
     "license": "LGPL-2.1-or-later"
   },
   "VULKAN_HEADERS": {
     "origin": "https://github.com/KhronosGroup/Vulkan-Headers.git",
-    "revision": "450bd2232225d6c7728a4108055ac2e37cef6475",
+    "revision": "74d8a6cb930c68ef617b202c3ff3c59d919e086b",
     "license": "Apache-2.0 OR MIT"
   }
 }

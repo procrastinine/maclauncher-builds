@@ -17,7 +17,7 @@ export function sceneDependencies(checkout){
   return {vulkanHeaders:{...VULKAN_HEADERS,revision:git(["rev-parse",tree+":3rdparty/Vulkan-Headers"])},
     fastFloat:{origin:git(["config","--blob",tree+":.gitmodules","--get","submodule.3rdparty/fast_float.url"]),revision:git(["rev-parse",tree+":3rdparty/fast_float"])}};
 }
-const originals={"src/shaders/custom_mpv.c":"0091602f4d94a5e23de05b560a43658c1cffcc50455012a323f23c814ef5a984","src/include/libplacebo/shaders/custom.h":"eb7c317f6c93ce76a67f5e622d5c784e702545752a88535a4eb577fdcc74e50e"};
+const originals={"src/shaders/custom_mpv.c":"bb4e8e1bcfa8e146cdcabf3f89f1b7aec199178e5ad1befa813cfe8e3f01d2ae","src/include/libplacebo/shaders/custom.h":"eb7c317f6c93ce76a67f5e622d5c784e702545752a88535a4eb577fdcc74e50e"};
 const sha=value=>crypto.createHash("sha256").update(value).digest("hex");
 function replaceOnce(source,before,after){if(source.split(before).length!==2)throw new Error("The pinned libplacebo overlay seam changed.");return source.replace(before,after);}
 export function applySceneOverlay(directory){

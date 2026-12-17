@@ -280,7 +280,7 @@
     },
     "compiler-sources": {
       "kind": "archive",
-      "description": "Original shaderc, glslang, SPIRV-Tools, SPIRV-Headers and Little CMS sources: shaderc and Little CMS at their declared revisions, the others at the revisions shaderc's DEPS pins",
+      "description": "Original shaderc, glslang, SPIRV-Tools, SPIRV-Headers and Little CMS sources: shaderc and Little CMS at their declared revisions, glslang at its declared revision, and SPIRV-Tools and SPIRV-Headers at glslang's known-good revisions",
       "entry": "source",
       "files": {
         "shaderc/DEPS": null,

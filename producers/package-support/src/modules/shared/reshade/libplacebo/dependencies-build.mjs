@@ -10,7 +10,7 @@ export const profile=JSON.parse(fs.readFileSync(new URL('./dependencies.json',im
 const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const run=(command,args,options={})=>execFileSync(command,args,{stdio:'inherit',...options});
 // Each source is an exact archive record: shaderc in producers/dependencies/shaderc.json, the others here
-// (glslang, SPIRV-Tools and SPIRV-Headers at the revisions shaderc's DEPS names).
+// (glslang and its known-good SPIRV-Tools and SPIRV-Headers revisions).
 const record=row=>row.id==='shaderc'?{...row,revision:sourceRevision(shaderc),repository:shaderc.repository}:{...row,revision:sourceRevision(row)};
 /** The dependency source records. */
 export const dependencyRecords=()=>profile.sources.map(record);
