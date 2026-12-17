@@ -4,7 +4,7 @@
   "source": {
     "gitlink": "sources/fex",
     "repository": "https://github.com/FEX-Emu/FEX.git",
-    "version": "FEX-2611.1",
+    "version": "FEX-2612.1",
     "license": "MIT",
     "submodules": [
       "External/drm-headers",
