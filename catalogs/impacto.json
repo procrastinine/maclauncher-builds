@@ -6,6 +6,45 @@
     {
       "schemaVersion": 2,
       "id": "impacto",
+      "version": "0.10.9.1155-MCLv3",
+      "arch": "arm64",
+      "launcherArchitectures": [
+        "arm64"
+      ],
+      "minimumMacOS": "13.0",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "dc94bf40550112d3aef2cc0408705bd178fc3f91cdf86e3712a306d1982f73e9",
+      "sourceSha256": "dc94bf40550112d3aef2cc0408705bd178fc3f91cdf86e3712a306d1982f73e9",
+      "updatePolicy": "manual",
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "c26c2058a129e95367280011832bb8356d3acaf0"
+      },
+      "asset": {
+        "filename": "impacto-0.10.9.1155-MCLv3-arm64.tar.gz",
+        "sha256": "3132563144fc8878cef75a0e78e66ba1422ab2ad7cfdc797994f7b7a11122cc9",
+        "bytes": 95058390,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/impacto%2Fv0.10.9.1155-MCLv3%2Farm64/impacto-0.10.9.1155-MCLv3-arm64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "c26c2058a129e95367280011832bb8356d3acaf0",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.22.3",
+          "zlib": "1.3.2.1-motley-285e94b",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50029182814",
+        "runAttempt": "1",
+        "definitionDigest": "fd822447ba18f356e31babc5880b04d99b406e542f0385ccaccfa59c65d5bec3"
+      },
+      "tag": "impacto/v0.10.9.1155-MCLv3/arm64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "impacto",
       "version": "0.10.8.937-MCLv2",
       "arch": "arm64",
       "launcherArchitectures": [
