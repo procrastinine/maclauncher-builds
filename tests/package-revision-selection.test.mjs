@@ -23,7 +23,7 @@ test('MKXP CLI passes an explicit package version independently of its pinned up
   assert.equal(producer.parseInputs([...args,'--version',version]).version,version);
   assert.equal(producer.packageVersion(version),version);
  }
- assert.equal(producer.SOURCE_SHA256,'364394e8cb3089b1f5adb12a4ab524770e743bf3973ec53e8f411ba5e11886d6');
+ assert.equal(producer.SOURCE_SHA256,'a620d2b0b387f2180c3001f0006be84e77f6b19e837cd1d8b66705c2d5e3e482');
 });
 test('MKXP refuses missing, repeated or path-shaped package versions before touching source inputs',()=>{
  assert.throws(()=>producer.parseInputs(args),/package version/);

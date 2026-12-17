@@ -6,7 +6,7 @@ The registered profiles build for Apple Silicon and target macOS 13. Their packa
 
 | Project | Source and dependencies | Command |
 | --- | --- | --- |
-| FNA | FNA 26.10, its pinned Git dependencies, the selected FNA3D revision, SDL 3.4.18 and .NET 8.0.32 | `tools/build-fna.mjs` |
+| FNA | FNA 26.12, its pinned Git dependencies, FNA3D 26.12, SDL 3.4.18 and .NET 8.0.32 | `tools/build-fna.mjs` |
 | OpenGMK | OpenGMK 0.2.0, exact ramen and udon revisions, the AppKit and CoreAudio overlays and a checked-in Cargo lock | `tools/build-opengmk.mjs` |
 | npengine | libnpengine 0.5.3, libnpa, SDL2, source-built Boost and GLEW, and the official GStreamer 1.28.7 SDK files | `tools/build-npengine.mjs` |
 | Impacto | The Windows-game profile of Impacto 0.10.8.903, source-built fonts, audio and graphics dependencies, FFmpeg with the Bink2 patch, avcpp, LibAtrac9 and magic_enum | `tools/build-impacto.mjs` |
