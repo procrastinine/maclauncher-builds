@@ -28,6 +28,7 @@ struct Pair {
 };
 template<>
 struct SysV::SysVEightbytes<Pair> {
+  static constexpr bool Valid = true;
   static constexpr char Classes[2] = {'I', 'S'};
 };
 
