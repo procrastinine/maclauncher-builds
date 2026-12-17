@@ -75,7 +75,7 @@ async function compile() {
   const compiler = await fs.readFile(compilerFile, 'utf8');
   if (compiler.split('speck=args.profile == "lossy2"').length !== 2)
     throw Error('FSR4 compiler adaptation changed.');
-  await fs.writeFile(compilerFile, compiler.replace('speck=args.profile == "lossy2"', 'speck=args.profile == "lossy2" and os.environ.get("MACLAUNCHER_LEGACY_LOSSY2") != "1"'));
+  await fs.writeFile(compilerFile, compiler.replace('speck=args.profile == "lossy2"', 'speck=args.profile == "lossy2" and __import__("os").environ.get("MACLAUNCHER_LEGACY_LOSSY2") != "1"'));
   const runtimeSource = path.join(work, 'src/fsr41x');
   await fs.writeFile(path.join(runtimeSource, 'fsr412_session.inc'), adaptLiteSession(await fs.readFile(path.join(runtimeSource, 'fsr412_session.inc'), 'utf8')));
   await fs.writeFile(path.join(runtimeSource, 'fsr41x_reduced_grid.h'), adaptReducedGrid(await fs.readFile(path.join(runtimeSource, 'fsr41x_reduced_grid.h'), 'utf8')));
