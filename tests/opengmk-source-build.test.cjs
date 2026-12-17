@@ -37,7 +37,7 @@ test("the decompiler recipe isolates its workspace and preserves upstream Rust w
   assert.deepEqual(fs.readFileSync(path.join(prepared.sourceDir, "gm8decompiler/build.rs")), originalBuild);
   const gitMetadata = spawnSync("git", ["rev-parse", "--short", "HEAD"], { cwd: prepared.sourceDir,
     env: { ...process.env, ...prepared.environment }, encoding: "utf8" });
-  assert.equal(gitMetadata.status, 0, gitMetadata.stderr); assert.equal(gitMetadata.stdout, "9ccc47a\n");
+  assert.equal(gitMetadata.status, 0, gitMetadata.stderr); assert.equal(gitMetadata.stdout, "c91afa7\n");
   assert.match(fs.readFileSync(path.join(prepared.sourceDir, ".cargo/config.toml"), "utf8"), /corresponding-source/);
   const metadata = JSON.parse(fs.readFileSync(path.join(prepared.sourceDir, "maclauncher-overlay.json")));
   assert.equal(metadata.upstreamRustUnmodified, true); assert.match(metadata.gitMetadataShimSha256, /^[a-f0-9]{64}$/);
