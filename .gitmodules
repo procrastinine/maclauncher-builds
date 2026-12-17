@@ -335,3 +335,6 @@
 [submodule "sources/fex"]
 	path = sources/fex
 	url = https://github.com/FEX-Emu/FEX.git
+[submodule "producers/dxmt/source"]
+	path = producers/dxmt/source
+	url = https://github.com/3Shain/dxmt

@@ -4,6 +4,8 @@ import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import inputs from './inputs.json' with {type:'json'};
 import {applyWindowOverlay} from './window-overlay.mjs';
+import {applyCompatibilityOverlay} from './compatibility-overlay.mjs';
+import {applyStreamlineCapture} from './streamline-capture.mjs';
 import {buildInput,llvmMingwInput} from '../../tools/build-input.mjs';
 import {declaredSource,stageSource,findBuildTool,run} from '../../tools/build-source.mjs';
 import {upstreamRevision} from '../../lib/projects.mjs';
@@ -23,7 +25,17 @@ const read=(command,args,options={})=>execFileSync(command,args,{encoding:'utf8'
 const quote=value=>"'"+String(value).replaceAll('\\','\\\\').replaceAll("'","\\'")+"'";
 const list=values=>'['+values.map(quote).join(', ')+']';
 const owned=()=>appPath('src/modules/crossover/temporal/dxmt');
-export function sourceVersion(revision){return 'v0.80-244-g'+revision.slice(0,7);}
+// DXMT's own version text is its Git description; the staged source has no Git metadata.
+export function sourceVersion(revision){
+ if(!revision.startsWith(inputs.source.revision))throw Error('DXMT source differs from its declared description.');
+ return inputs.source.description+'-g'+revision.slice(0,7);
+}
+// Each package architecture names its Windows compiler, its native CPU, Wine's library folders and its Wine SDK.
+export const TARGETS=Object.freeze({
+ arm64:Object.freeze({prefix:'arm64ec-w64-mingw32-',cpuFamily:'aarch64',args:['-marm64x'],native:'arm64',wine:'aarch64',windowsArchitecture:'arm64ec',sdk:'wineSdk'}),
+ x64:Object.freeze({prefix:'x86_64-w64-mingw32-',cpuFamily:'x86_64',args:[],native:'x86_64',wine:'x86_64',windowsArchitecture:'x86_64',sdk:'wineSdkX64'})
+});
+const target=arch=>{if(!Object.hasOwn(TARGETS,arch))throw Error('DXMT builds arm64 and x64 packages.');return TARGETS[arch];}
 export function configureVersion(source,revision){
  const file=path.join(source,'meson.build'),before=fs.readFileSync(file,'utf8');
  const expression=/dxmt_version = vcs_tag\([\s\S]*?\n\)/;
@@ -42,25 +54,29 @@ async function extract(input,destination,{members,strip=1}={}){
  return archive;
 }
 export async function prepare({arch,work}){
- if(arch!=='arm64')throw Error('This DXMT build produces the arm64 renderer and ARM64EC Windows libraries.');
+ const machine=target(arch),sdkInput=inputs[machine.sdk];
  if(!path.isAbsolute(work||'')||fs.existsSync(path.join(work,'source')))throw Error('Use a new absolute DXMT work directory.');
  fs.mkdirSync(work,{recursive:true});
  const source=path.join(work,'source'),sourceRoot=declaredSource('dxmt','dxmt'),revision=upstreamRevision('dxmt','dxmt');
+ const streamline=declaredSource('dxmt','streamline'),minhook=declaredSource('dxmt','minhook');
  const sourceFacts=await stageSource(sourceRoot,revision,source);
  for(const file of ['include/native/directx/d3d11.h','external/nvapi/nvapi.h'])if(!fs.existsSync(path.join(source,file)))throw Error('A declared DXMT source dependency is missing: '+file);
  const native=path.join(work,'llvm-source'),sdk=path.join(work,'wine-sdk'),compiler=path.join(work,'llvm-mingw');
  await extract(inputs.llvm,native);
  const cmake=path.join(work,'cmake');
  await extract(inputs.llvmCmake,cmake);
- const sdkArchive=await buildInput(inputs.wineSdk);
+ // Only headers, Windows import libraries, the two native link inputs and the build tools are taken.
+ const sdkArchive=await buildInput(sdkInput),root=sdkInput.root.replaceAll('.','\\.');
  const sdkMembers=read('/usr/bin/tar',['-tf',sdkArchive]).split('\n').filter(name=>
-  name.startsWith('./wine-11.2/include/')||
-  /^\.\/wine-11\.2\/lib\/wine\/aarch64-windows\/[^/]+\.a$/.test(name)||
-  /^\.\/wine-11\.2\/lib\/wine\/aarch64-unix\/(?:winemac|ntdll)\.so$/.test(name)||
-  /^\.\/wine-11\.2\/bin\/(?:winebuild|winegcc)$/.test(name)||
-  /^\.\/wine-11\.2\/(?:COPYING[^/]*|LICENSE[^/]*|AUTHORS)$/.test(name));
- if(!sdkMembers.some(name=>name.endsWith('/bin/winebuild'))||!sdkMembers.some(name=>name.endsWith('/aarch64-unix/winemac.so')))throw Error('The declared Wine SDK is incomplete.');
- await extract(inputs.wineSdk,sdk,{members:sdkMembers,strip:2});
+  new RegExp('^'+root+'include/').test(name)||
+  new RegExp('^'+root+'lib/wine/'+machine.wine+'-windows/[^/]+\\.a$').test(name)||
+  new RegExp('^'+root+'lib/wine/'+machine.wine+'-unix/(?:winemac|ntdll)\\.so$').test(name)||
+  new RegExp('^'+root+'bin/(?:winebuild|winegcc)$').test(name)||
+  new RegExp('^'+root+'(?:COPYING[^/]*|LICENSE[^/]*|AUTHORS)$').test(name));
+ if(!sdkMembers.some(name=>name.endsWith('/bin/winebuild'))||!sdkMembers.some(name=>name.endsWith('/'+machine.wine+'-unix/winemac.so')))throw Error('The declared Wine SDK is incomplete.');
+ await extract(sdkInput,sdk,{members:sdkMembers,strip:sdkInput.strip});
+ // An SDK archive without the Wine licence texts takes them from the declared Wine source revision.
+ for(const notice of sdkInput.notices||[])fs.copyFileSync(await buildInput(notice),path.join(sdk,notice.name));
  await extract(llvmMingwInput(),compiler);
  const tools=await pythonBuildTools(path.join(work,'build-tools'),'sdk27');
  const shared=appPath('src/modules/shared/reshade/temporal');
@@ -71,22 +87,27 @@ export async function prepare({arch,work}){
  const {applyCameraOverlay}=await import(path.join(owned(),'patch.mjs'));
  const {applyTemporalD3D12}=await import(path.join(owned(),'d3d12-overlay.mjs'));
  applyCameraOverlay(source);applyTemporalD3D12(source);
- const windowAbi=applyWindowOverlay(source);configureVersion(source,revision);
- const result={source,sourceRoot,revision,sourceFacts,windowAbi,llvmSource:native,sdk,compiler,tools,work};
- write(path.join(work,'source-inputs.json'),{revision,sourceFacts,archives:[inputs.llvm,inputs.llvmCmake,inputs.wineSdk,llvmMingwInput()]});
+ applyStreamlineCapture(source,{streamline,minhook,owned:owned(),shared:appPath('src/modules/shared/reshade/native')});
+ const windowAbi=applyWindowOverlay(source);applyCompatibilityOverlay(source);configureVersion(source,revision);
+ const result={arch,source,sourceRoot,revision,sourceFacts,windowAbi,llvmSource:native,sdk,compiler,tools,work,streamline,minhook};
+ write(path.join(work,'source-inputs.json'),{revision,sourceFacts,archives:[inputs.llvm,inputs.llvmCmake,sdkInput,...(sdkInput.notices||[]),llvmMingwInput()]});
  return result;
 }
 export function crossFile(prepared){
- const bin=path.join(prepared.compiler,'bin'),prefix='arm64ec-w64-mingw32-';
+ const machine=target(prepared.arch||'arm64'),bin=path.join(prepared.compiler,'bin'),prefix=machine.prefix;
  const commands={c:'clang',cpp:'clang++',ar:'ar',strip:'strip',windres:'windres'};
- for(const executable of Object.values(commands))if(!fs.existsSync(path.join(bin,prefix+executable)))throw Error('The declared compiler lacks ARM64EC '+executable+'.');
+ for(const executable of Object.values(commands))if(!fs.existsSync(path.join(bin,prefix+executable)))throw Error('The declared compiler lacks '+prefix+executable+'.');
+ const args=list(machine.args);
  return '[binaries]\n'+Object.entries(commands).map(([key,value])=>key+' = '+quote(path.join(bin,prefix+value))).join('\n')+
-  "\n[properties]\nneeds_exe_wrapper = true\n[built-in options]\nc_args = ['-marm64x']\ncpp_args = ['-marm64x']\nc_link_args = ['-marm64x']\ncpp_link_args = ['-marm64x']\n[host_machine]\nsystem = 'windows'\ncpu_family = 'aarch64'\ncpu = 'aarch64'\nendian = 'little'\n";
+  '\n[properties]\nneeds_exe_wrapper = true\n[built-in options]\nc_args = '+args+'\ncpp_args = '+args+'\nc_link_args = '+args+'\ncpp_link_args = '+args+
+  "\n[host_machine]\nsystem = 'windows'\ncpu_family = "+quote(machine.cpuFamily)+'\ncpu = '+quote(machine.cpuFamily)+"\nendian = 'little'\n";
 }
-export function nativeFile({clang,clangxx,args}){
- return '[binaries]\nc = '+quote(clang)+'\ncpp = '+quote(clangxx)+'\n[built-in options]\nc_args = '+list(args)+'\ncpp_args = '+list(args)+'\nc_link_args = '+list(['-arch','arm64'])+'\ncpp_link_args = '+list(['-arch','arm64'])+'\n';
+export function nativeFile({clang,clangxx,args,arch='arm64'}){
+ const link=list(['-arch',target(arch).native]);
+ return '[binaries]\nc = '+quote(clang)+'\ncpp = '+quote(clangxx)+'\n[built-in options]\nc_args = '+list(args)+'\ncpp_args = '+list(args)+'\nc_link_args = '+link+'\ncpp_link_args = '+link+'\n';
 }
 export async function compile({work,prepared}){
+ const machine=target(prepared.arch);
  const cmake=findBuildTool('cmake'),ninja=path.join(prepared.tools.bin,'ninja'),meson=path.join(prepared.tools.bin,'meson');
  const sdk=read('/usr/bin/xcrun',['--sdk','macosx','--show-sdk-path']),clang=read('/usr/bin/xcrun',['--find','clang']),clangxx=read('/usr/bin/xcrun',['--find','clang++']);
  for(const tool of ['metal','metallib'])if(!fs.statSync(read('/usr/bin/xcrun',['--sdk','macosx','--find',tool])).isFile())throw Error('The selected Xcode lacks '+tool+'.');
@@ -95,39 +116,40 @@ export async function compile({work,prepared}){
  const env=reproducibleEnvironment({...process.env,SDKROOT:sdk,MACOSX_DEPLOYMENT_TARGET:inputs.minimumMacOS,NINJA:ninja,PATH:path.join(prepared.compiler,'bin')+path.delimiter+process.env.PATH});
  const llvmBuild=path.join(work,'llvm-build'),llvm=path.join(work,'llvm');
  run(cmake,['-S',prepared.llvmSource,'-B',llvmBuild,'-G','Ninja','-DCMAKE_MAKE_PROGRAM='+ninja,'-DCMAKE_BUILD_TYPE=Release','-DCMAKE_INSTALL_PREFIX='+llvm,
-  '-DCMAKE_OSX_ARCHITECTURES=arm64','-DCMAKE_OSX_DEPLOYMENT_TARGET='+inputs.minimumMacOS,'-DCMAKE_C_COMPILER='+clang,'-DCMAKE_CXX_COMPILER='+clangxx,
+  '-DCMAKE_OSX_ARCHITECTURES='+machine.native,'-DLLVM_HOST_TRIPLE='+machine.native+'-apple-darwin','-DCMAKE_OSX_DEPLOYMENT_TARGET='+inputs.minimumMacOS,'-DCMAKE_C_COMPILER='+clang,'-DCMAKE_CXX_COMPILER='+clangxx,
   '-DCMAKE_C_FLAGS='+flags,'-DCMAKE_CXX_FLAGS='+flags,'-DLLVM_TARGETS_TO_BUILD=','-DLLVM_APPEND_VC_REV=OFF','-DLLVM_BUILD_TOOLS=OFF','-DLLVM_BUILD_UTILS=OFF',
   '-DLLVM_INCLUDE_TESTS=OFF','-DLLVM_INCLUDE_BENCHMARKS=OFF','-DLLVM_INCLUDE_EXAMPLES=OFF','-DLLVM_ENABLE_ZSTD=OFF','-DLLVM_ENABLE_LIBXML2=OFF','-DLLVM_ENABLE_TERMINFO=OFF','-DCMAKE_POLICY_VERSION_MINIMUM=3.5'],{env});
  run(cmake,['--build',llvmBuild,'--target','install','--parallel','6'],{env});
- const cross=path.join(work,'arm64ec.ini'),native=path.join(work,'native.ini'),build=path.join(work,'renderer'),staged=path.join(work,'installed');
+ const cross=path.join(work,'windows.ini'),native=path.join(work,'native.ini'),build=path.join(work,'renderer'),staged=path.join(work,'installed');
  fs.writeFileSync(cross,crossFile(prepared));
- const nativeArgs=['-arch','arm64','-mmacosx-version-min='+inputs.minimumMacOS,'-O2','-g0',...maps];
- fs.writeFileSync(native,nativeFile({clang,clangxx,args:nativeArgs}));
+ const nativeArgs=['-arch',machine.native,'-mmacosx-version-min='+inputs.minimumMacOS,'-O2','-g0',...maps];
+ fs.writeFileSync(native,nativeFile({clang,clangxx,args:nativeArgs,arch:prepared.arch}));
  run(meson,['setup',build,prepared.source,'--cross-file',cross,'--native-file',native,'--prefix','/','--buildtype','release',
   '-Dnative_llvm_path='+llvm,'-Dwine_install_path='+prepared.sdk,'-Dwine_builtin_dll=true','-Denable_tests=false','-Denable_nvngx=true','-Denable_d3d12=true'],{env:{...env,CFLAGS:maps.join(' '),CXXFLAGS:maps.join(' ')}});
  run(meson,['compile','-C',build,'-j','6'],{env});
  run(meson,['install','-C',build,'--destdir',staged,'--no-rebuild'],{env});
  const result={...prepared,staged};write(path.join(work,'compiled.json'),result);return result;
 }
-export async function inspectBuiltPayload(payload){
- const Binary=appRequire('src/core/binary-arch'),{readPeExports}=appRequire('src/modules/shared/runtime/pe-exports');
+export async function inspectBuiltPayload(payload,arch='arm64'){
+ const machine=target(arch),Binary=appRequire('src/core/binary-arch'),{readPeExports}=appRequire('src/modules/shared/runtime/pe-exports');
  const {readMachOLoadCommands}=appRequire('src/modules/shared/runtime/macho-load-commands');
  const {inspectMachOExports}=appRequire('src/modules/shared/runtime/macho-exports');
- const native=path.join(payload,'wine/aarch64-unix/winemetal.so'),facts=Binary.inspectBinary(native);
- if(facts.format!=='macho'||!facts.architectures.includes('arm64'))throw Error('DXMT did not produce its native arm64 renderer.');
- const image=readMachOLoadCommands(native,{architecture:'arm64',imports:true}).slices[0];
+ const native=path.join(payload,'wine',machine.wine+'-unix/winemetal.so'),facts=Binary.inspectBinary(native);
+ if(facts.format!=='macho'||!facts.architectures.includes(machine.native))throw Error('DXMT did not produce its native '+machine.native+' renderer.');
+ const image=readMachOLoadCommands(native,{architecture:machine.native,imports:true}).slices[0];
  if(image.fileType!==6||image.installName?.path!=='@rpath/winemetal.so')throw Error('DXMT native library identity is invalid.');
  const permitted=new Set(['@rpath/winemac.so','@rpath/ntdll.so']);
  for(const dependency of image.dependencies)if(!/^\/(?:usr\/lib|System\/Library)\//.test(dependency.path)&&!permitted.has(dependency.path))throw Error('DXMT has an undeclared native dependency: '+dependency.path);
  if(image.runPaths.some(value=>!value.startsWith('@loader_path')&&!value.startsWith('@executable_path')))throw Error('DXMT retains a build search path.');
- const names=await inspectMachOExports(native,{arch:'arm64'});
+ const names=await inspectMachOExports(native,{arch:machine.native});
  for(const name of ['__wine_unix_call_funcs','__wine_unix_call_wow64_funcs'])if(!names.includes(name))throw Error('DXMT is missing its Unix call table: '+name);
- const required={'d3d11.dll':'D3D11CreateDevice','dxgi.dll':'CreateDXGIFactory1','winemetal.dll':'UpdateMetalViewPlacement'};
- const windows=[];
- for(const file of fs.readdirSync(path.join(payload,'wine/aarch64-windows')).filter(file=>file.endsWith('.dll'))){
-  const absolute=path.join(payload,'wine/aarch64-windows',file),binary=Binary.inspectBinary(absolute),pe=readPeExports(absolute);
+ const required={'d3d11.dll':'D3D11CreateDevice','d3d12.dll':'D3D12CreateDevice','dxgi.dll':'CreateDXGIFactory1','winemetal.dll':'UpdateMetalViewPlacement'};
+ const windows=[],directory=path.join(payload,'wine',machine.wine+'-windows');
+ for(const file of fs.readdirSync(directory).filter(file=>file.endsWith('.dll'))){
+  const absolute=path.join(directory,file),binary=Binary.inspectBinary(absolute),pe=readPeExports(absolute);
   const cpus=binary.hybrid?.codeArchitectures||[binary.machine];
-  if(binary.format!=='pe'||!cpus.some(cpu=>['arm64ec','arm64x'].includes(cpu))||!pe?.isDll)throw Error('DXMT produced an incompatible Windows library: '+file);
+  const fits=arch==='arm64'?cpus.some(cpu=>['arm64ec','arm64x'].includes(cpu)):binary.machine==='x86_64';
+  if(binary.format!=='pe'||!fits||!pe?.isDll)throw Error('DXMT produced an incompatible Windows library: '+file);
   if(required[file]&&!pe.exports.get(required[file])?.executable)throw Error('DXMT is missing its executable API: '+required[file]);
   windows.push({file,machine:binary.machine,machineCode:binary.machineCode,codeArchitectures:cpus});
  }
@@ -136,23 +158,29 @@ export async function inspectBuiltPayload(payload){
 }
 export async function assemble({project='dxmt',version,arch,output,work,compiled}){
  compiled ||= JSON.parse(fs.readFileSync(path.join(work,'compiled.json')));
- if(arch!=='arm64'||fs.existsSync(output))throw Error('DXMT needs a new immutable arm64 output.');
+ const machine=target(arch);
+ if(compiled.arch!==arch||fs.existsSync(output))throw Error('DXMT needs a new immutable '+arch+' output.');
  const payload=path.join(output,'payload'),wine=path.join(payload,'wine');fs.mkdirSync(wine,{recursive:true});
- for(const directory of ['aarch64-windows','aarch64-unix']){
+ const windows=machine.wine+'-windows',unix=machine.wine+'-unix';
+ for(const directory of [windows,unix]){
   const source=path.join(compiled.staged,directory);if(!fs.existsSync(source))throw Error('DXMT did not produce '+directory+'.');
   fs.mkdirSync(path.join(wine,directory));
-  for(const file of fs.readdirSync(source))if(directory.endsWith('-windows')?file.endsWith('.dll'):file==='winemetal.so')fs.copyFileSync(path.join(source,file),path.join(wine,directory,file));
+  for(const file of fs.readdirSync(source))if(directory===windows?file.endsWith('.dll'):file==='winemetal.so')fs.copyFileSync(path.join(source,file),path.join(wine,directory,file));
  }
- for(const file of ['aarch64-windows/d3d11.dll','aarch64-windows/dxgi.dll','aarch64-windows/winemetal.dll','aarch64-unix/winemetal.so'])if(!fs.existsSync(path.join(wine,file)))throw Error('DXMT runtime closure is missing '+file+'.');
+ for(const file of ['d3d11.dll','d3d12.dll','dxgi.dll','winemetal.dll'].map(file=>windows+'/'+file).concat(unix+'/winemetal.so'))if(!fs.existsSync(path.join(wine,file)))throw Error('DXMT runtime closure is missing '+file+'.');
  fs.writeFileSync(path.join(wine,'VERSION'),'DXMT '+sourceVersion(compiled.revision)+'\n');
- await inspectBuiltPayload(payload);
- run('/usr/bin/codesign',['--force','--sign','-','--timestamp=none',path.join(wine,'aarch64-unix/winemetal.so')]);
+ await inspectBuiltPayload(payload,arch);
+ const executableRelative='wine/'+unix+'/winemetal.so';
+ run('/usr/bin/codesign',['--force','--sign','-','--timestamp=none',path.join(payload,executableRelative)]);
  addLicenses(payload,'DXMT',compiled.source);
  addLicenses(payload,'Mullion window presentation',import.meta.dirname);
  addLicenses(payload,'LLVM',compiled.llvmSource);
  addLicenses(payload,'Wine build SDK',compiled.sdk);
  addLicenses(payload,'DirectX headers',path.join(compiled.source,'include/native/directx'));
+ addLicenses(payload,'MinHook',compiled.minhook);
+ addLicenses(payload,'Streamline',compiled.streamline);
  return helperPackage({id:project,version,arch,output,minimumMacOS:inputs.minimumMacOS,sourceSha256:sha(path.join(import.meta.dirname,'build.mjs')),manifestRelative:'manifest.json',
-  record:{engine:'dxmt',platform:'darwin',executableRelative:'wine/aarch64-unix/winemetal.so',upstreamRevision:compiled.revision,dependencies:[],
-   windowsArchitecture:'arm64ec',nativeArchitecture:'arm64',unixCallCount:compiled.windowAbi.tableCount,wineLinkLibraries:['winemac.so','ntdll.so']}});
+  rosettaFiles:arch==='x64'?[executableRelative]:[],
+  record:{engine:'dxmt',platform:'darwin',executableRelative,upstreamRevision:compiled.revision,dependencies:[],
+   windowsArchitecture:machine.windowsArchitecture,nativeArchitecture:machine.native,unixCallCount:compiled.windowAbi.tableCount,wineLinkLibraries:['winemac.so','ntdll.so']}});
 }

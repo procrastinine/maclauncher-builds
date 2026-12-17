@@ -105,11 +105,6 @@ function edit(root, file, before, after) {
   fs.writeFileSync(full, text.replace(before, after));
 }
 export function applyWindowOverlay(root) {
-  // Alloy dxmt-main/0012, at FlakeIdea/alloy 11e03603ba7fbb70abb9f5a10e6caeea8cfe9fec.
-  // Keep the game's source format and choose the layer format at presentation.
-  edit(root, 'src/dxmt/dxmt_presenter.cpp', '  layer_props_.pixel_format = Forget_sRGB(format);',
-    `  const auto layer_format = Forget_sRGB(format);
-  layer_props_.pixel_format = layer_format == WMTPixelFormatRGB10A2Unorm ? WMTPixelFormatBGR10A2Unorm : layer_format;`);
   const prefix='src/winemetal/';
   edit(root,prefix+'unix/winemetal_unix.c','#include <dlfcn.h>','#include <dlfcn.h>\n#include <objc/message.h>\n#include <string.h>');
   edit(root,prefix+'winemetal.h','WINEMETAL_API obj_handle_t CreateMetalViewFromHWND',placement+'\nWINEMETAL_API void UpdateMetalViewPlacement(intptr_t hwnd, obj_handle_t view);\n\nWINEMETAL_API obj_handle_t CreateMetalViewFromHWND');

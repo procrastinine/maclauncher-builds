@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.80-244-g7c8dee1-MCLv1",
+  "version": "0.81-MCLv2",
   "minimumMacOS": "14.0",
   "llvm": {
     "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-15.0.7/llvm-15.0.7.src.tar.xz",
@@ -19,6 +19,40 @@
     "sha256": "834ec0d4f1dff94de187f29891dc9938306ea2602d0fff603b407225c916d881",
     "bytes": 470873339,
     "directory": "wine-11.2",
-    "usage": "Build tools, Windows import libraries and native link inputs only; no Wine runtime is packaged."
+    "usage": "arm64 build tools, Windows import libraries and native link inputs only; no Wine runtime is packaged.",
+    "root": "./wine-11.2/",
+    "strip": 2
+  },
+  "source": {
+    "description": "v0.81-2",
+    "revision": "f9bff574266e135291e00099de2268738b1f72ce"
+  },
+  "wineSdkX64": {
+    "url": "https://github.com/3Shain/wine/releases/download/v8.16-3shain/wine.tar.gz",
+    "sha256": "289c7f19e270a3d3d0a6fdb07691b176c70a0795f6811e5255cba82425de4f10",
+    "bytes": 230434672,
+    "root": "./",
+    "strip": 1,
+    "usage": "x86_64 build tools, Windows import libraries and native link inputs only; no Wine runtime is packaged.",
+    "notices": [
+      {
+        "name": "COPYING.LIB",
+        "url": "https://raw.githubusercontent.com/3Shain/wine/4dd8a2d6dca39a116d0911f247bbaf1ad5e29471/COPYING.LIB",
+        "sha256": "e237fa56668030e928551ddd60f05df5fe957f75eab874bbd017e085ed722e7c",
+        "bytes": 26434
+      },
+      {
+        "name": "LICENSE",
+        "url": "https://raw.githubusercontent.com/3Shain/wine/4dd8a2d6dca39a116d0911f247bbaf1ad5e29471/LICENSE",
+        "sha256": "793d045546467c8f49e35fbd6e02859e57e78f8bb53571e8200bffd0e966dfa8",
+        "bytes": 824
+      },
+      {
+        "name": "AUTHORS",
+        "url": "https://raw.githubusercontent.com/3Shain/wine/4dd8a2d6dca39a116d0911f247bbaf1ad5e29471/AUTHORS",
+        "sha256": "a2cdcdf46877199d1a7397eda311da4e67a600d7c4ae0070eaf332221825711a",
+        "bytes": 28077
+      }
+    ]
   }
 }

@@ -4375,7 +4375,8 @@
         "src/modules/shared/runtime/pe-exports.js",
         "src/modules/shared/runtime/macho-load-commands.js",
         "src/modules/shared/runtime/macho-exports.js",
-        "src/modules/shared/runtime/guards.js"
+        "src/modules/shared/runtime/guards.js",
+        "src/modules/shared/reshade/native/image-budget.hpp"
       ]
     },
     "upstreams": [
@@ -4385,7 +4386,25 @@
         "url": "https://github.com/3Shain/dxmt",
         "repository": "3Shain/dxmt",
         "pin": {
-          "gitlink": "producers/package-support/src/external/dxmt-camera"
+          "gitlink": "producers/dxmt/source"
+        }
+      },
+      {
+        "id": "streamline",
+        "provider": "github",
+        "url": "https://github.com/NVIDIA-RTX/Streamline",
+        "repository": "NVIDIA-RTX/Streamline",
+        "pin": {
+          "gitlink": "producers/package-support/src/external/streamline-camera"
+        }
+      },
+      {
+        "id": "minhook",
+        "provider": "github",
+        "url": "https://github.com/TsudaKageyu/minhook",
+        "repository": "TsudaKageyu/minhook",
+        "pin": {
+          "gitlink": "producers/package-support/src/external/minhook"
         }
       }
     ],
@@ -4397,75 +4416,78 @@
       {
         "version": "0.80.244",
         "label": "DXMT Intel"
-      }
-    ],
-    "build": [
-      {
-        "version": "0.80-244-g7c8dee1-MCLv1",
-        "command": "tools/build-dxmt.mjs",
-        "architectures": [
-          "arm64"
-        ],
-        "submodules": [
-          "sources/maclauncher",
-          "producers/package-support/src/external/dxmt-camera",
-          "producers/package-support/src/external/dxmt-camera/external/nvapi",
-          "producers/package-support/src/external/dxmt-camera/include/native/directx"
-        ],
-        "tools": [
-          "cmake",
-          "uv"
-        ],
-        "archives": [
-          {
-            "file": "producers/dxmt/inputs.json",
-            "pointer": "/llvm"
-          },
-          {
-            "file": "producers/dxmt/inputs.json",
-            "pointer": "/llvmCmake"
-          },
-          {
-            "file": "producers/dxmt/inputs.json",
-            "pointer": "/wineSdk"
-          },
-          {
-            "file": "producers/dependencies/llvmMingw.json",
-            "pointer": ""
-          },
-          {
-            "file": "tools/python-build-tools.json",
-            "pointer": "/wheels"
-          },
-          {
-            "file": "tools/python-build-tools.json",
-            "pointer": "/interpreters"
-          }
-        ]
       },
       {
-        "version": "0.80.244",
-        "command": "tools/build-dxmt.mjs",
-        "architectures": [
-          "x64"
-        ],
-        "submodules": [
-          "sources/maclauncher",
-          "producers/package-support/src/external/dxmt-camera",
-          "producers/package-support/src/external/dxmt-camera/external/nvapi",
-          "producers/package-support/src/external/dxmt-camera/include/native/directx"
-        ],
-        "archives": [
-          {
-            "file": "producers/dxmt/x64-template.json",
-            "pointer": "/archive"
-          },
-          {
-            "file": "producers/dependencies/llvmMingw.json",
-            "pointer": ""
-          }
-        ]
+        "version": "0.81-MCLv2",
+        "label": "DXMT 0.81 with Direct3D 12 for arm64 and Intel Wines"
       }
-    ]
+    ],
+    "build": {
+      "version": "0.81-MCLv2",
+      "command": "tools/build-dxmt.mjs",
+      "architectures": [
+        "arm64",
+        "x64"
+      ],
+      "submodules": [
+        "sources/maclauncher",
+        "producers/dxmt/source",
+        "producers/dxmt/source/external/nvapi",
+        "producers/dxmt/source/include/native/directx",
+        "producers/package-support/src/external/streamline-camera",
+        "producers/package-support/src/external/minhook"
+      ],
+      "tools": [
+        "cmake",
+        "uv"
+      ],
+      "archives": [
+        {
+          "file": "producers/dxmt/inputs.json",
+          "pointer": "/llvm"
+        },
+        {
+          "file": "producers/dxmt/inputs.json",
+          "pointer": "/llvmCmake"
+        },
+        {
+          "file": "producers/dxmt/inputs.json",
+          "pointer": "/wineSdk",
+          "arch": "arm64"
+        },
+        {
+          "file": "producers/dxmt/inputs.json",
+          "pointer": "/wineSdkX64",
+          "arch": "x64"
+        },
+        {
+          "file": "producers/dxmt/inputs.json",
+          "pointer": "/wineSdkX64/notices/0",
+          "arch": "x64"
+        },
+        {
+          "file": "producers/dxmt/inputs.json",
+          "pointer": "/wineSdkX64/notices/1",
+          "arch": "x64"
+        },
+        {
+          "file": "producers/dxmt/inputs.json",
+          "pointer": "/wineSdkX64/notices/2",
+          "arch": "x64"
+        },
+        {
+          "file": "producers/dependencies/llvmMingw.json",
+          "pointer": ""
+        },
+        {
+          "file": "tools/python-build-tools.json",
+          "pointer": "/wheels"
+        },
+        {
+          "file": "tools/python-build-tools.json",
+          "pointer": "/interpreters"
+        }
+      ]
+    }
   }
 ]
