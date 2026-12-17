@@ -66,5 +66,14 @@ export function applyArm64FloatStringsOverlay(root) {
             '}\n#else\n' + oldWide + '\n#endif');
         replace('#include <cstdint>', '#include <cstdint>\n#include <climits>');
     });
+    // ScanningWide.cpp stores a %Lf field as the guest's 80-bit value: on arm64 it is parsed as the guest's strtold
+    // parses it, and a NaN is stored as the default quiet NaN.
+    edit(base + 'src/ScanningWide.cpp', replace => {
+        const before = '                const long double value = std::isnan(extended) ? std::numeric_limits<long double>::quiet_NaN() : extended;\n';
+        replace(before, '#if defined(__aarch64__)\n' +
+            '                GuestFloat::X87 value = strtold_nid_postfix(field.c_str(), nullptr);\n' +
+            '                if (LibcDetail::FormatIsNan(value)) value = GuestFloat::X87::Parts(0xc000000000000000ull, 0x7fff);\n' +
+            '#else\n' + before + '#endif\n');
+    });
     fs.appendFileSync(path.join(root, base + 'CMakeLists.txt'), '\n' + fs.readFileSync(new URL('./gdtoa/Build.cmake', import.meta.url), 'utf8'));
 }

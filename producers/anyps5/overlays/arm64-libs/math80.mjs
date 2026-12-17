@@ -91,6 +91,53 @@ export function applyArm64MathOverlay(root) {
                 '#endif\n');
         }
     });
+    // FloatBuiltins.cpp runs each operation under the default MXCSR (round to nearest, no flushing) or rounding toward
+    // zero, with SSE instructions. On arm64 the same operation runs under an FPCR with that rounding mode and flushing
+    // off, and the caller's FPCR is restored.
+    edit(base + 'FloatBuiltins.cpp', replace => {
+        replace('double AddDouble(double a, double b) {\n',
+            '#if defined(__aarch64__)\n' +
+            'template<typename TFloat, typename TOperation>\n' +
+            'TFloat UnderFpcrRounding(std::uint64_t rounding, TOperation operation) {\n' +
+            '    std::uint64_t saved;\n' +
+            '    asm volatile("mrs %0, fpcr" : "=r"(saved));\n' +
+            '    // RMode (bits 23:22), FZ (24), FZ16 (19) and the FEAT_AFP controls AH, FIZ and NEP (bits 1, 0 and 2).\n' +
+            '    const std::uint64_t controlled = (3ull << 22) | (1ull << 24) | (1ull << 19) | 7ull;\n' +
+            '    asm volatile("msr fpcr, %0" : : "r"((saved & ~controlled) | (rounding << 22)) : "memory");\n' +
+            '    const TFloat result = operation();\n' +
+            '    asm volatile("msr fpcr, %0" : : "r"(saved) : "memory");\n' +
+            '    return result;\n' +
+            '}\n' +
+            'constexpr std::uint64_t FpcrNearest = 0, FpcrTowardZero = 3;\n' +
+            '#define APS5_FPCR_BINARY(name, type, instruction, width, rounding) \\\n' +
+            'type name(type a, type b) { \\\n' +
+            '    return UnderFpcrRounding<type>(rounding, [&] { type r; asm volatile(instruction " %" width "0, %" width "1, %" width "2" : "=w"(r) : "w"(a), "w"(b)); return r; }); \\\n' +
+            '}\n' +
+            'APS5_FPCR_BINARY(AddDouble, double, "fadd", "d", FpcrNearest)\n' +
+            'APS5_FPCR_BINARY(MultiplyDouble, double, "fmul", "d", FpcrNearest)\n' +
+            'APS5_FPCR_BINARY(DivideDouble, double, "fdiv", "d", FpcrNearest)\n' +
+            'APS5_FPCR_BINARY(AddFloat, float, "fadd", "s", FpcrNearest)\n' +
+            'APS5_FPCR_BINARY(MultiplyFloat, float, "fmul", "s", FpcrNearest)\n' +
+            'APS5_FPCR_BINARY(DivideFloat, float, "fdiv", "s", FpcrNearest)\n' +
+            'APS5_FPCR_BINARY(DivideDoubleTowardZero, double, "fdiv", "d", FpcrTowardZero)\n' +
+            'APS5_FPCR_BINARY(DivideFloatTowardZero, float, "fdiv", "s", FpcrTowardZero)\n' +
+            '#undef APS5_FPCR_BINARY\n' +
+            '#else\n' +
+            'double AddDouble(double a, double b) {\n');
+        replace('float DivideFloatTowardZero(float a, float b) {\n',
+            '#endif\n' +
+            '#if !defined(__aarch64__)\n' +
+            'float DivideFloatTowardZero(float a, float b) {\n');
+        replace('                 : [a] "+x"(a), [saved] "+m"(saved) : [b] "x"(b), [standard] "m"(TowardZeroMxcsr));\n    return a;\n}\n\ntemplate<typename TFloat>\nTFloat FlushSubnormalQuotient',
+            '                 : [a] "+x"(a), [saved] "+m"(saved) : [b] "x"(b), [standard] "m"(TowardZeroMxcsr));\n    return a;\n}\n#endif\n\ntemplate<typename TFloat>\nTFloat FlushSubnormalQuotient');
+        replace('float TruncateDouble(double value) {\n',
+            'float TruncateDouble(double value) {\n' +
+            '#if defined(__aarch64__)\n' +
+            '    return UnderFpcrRounding<float>(FpcrNearest, [&] { float r; asm volatile("fcvt %s0, %d1" : "=w"(r) : "w"(value)); return r; });\n' +
+            '#else\n');
+        replace('                 : [result] "=x"(result), [saved] "+m"(saved) : [value] "x"(value), [standard] "m"(DefaultMxcsr));\n    return result;\n}\n',
+            '                 : [result] "=x"(result), [saved] "+m"(saved) : [value] "x"(value), [standard] "m"(DefaultMxcsr));\n    return result;\n#endif\n}\n');
+    });
     edit(base + 'MathExact.cpp', replace => {
         replace('#include <emmintrin.h>\n', '#include "prx/libSceLibcInternal/Sse2Arm64.inc"\n');
     });
