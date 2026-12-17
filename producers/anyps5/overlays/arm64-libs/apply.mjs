@@ -124,4 +124,22 @@ export function applyArm64LibrariesOverlay(root) {
         return replace(source, '\ndouble Fused(double a, double b, double c) {',
             '\n#endif\n\ndouble Fused(double a, double b, double c) {', file);
     });
+    // VectorAlgorithms.cpp keeps its x86 lane semantics through the SSE operations Sse2Arm64.inc defines.
+    fs.copyFileSync(new URL('./Sse2Arm64.inc', import.meta.url), path.join(root, 'core/libs/prx/libSceLibcInternal/Sse2Arm64.inc'));
+    edit('core/libs/prx/libSceLibcInternal/VectorAlgorithms.cpp', (source, file) => {
+        source = replace(source, '#include <emmintrin.h>\n', '#include "Sse2Arm64.inc"\n', file);
+        return replace(source, '    asm volatile("" : : "x"(value));\n', '    asm volatile("" : : "r"(&value) : "memory");\n', file);
+    });
+    // __truncdfhf2 returns the half in the low 16 bits of xmm0, zero-extended to 32 bits: a float with those bits,
+    // which the System V thunk returns in xmm0.
+    edit('core/libs/prx/libSceLibcInternal/include/Api.hpp', (source, file) => replace(source,
+        'std::uint16_t APS5_VABI __truncdfhf2_nid_postfix(double value);', 'float APS5_VABI __truncdfhf2_nid_postfix(double value);', file));
+    edit('core/libs/prx/libSceLibcInternal/HalfPrecision.cpp', (source, file) => {
+        source = replace(source, '\n#if defined(_WIN32) || defined(__APPLE__)\n#define APS5_HALF_ASM_CALL(name)',
+            '\n#if defined(__x86_64__)\n#if defined(_WIN32) || defined(__APPLE__)\n#define APS5_HALF_ASM_CALL(name)', file);
+        return replace(source, '    APS5_ASM_FUNCTION_END("__truncdfhf2_nid_postfix"));',
+            '    APS5_ASM_FUNCTION_END("__truncdfhf2_nid_postfix"));\n#else\n' +
+            'extern "C" float APS5_VABI __truncdfhf2_nid_postfix(double value) {\n' +
+            '    return std::bit_cast<float>(static_cast<std::uint32_t>(TruncateDoubleToHalf_nid_no_patch(value)));\n}\n#endif', file);
+    });
 }
