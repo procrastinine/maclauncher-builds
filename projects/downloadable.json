@@ -4429,6 +4429,9 @@
         "arm64",
         "x64"
       ],
+      "runners": {
+        "x64": "xcode-27"
+      },
       "submodules": [
         "sources/maclauncher",
         "producers/dxmt/source",
