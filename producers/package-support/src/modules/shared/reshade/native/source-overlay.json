@@ -330,7 +330,7 @@
       "path": "compat/effect_preprocessor.cpp",
       "source": "app:src/modules/shared/reshade/native/effect_preprocessor.cpp",
       "upstreamPath": "third_party/reshade/source/effect_preprocessor.cpp",
-      "upstreamSha256": "9137b441bd7b111fa6067f0a2eef510193d2f45441e2588965ea09596565a863"
+      "upstreamSha256": "a95d0e080c768c5ca9215cee416d1369fe85d02dd66669191c8acbce782e9571"
     },
     {
       "path": "src/opengl-interop.mm",
