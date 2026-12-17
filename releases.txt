@@ -69,3 +69,5 @@ maclauncher-kosmickrisp=27.0.0-devel-MCLv16
 vulkan-kosmickrisp-gles32=27.0.0-devel-MCLv10
 android-java-converter=MCLv9
 android=0.2.8
+dxvk=3.2.1-MCLv2
+winevulkan-scene=12.0-rc1-MCLv4
