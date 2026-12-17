@@ -7,6 +7,45 @@
       "schemaVersion": 2,
       "id": "gemrb",
       "version": "0.9.5-git-MCLv10",
+      "arch": "arm64",
+      "launcherArchitectures": [
+        "arm64"
+      ],
+      "minimumMacOS": "13.0",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "2d8d0e7637448d80af622578af2fd3dad66db93dd71dc182384b1ba82227c3f1",
+      "sourceSha256": "2d8d0e7637448d80af622578af2fd3dad66db93dd71dc182384b1ba82227c3f1",
+      "updatePolicy": "manual",
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "c26c2058a129e95367280011832bb8356d3acaf0"
+      },
+      "asset": {
+        "filename": "gemrb-0.9.5-git-MCLv10-arm64.tar.gz",
+        "sha256": "1b474e4cd66a30524889e8767da66f4ebb4e0ded4a2d1f94c278d9c40552ceb3",
+        "bytes": 14798971,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/gemrb%2Fv0.9.5-git-MCLv10%2Farm64/gemrb-0.9.5-git-MCLv10-arm64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "c26c2058a129e95367280011832bb8356d3acaf0",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50029207480",
+        "runAttempt": "2",
+        "definitionDigest": "4edbe0b30779fe5b598103a04e7f8ab51077499a8fbbd401dc2d98cbd80de1b2"
+      },
+      "tag": "gemrb/v0.9.5-git-MCLv10/arm64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "gemrb",
+      "version": "0.9.5-git-MCLv10",
       "arch": "x64",
       "launcherArchitectures": [
         "arm64",
