@@ -45,7 +45,7 @@ Every Metal compile runs Apple's Metal compiler with the arguments the upstream 
 
 This repository includes the native source as the submodule `sources/nxnative`, fixed at an exact commit, and keeps its own recipes and platform adapters in `producers/nxnative`, where `source.json` and `dependencies.json` select the native inputs. The recipes never modify the submodule checkout, and its source is not included in the runtime release.
 
-Building requires Node 24 or later and the macOS SDK declared in `source.json`. The host is built with the source's own Makefile for one registered profile, with the generated profile table ahead of that profile's header on the include path. When the build machine has the Apple Metal toolchain, the host's own shaders are embedded compiled; otherwise the host compiles them at run time, as upstream's `host_msl.py` provides. Output archives use the standard [package format](PACKAGES.md#package-tools), under the project `nxnative-tools`.
+Building requires Node 24 or later and the Xcode of the `xcode-27` runner declared in `lib/hosted-runners.mjs`. The host is built with the source's own Makefile for one registered profile, with the generated profile table ahead of that profile's header on the include path. When the build machine has the Apple Metal toolchain, the host's own shaders are embedded compiled; otherwise the host compiles them at run time, as upstream's `host_msl.py` provides. Output archives use the standard [package format](PACKAGES.md#package-tools), under the project `nxnative-tools`.
 
 | Script | Purpose |
 | --- | --- |
@@ -57,7 +57,7 @@ A refresh requires a new version and leaves earlier packages unchanged. It reuse
 
 ## GitHub build
 
-The shared [Runtime build workflow](../.github/workflows/runtime-build.yml) uses [build-nxnative.mjs](../tools/build-nxnative.mjs) for the ARM64 tools package. Its registry entry selects the upstream source and the exact glslang and Zstandard sources. CMake and Ninja are declared Homebrew build tools. The recipe requires macOS SDK 27.0.
+The shared [Runtime build workflow](../.github/workflows/runtime-build.yml) uses [build-nxnative.mjs](../tools/build-nxnative.mjs) for the ARM64 tools package. Its registry entry selects the upstream source and the exact glslang and Zstandard sources. CMake and Ninja are declared Homebrew build tools. The build host check compares the runner's Xcode and macOS SDK with that declaration.
 
 ```sh
 node tools/init-runtime-sources.mjs --project nxnative-tools --version MCLv10

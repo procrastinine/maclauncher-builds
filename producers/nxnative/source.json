@@ -12,8 +12,7 @@
   "minimumMacOS": "26.6",
   "buildEntry": "producers/nxnative/build.mjs",
   "tools": {
-    "node": ">=24",
-    "macOSSDK": "27.0"
+    "node": ">=24"
   },
   "output": {
     "executableRelative": "bin/nxnative",
