@@ -1065,8 +1065,7 @@
       ],
       "tools": [
         "cmake",
-        "ninja",
-        "xz"
+        "ninja"
       ],
       "archives": [
         {
@@ -4138,6 +4137,9 @@
         "arm64",
         "x64"
       ],
+      "runners": {
+        "x64": "xcode-27"
+      },
       "submodules": [
         "producers/package-support/src/external/freearc",
         "producers/package-support/src/external/mac-game-porter"

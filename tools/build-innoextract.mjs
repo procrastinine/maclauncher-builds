@@ -15,6 +15,12 @@ export async function compile({arch,work,sources={},sdkPath,lzmaHeaders}){
  fs.mkdirSync(work,{recursive:true});const headers=path.join(work,'boost-headers');fs.mkdirSync(headers);
  const archive=await buildInput(JSON.parse(fs.readFileSync(path.join(root,'producers/dependencies/boost.json'))));
  execFileSync('/usr/bin/tar',['-xf',archive,'--strip-components','1','-C',headers],{maxBuffer:Infinity,stdio:'inherit'});
+ // innoextract links the SDK's liblzma; its public headers come from the declared XZ release.
+ if(!lzmaHeaders){
+  const xz=await buildInput(JSON.parse(fs.readFileSync(path.join(root,'producers/dependencies/xz.json'))));
+  lzmaHeaders=path.join(work,'xz-headers');fs.mkdirSync(lzmaHeaders);
+  execFileSync('/usr/bin/tar',['-xf',xz,'--strip-components','4','--include','*/src/liblzma/api/*','-C',lzmaHeaders],{maxBuffer:Infinity,stdio:'inherit'});
+ }
  const result=await Builder.buildCandidate({directory:path.join(work,'build'),sourceDir:directories.innoextract,dependencyDirs:directories,boostHeaders:headers,architecture:arch,sdkPath,lzmaHeaders});
  return {directories,headers,result};
 }
