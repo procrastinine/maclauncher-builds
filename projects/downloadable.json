@@ -3757,6 +3757,8 @@
         "producers/dependencies/osslsigncode.json",
         "producers/vkd3d-proton/ngx-trust.c",
         "producers/vkd3d-proton/ngx_camera.h",
+        "producers/vkd3d-proton/ngx_late_camera.h",
+        "producers/vkd3d-proton/ngx_late_camera_file.h",
         "producers/vkd3d-proton/ngx_streamline.cpp",
         "producers/vkd3d-proton/streamline_camera.hpp",
         "producers/vkd3d-proton/ngx_scene_packet.h",
