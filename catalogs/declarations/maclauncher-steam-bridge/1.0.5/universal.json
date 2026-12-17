@@ -1,0 +1,107 @@
+{
+  "id": "maclauncher-steam-bridge",
+  "version": "1.0.5",
+  "arch": "universal",
+  "launcherArchitectures": [
+    "arm64",
+    "x64"
+  ],
+  "minimumMacOS": "13.0",
+  "sourceRelative": null,
+  "sourceSha256": "8cb2f27df7bcf4768765b662662dc6f7846095d8437eb4eaf4437d8a993d1e2f",
+  "directoryRelative": "maclauncher-steam-bridge/1.0.5/universal",
+  "manifestRelative": "manifest.json",
+  "manifestSha256": "50636b61c9e990e6037d1b9d43a0977bfa78b1d447ac8ad834f82ea0a4a279fa",
+  "files": [
+    {
+      "path": "aarch64-unix/lsteamclient.so",
+      "mode": 493,
+      "size": 2587808,
+      "sha256": "90b826c700d2bdbd0397ffa60b58d7819007f3b12ad1e435de68a37d7623b1d0"
+    },
+    {
+      "path": "i386-windows/lsteamclient.dll",
+      "mode": 493,
+      "size": 27844608,
+      "sha256": "7817543144dc834b265b678bade94e80bdfa4740904e0766927dfb05ff92843a"
+    },
+    {
+      "path": "i386-windows/mlsteam-bootstrap.dll",
+      "mode": 493,
+      "size": 39936,
+      "sha256": "833ef25e5e21a8e6e9bb07c156042e9d6e0a46895f7c2b10aded964b2aeebde1"
+    },
+    {
+      "path": "i386-windows/steam.exe",
+      "mode": 493,
+      "size": 560128,
+      "sha256": "914930bbaf6b7d8db969c623341da5bb84c404d23bd2fbffe55f0ab77be9db76"
+    },
+    {
+      "path": "licenses/BSD-3-Clause-2.txt",
+      "mode": 420,
+      "size": 1488,
+      "sha256": "f56ff606104d4ef18e617921a75c73ad73b5a1a1d70c69590c29de16919e04ad"
+    },
+    {
+      "path": "licenses/BSD-3-Clause.txt",
+      "mode": 420,
+      "size": 1511,
+      "sha256": "3df3b1723e04307176b7ffe1f424514d5f871d03d2c2f668652bc8b6dfcd72af"
+    },
+    {
+      "path": "licenses/components.txt",
+      "mode": 420,
+      "size": 158,
+      "sha256": "e12f66d50e67ec9ed90619dbe00e173078960af8f50a9cacbc96dd11532a7fb4"
+    },
+    {
+      "path": "licenses/JsonCpp.txt",
+      "mode": 420,
+      "size": 2294,
+      "sha256": "fa63cd425bb44c087ee0d40892db64f90a2871c3832f70a6b7b59fa82b0c78e0"
+    },
+    {
+      "path": "licenses/LGPL-2.1.txt",
+      "mode": 420,
+      "size": 26434,
+      "sha256": "e237fa56668030e928551ddd60f05df5fe957f75eab874bbd017e085ed722e7c"
+    },
+    {
+      "path": "licenses/Steamworks-SDK.txt",
+      "mode": 420,
+      "size": 7435,
+      "sha256": "80fda9147f8ee707cd18d1d6d71b307063fa3a02057a7c789de47f7c003510f1"
+    },
+    {
+      "path": "manifest.json",
+      "mode": 420,
+      "size": 3398,
+      "sha256": "50636b61c9e990e6037d1b9d43a0977bfa78b1d447ac8ad834f82ea0a4a279fa"
+    },
+    {
+      "path": "steam.exe",
+      "mode": 493,
+      "size": 540160,
+      "sha256": "72d37070043e85b1d4ae21ab312f110e28207ad65781981d7272cb8870e5ec87"
+    },
+    {
+      "path": "x86_64-unix/lsteamclient.so",
+      "mode": 493,
+      "size": 2426624,
+      "sha256": "cd4fbdaca511de5dbaa4281f7c60ccf011a20d7596e49b991ac2e4e10e2392a4"
+    },
+    {
+      "path": "x86_64-windows/lsteamclient.dll",
+      "mode": 493,
+      "size": 29609984,
+      "sha256": "57050b22c9f84b4c1fd2be1de177d38a624a1dfda59b76b02cbc44f3f7f8776a"
+    },
+    {
+      "path": "x86_64-windows/mlsteam-bootstrap.dll",
+      "mode": 493,
+      "size": 46592,
+      "sha256": "5ef3276beb2976742658a5bb36ce16c1671df5f15c5242f30044bb0012c039b3"
+    }
+  ]
+}
