@@ -6,6 +6,49 @@
     {
       "schemaVersion": 2,
       "id": "anyps5-fex",
+      "version": "MCLv15",
+      "arch": "arm64",
+      "launcherArchitectures": [
+        "arm64"
+      ],
+      "minimumMacOS": "26.0",
+      "manifestRelative": "runtime.json",
+      "manifestSha256": "3e925d729160013fc881924039dc71b2d171d6b43c2c4633864d9b12a79524f9",
+      "sourceSha256": "3c990768395dd700c7a67d2aa3a8078e88781020aeab67add9479e591a4f96ad",
+      "updatePolicy": "manual",
+      "capabilities": {
+        "mouseRouting": true,
+        "touchPadBinding": true
+      },
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "ba88dcd662a26c368029962b8a050f7638515b27"
+      },
+      "asset": {
+        "filename": "anyps5-fex-MCLv15-arm64.tar.gz",
+        "sha256": "565d81ceff3575ef3f81ac348bb3d8d0c3a57d4e06ac33a2f6d0091745b8b965",
+        "bytes": 12959940,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/anyps5-fex%2FvMCLv15%2Farm64/anyps5-fex-MCLv15-arm64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "ba88dcd662a26c368029962b8a050f7638515b27",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50145419351",
+        "runAttempt": "2",
+        "definitionDigest": "e4a295471d7c94b0d519c3c6dd74b4780c39caa819851971a4114e5de337503b"
+      },
+      "tag": "anyps5-fex/vMCLv15/arm64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "anyps5-fex",
       "version": "MCLv14",
       "arch": "arm64",
       "launcherArchitectures": [
