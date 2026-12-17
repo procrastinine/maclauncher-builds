@@ -7,6 +7,45 @@
       "schemaVersion": 2,
       "id": "gm8-decompiler",
       "version": "2.2.0-MCLv8",
+      "arch": "arm64",
+      "launcherArchitectures": [
+        "arm64"
+      ],
+      "minimumMacOS": "11.0",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "08d92743f97a73bf591bbac3769eb0ffc52eb84b4e476e684d0881728a9f6b1d",
+      "sourceSha256": "08d92743f97a73bf591bbac3769eb0ffc52eb84b4e476e684d0881728a9f6b1d",
+      "updatePolicy": "manual",
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "c26c2058a129e95367280011832bb8356d3acaf0"
+      },
+      "asset": {
+        "filename": "gm8-decompiler-2.2.0-MCLv8-arm64.tar.gz",
+        "sha256": "f3209653b20db022028bd444cc46b2ab8b83761cbbef2f6afeb1f9d1f603389c",
+        "bytes": 951836,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/gm8-decompiler%2Fv2.2.0-MCLv8%2Farm64/gm8-decompiler-2.2.0-MCLv8-arm64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "c26c2058a129e95367280011832bb8356d3acaf0",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50029199038",
+        "runAttempt": "1",
+        "definitionDigest": "4d8381ad1bfd1f67f72bd71d79161fdb2bb1a97b11dd60967cdfebb046a68980"
+      },
+      "tag": "gm8-decompiler/v2.2.0-MCLv8/arm64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "gm8-decompiler",
+      "version": "2.2.0-MCLv8",
       "arch": "x64",
       "launcherArchitectures": [
         "arm64",
