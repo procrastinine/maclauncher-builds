@@ -64,3 +64,4 @@ maclauncher-steam-bridge=1.0.5
 anyps5-fex=MCLv15
 maclauncher-steam-bridge=1.0.6
 reshade=0.3.15
+anyps5=MCLv14
