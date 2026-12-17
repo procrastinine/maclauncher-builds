@@ -142,4 +142,9 @@ export function applyArm64LibrariesOverlay(root) {
             'extern "C" float APS5_VABI __truncdfhf2_nid_postfix(double value) {\n' +
             '    return std::bit_cast<float>(static_cast<std::uint32_t>(TruncateDoubleToHalf_nid_no_patch(value)));\n}\n#endif', file);
     });
+    // _LPlsw and _LPmsw address words of the guest's 16-byte x87 long double (mantissa at 0, sign and exponent at 8);
+    // the arm64 host long double is a double, so the size assertion describes the guest layout only on x86-64.
+    edit('core/libs/prx/libSceLibcInternal/FloatWords.cpp', (source, file) => replace(source,
+        'static_assert(sizeof(long double) == 16 && std::numeric_limits<long double>::digits == 64);\n',
+        '#if defined(__x86_64__)\nstatic_assert(sizeof(long double) == 16 && std::numeric_limits<long double>::digits == 64);\n#endif\n', file));
 }
