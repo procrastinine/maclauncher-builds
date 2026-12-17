@@ -35,31 +35,23 @@
       "bin/python3.12"
     ]
   },
-  "dotnet": {
-    "version": "10.0.13",
-    "filename": "dotnet-runtime-10.0.13-osx-arm64.tar.gz",
-    "url": "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.13/dotnet-runtime-10.0.13-osx-arm64.tar.gz",
-    "sha512": "339c5b031b5fd7d64edd27314a1d0f8a1320b8c61f9ac305c1d4cdb61c94bc438482867ceea09d38fc7194da2a05e6a86b164992a5ec793ea3d65ccce0ea6bac",
-    "bytes": 33248881,
-    "repository": "https://github.com/dotnet/runtime"
-  },
   "wheels": [
     {
       "name": "backports.zstd",
-      "version": "1.8.0",
-      "filename": "backports_zstd-1.8.0-cp312-cp312-macosx_11_0_arm64.whl",
-      "url": "https://files.pythonhosted.org/packages/92/31/1e73b2835c78a9067ecba390b0eea032f827fc0b2f8bf2c8656992c30dc8/backports_zstd-1.8.0-cp312-cp312-macosx_11_0_arm64.whl",
-      "sha256": "d810d83c8a703f424ed2a49aa271078c91b530da2d8c104bd88207e68d116de8",
-      "bytes": 368337,
+      "version": "1.9.0",
+      "filename": "backports_zstd-1.9.0-cp312-cp312-macosx_11_0_arm64.whl",
+      "url": "https://files.pythonhosted.org/packages/07/7b/bae19590399070dfa2e24238849fec9a8f21c6d8e7ecfe07cee94b260f7a/backports_zstd-1.9.0-cp312-cp312-macosx_11_0_arm64.whl",
+      "sha256": "8b1de28c01cd0fb0e51bd818409c8ff55aadff618780b35c461fd81be215280d",
+      "bytes": 375351,
       "repository": "https://github.com/rogdham/backports.zstd"
     },
     {
       "name": "blessed",
-      "version": "1.52.0",
-      "filename": "blessed-1.52.0-py3-none-any.whl",
-      "url": "https://files.pythonhosted.org/packages/29/1f/88e64e3b4a8299fcc47dd0db35276ca21c18fadad4e8eb25afad546404c6/blessed-1.52.0-py3-none-any.whl",
-      "sha256": "1936f421f3feb130035a4629e6477d1432e33b2674ab2b9841292c74d479eac2",
-      "bytes": 142946,
+      "version": "1.53.0",
+      "filename": "blessed-1.53.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/a9/16/10f95bd8d997ac004714003810fdf14bf1199368a10fa040457c4455836c/blessed-1.53.0-py3-none-any.whl",
+      "sha256": "98ddc10b7d0bb607a1aa0ff6df032112bb072e041f7914c3725244cab627dac7",
+      "bytes": 143642,
       "repository": "https://github.com/jquast/blessed"
     },
     {
@@ -82,20 +74,20 @@
     },
     {
       "name": "fonttools",
-      "version": "4.67.0",
-      "filename": "fonttools-4.67.0-cp312-cp312-macosx_10_13_universal2.whl",
-      "url": "https://files.pythonhosted.org/packages/5b/50/f674402869f11a89868c4755ae86cd2fcfd67ca6193c6f5d1b479b1267b9/fonttools-4.67.0-cp312-cp312-macosx_10_13_universal2.whl",
-      "sha256": "fcb9743140419410161acfe7ec205fb0a8a703acfccb85b586becb5a97c047c9",
-      "bytes": 3108316,
+      "version": "4.69.1",
+      "filename": "fonttools-4.69.1-cp312-cp312-macosx_10_13_universal2.whl",
+      "url": "https://files.pythonhosted.org/packages/34/4c/9cb1be468c036994a719e5c42cb31c0fdc452c99051a3c4e3ce9a23948f8/fonttools-4.69.1-cp312-cp312-macosx_10_13_universal2.whl",
+      "sha256": "42d8b7c35023553e4adeaab89266fbcf47871675bea53111c93c030e733c3160",
+      "bytes": 3755790,
       "repository": "http://github.com/fonttools/fonttools"
     },
     {
       "name": "jinxed",
-      "version": "2.1.0",
-      "filename": "jinxed-2.1.0-py2.py3-none-any.whl",
-      "url": "https://files.pythonhosted.org/packages/f1/1d/0a6be99b69bb448448403a45a241aff0dca751832ae54f027ed940d2eb52/jinxed-2.1.0-py2.py3-none-any.whl",
-      "sha256": "43b802d18b70e405d410fb66eb2837d1101e7e5ea922e666507bb43f34d11d09",
-      "bytes": 104999,
+      "version": "2.1.1",
+      "filename": "jinxed-2.1.1-py2.py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/5f/87/fae0526e0bc7a5e8db684fadaf6a8330607a07c657b66e7c387cf4df08bc/jinxed-2.1.1-py2.py3-none-any.whl",
+      "sha256": "fc426cfbad83ad94c47fa0327cd0a6aff4d5e90214488796978a2d694bf7b602",
+      "bytes": 110637,
       "repository": "https://github.com/Rockhopper-Technologies/jinxed"
     },
     {
@@ -127,29 +119,29 @@
     },
     {
       "name": "pycryptodome",
-      "version": "4.2.0",
-      "filename": "pycryptodome-4.2.0-cp39-abi3-macosx_10_9_universal2.whl",
-      "url": "https://files.pythonhosted.org/packages/41/4c/954a9a1451f7bcc89d66db39bf6499ef5701e8ff35b6c898c659a7ec8546/pycryptodome-4.2.0-cp39-abi3-macosx_10_9_universal2.whl",
-      "sha256": "3e430168f767ecec60c1f850df4abbd0b9f94786b9cc8041a00e976f6d5190c6",
-      "bytes": 1680663,
+      "version": "4.8.0",
+      "filename": "pycryptodome-4.8.0-cp39-abi3-macosx_10_9_universal2.whl",
+      "url": "https://files.pythonhosted.org/packages/a2/9c/e8b7b7aa97730afd92d9c3e9c1d9bba6291a384b806c94765a1766532903/pycryptodome-4.8.0-cp39-abi3-macosx_10_9_universal2.whl",
+      "sha256": "01a99d36af12e6c60770f106cb949ac43bb5fbee65ba2ca2f7d94604406d210a",
+      "bytes": 2151861,
       "repository": "https://github.com/Legrandin/pycryptodome/"
     },
     {
       "name": "wcwidth",
-      "version": "0.9.4",
-      "filename": "wcwidth-0.9.4-cp310-abi3-macosx_11_0_arm64.whl",
-      "url": "https://files.pythonhosted.org/packages/04/e9/dfdca30ca36c472de3e260406dee29fc108499ec590c63b3fe279887ee9d/wcwidth-0.9.4-cp310-abi3-macosx_11_0_arm64.whl",
-      "sha256": "f279f32c8e206a9092fa350e53ca0c2bd8072e45b1c9fd31bb6d476b59b591c4",
-      "bytes": 618904,
+      "version": "0.9.6",
+      "filename": "wcwidth-0.9.6-cp310-abi3-macosx_11_0_arm64.whl",
+      "url": "https://files.pythonhosted.org/packages/68/30/899d780b74db3c81ab3ccf0d9b33e9c0ece66d44ef339d57522a27e73d97/wcwidth-0.9.6-cp310-abi3-macosx_11_0_arm64.whl",
+      "sha256": "588d1eca0332b5032ac36d659a429f6a0ed37e30a9160101d08352568d9f7349",
+      "bytes": 643260,
       "repository": "https://github.com/jquast/wcwidth"
     },
     {
       "name": "zstandard",
-      "version": "0.25.0",
-      "filename": "zstandard-0.25.0-cp312-cp312-macosx_11_0_arm64.whl",
-      "url": "https://files.pythonhosted.org/packages/aa/1c/d920d64b22f8dd028a8b90e2d756e431a5d86194caa78e3819c7bf53b4b3/zstandard-0.25.0-cp312-cp312-macosx_11_0_arm64.whl",
-      "sha256": "913cbd31a400febff93b564a23e17c3ed2d56c064006f54efec210d586171c00",
-      "bytes": 640436,
+      "version": "0.26.0",
+      "filename": "zstandard-0.26.0-cp312-cp312-macosx_11_0_arm64.whl",
+      "url": "https://files.pythonhosted.org/packages/79/a1/3a53a3babe7bcc0b0f7795b7e08b7ed73fbe3ec12b72df7d7ac48463a926/zstandard-0.26.0-cp312-cp312-macosx_11_0_arm64.whl",
+      "sha256": "a4de0f29ec49d182e0b86a657a02e8f322c1ef733d259337df7702e934ea5328",
+      "bytes": 657116,
       "repository": "https://github.com/indygreg/python-zstandard"
     },
     {
@@ -163,21 +155,6 @@
     }
   ],
   "tools": [
-    {
-      "name": "spirv-cross",
-      "source": {
-        "repository": "https://github.com/KhronosGroup/SPIRV-Cross"
-      },
-      "cmakeSource": ".",
-      "target": "spirv-cross",
-      "executable": "spirv-cross",
-      "configure": {
-        "SPIRV_CROSS_CLI": "ON",
-        "SPIRV_CROSS_STATIC": "ON",
-        "SPIRV_CROSS_SHARED": "OFF",
-        "SPIRV_CROSS_ENABLE_TESTS": "OFF"
-      }
-    },
     {
       "name": "glslangValidator",
       "source": {

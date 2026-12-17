@@ -1,7 +1,6 @@
 import {placeDeclaredSource} from '../../tools/build-source.mjs';
 import {sourceRevision} from '../../lib/pins.mjs';
 import glslangNx from '../dependencies/glslangNx.json' with {type:'json'};
-import spirvCross from '../dependencies/spirvCross.json' with {type:'json'};
 import zstd from '../dependencies/zstd.json' with {type:'json'};
 import {addLicense,addLicenses} from '../../lib/licenses.mjs';
 import {excludedReason} from '../../lib/runtime-content.cjs';
@@ -52,7 +51,7 @@ async function extractTar(archive, destination, selected) {
 
 
 async function buildTool(tool, { work, output, jobs }) {
-  const pin={glslangValidator:glslangNx,'spirv-cross':spirvCross,zstd}[tool.name];
+  const pin={glslangValidator:glslangNx,zstd}[tool.name];
   const source=placeDeclaredSource(pin,path.join(work,'source',tool.name));
   tool.source={...tool.source,...Object.fromEntries(Object.entries(pin).map(([key,value])=>key==='gitlink'?['revision',sourceRevision(pin)]:[key,value]))};
   const build = path.join(work, 'build', tool.name);
@@ -156,8 +155,8 @@ export async function prepareDependencies({ work, output, jobs = 4 }) {
   await fs.mkdir(work, { recursive: true });
   await fs.mkdir(path.join(work, 'wheels'), { recursive: true });
   await fs.mkdir(path.join(output, 'bin'), { recursive: true });
-  const [pythonArchive, dotnetArchive] = await Promise.all([
-    acquire(lock.python, work), acquire(lock.dotnet, work),
+  const [pythonArchive] = await Promise.all([
+    acquire(lock.python, work),
     ...lock.wheels.map(wheel => acquire(wheel, path.join(work, 'wheels')))
   ]);
   const pythonStage = path.join(work, 'python-extract');
@@ -185,21 +184,12 @@ export async function prepareDependencies({ work, output, jobs = 4 }) {
     }
   }
   addLicense(output,'nsz',path.join(pythonRoot,'lib/python3.12/site-packages/nsz/gui/txt/license.txt'));
-  const dotnetRoot = path.join(output, 'dotnet');
-  await fs.rm(dotnetRoot, { recursive: true, force: true });
-  await extractTar(dotnetArchive, dotnetRoot);
-  addLicenses(output,'dotnet',dotnetRoot);
-  addLicense(output,'dotnet',path.join(dotnetRoot,'ThirdPartyNotices.txt'));
   await run(python, ['-B', '-I', '-c', 'import sys,lz4.block,capstone,fontTools,backports.zstd,nsz,zstandard,zbic; from Crypto.Cipher import AES; assert sys.version_info[:3] == (3,12,15)']);
-  const dotnet = await run(path.join(dotnetRoot, 'dotnet'), ['--list-runtimes'], {
-    env: { ...process.env, DOTNET_ROOT: dotnetRoot, DOTNET_ROOT_ARM64: dotnetRoot, DOTNET_MULTILEVEL_LOOKUP: '0', DOTNET_CLI_TELEMETRY_OPTOUT: '1', DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1' }
-  });
-  if (!dotnet.includes('Microsoft.NETCore.App ' + lock.dotnet.version + ' [')) throw new Error('The .NET runtime version differs from its input');
   const perToolJobs = Math.max(1, Math.floor(Math.max(1, Number(jobs) || 1) / lock.tools.length));
   const tools = await Promise.all(lock.tools.map(tool => buildTool(tool, { work, output, jobs: perToolJobs })));
   await finalizePayload(output, excludedReason);
   await fs.rm(pythonStage, { recursive: true, force: true });
   return { schemaVersion: 1, architecture: lock.architecture, minimumMacOS: lock.minimumMacOS,
-    inputs: [{ id: 'python', ...lock.python }, { id: 'dotnet', ...lock.dotnet }, ...lock.wheels.map(wheel => ({ id: 'python:' + wheel.name, ...wheel })), ...tools],
-    tools: { python: 'python/bin/python3', dotnet: 'dotnet/dotnet', spirvCross: 'bin/spirv-cross', glslang: 'bin/glslangValidator', zstd: 'bin/zstd' } };
+    inputs: [{ id: 'python', ...lock.python }, ...lock.wheels.map(wheel => ({ id: 'python:' + wheel.name, ...wheel })), ...tools],
+    tools: { python: 'python/bin/python3', glslang: 'bin/glslangValidator', zstd: 'bin/zstd' } };
 }

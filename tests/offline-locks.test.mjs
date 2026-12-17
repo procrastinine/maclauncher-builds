@@ -8,8 +8,8 @@ const root=path.resolve(import.meta.dirname,'..');
 
 // The calls that point a compile at a lock cache with no network access. tools/build-locks.mjs defines
 // the caches and tools/rust-build.mjs defines rustEnvironment; both are build code that every
-// definition holds, so only their callers count. Every build has the Rust toolchain and nxnative
-// carries its own .NET SDK, while Go runs only in a build that declares the go tool, so a recipe file
+// definition holds, so only their callers count. Every build has the Rust toolchain and any build can
+// carry its own .NET SDK, while Go runs only in a build that declares the go tool, so a recipe file
 // shared with a package that never runs Go does not make that package a Go build.
 const OFFLINE={
  cargo:{call:/\brustEnvironment\(|LOCKED_ENVIRONMENT\.cargo\(/,runs:()=>true},

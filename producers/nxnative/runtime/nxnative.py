@@ -2,6 +2,7 @@ import sys
 sys.dont_write_bytecode = True
 
 import argparse
+import hashlib
 import importlib.util
 import inspect
 import tempfile
@@ -10,8 +11,6 @@ import os
 from pathlib import Path
 import platform
 import re
-import runpy
-import shlex
 import shutil
 import struct
 import subprocess
@@ -19,28 +18,35 @@ import subprocess
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from keyless_input import inspect_keyless, generation
 ROOT = Path(__file__).resolve().parents[1]
-SHARE = ROOT / 'share/nxnative'
 CONTAINERS = {'.nsp', '.nsz', '.xci', '.xcz'}
 
 REQUIRED_SOURCE_FILES = (
     'scripts/build_ipa_from_nsp.py', 'dm/games/game.py',
-    'dm/tools/nso2elf.py', 'dm/tools/nso.py', 'dm/tools/patch_nso.py', 'dm/tools/nacp.py', 'dm/tools/make_ext_font.py',
-    'dm/tools/nx_extract/Program.cs', 'dm/tools/nx_extract/nx_extract.csproj',
-    'dm/gfx/tools/dmsh_chain.py', 'dm/gfx/tools/dmsh_build.py', 'dm/gfx/tools/own_compilers.py',
-    'dm/gfx/tools/dmsh_xlate/Program.cs', 'dm/gfx/tools/dmsh_xlate/dmsh_xlate.csproj', 'dm/ios/tools/ios_metal.py',
+    'dm/tools/nso2elf.py', 'dm/tools/nso.py', 'dm/tools/patch_nso.py', 'dm/tools/nacp.py', 'dm/tools/make_ext_font.py', 'dm/tools/make_shared_fonts.py',
+    'dm/gfx/tools/dmsh_chain.py', 'dm/gfx/tools/dmsh_chain.lock', 'dm/gfx/tools/dmsh_build.py', 'dm/gfx/tools/own_compilers.py', 'dm/gfx/tools/tool_lock.py',
+    'dm/gfx/nvn/dmsh_chain.h',
 )
-SOURCE_DIRECTORIES = ('scripts', 'dm/games', 'dm/tools', 'dm/gfx/tools', 'dm/ios/tools', 'dm/host')
+# Upstream commits these universal executables; a source archive may not keep their mode
+EXECUTABLES = ('dm/tools/nx_extract_bin/nx_extract', 'dm/gfx/tools/dmsh_xlate_bin/dmsh_xlate', 'dm/gfx/tools/spirv_cross_bin/spirv-cross')
+SOURCE_DIRECTORIES = ('scripts', 'dm/games', 'dm/tools', 'dm/gfx/tools', 'dm/host')
+PROFILE_LINE = re.compile(r'#define (DM_GAME_\w+) (.*)$')
+C_STRING = re.compile(r'"(?:[^"\\]|\\.)*"')
+C_INTEGER = re.compile(r'(0x[0-9a-fA-F]+|\d+)(ull)?')
+
+
+def tools_config():
+    return json.loads((ROOT / 'runtime.json').read_text())
 
 
 def source_snapshot():
-    config = json.loads((ROOT / 'runtime.json').read_text())
+    config = tools_config()
     if not config.get('sourceRequirement'):
-        return {'root': SHARE, 'revision': config.get('sourceRevision', config.get('nativeSourceRevision', 'bundled')), 'kind': 'bundled'}
+        raise ValueError('These native tools do not describe their upstream source.')
     value, revision = (os.environ.get(name, '') for name in ('NXNATIVE_SOURCE_ROOT', 'NXNATIVE_SOURCE_REVISION'))
     if not Path(value).is_absolute() or not re.fullmatch(r'(?:[0-9a-f]{40}|[0-9a-f]{64})', revision):
         raise ValueError('Select an installed upstream nxnative source version in Runtimes.')
     root = Path(value).resolve(strict=True)
-    for relative in REQUIRED_SOURCE_FILES:
+    for relative in REQUIRED_SOURCE_FILES + EXECUTABLES:
         if not (root / relative).is_file(): raise ValueError('The selected nxnative source is missing ' + relative)
     for relative in SOURCE_DIRECTORIES:
         if not (root / relative).is_dir(): raise ValueError('The selected nxnative source is missing ' + relative)
@@ -49,53 +55,80 @@ def source_snapshot():
 
 
 def materialize_source(snapshot, repo, env):
-    if repo.exists() and (not env.get('NXNATIVE_UPSTREAM_HOST_CACHE') or (repo / 'dm/third_party').is_dir()): return
-    config = json.loads((ROOT / 'runtime.json').read_text())
-    if snapshot['kind'] == 'bundled':
-        shutil.copytree(snapshot['root'], repo, copy_function=copy_file)
-        return
+    """A writable copy of the selected source for this preparation (APFS clones where the volume has them)."""
+    stamp = repo / '.nxnative-source'
+    if stamp.is_file() and stamp.read_text().strip() == snapshot['revision']: return
     repo.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='source-', dir=repo.parent) as temporary:
-        temporary = Path(temporary)
-        if env.get('NXNATIVE_UPSTREAM_HOST_CACHE'):
-            shutil.copytree(snapshot['root'], temporary, dirs_exist_ok=True, copy_function=copy_file)
-        else:
-            for relative in SOURCE_DIRECTORIES:
-                shutil.copytree(snapshot['root'] / relative, temporary / relative, copy_function=copy_file,
-                                ignore=shutil.ignore_patterns('__pycache__', 'tests', 'fixtures', 'dmsh_xlate_bin'))
-        chain = runpy.run_path(str(temporary / 'dm/gfx/tools/dmsh_chain.py'))
-        for relative in chain['FILES']:
-            target = (temporary / 'dm/gfx' / relative).resolve()
-            source = (snapshot['root'] / 'dm/gfx' / relative).resolve()
-            target.relative_to(temporary)
-            source.relative_to(snapshot['root'])
-            if not target.is_file():
-                target.parent.mkdir(parents=True, exist_ok=True)
-                copy_file(source, target)
-        translator = ROOT / Path(config['runtimeFiles']['shaderTranslator']).parent
-        shutil.copytree(translator, temporary / 'dm/gfx/tools/dmsh_xlate_bin', copy_function=copy_file)
-        toolchain = json.loads((ROOT / config['runtimeFiles']['shaderToolchain']).read_text())
-        (temporary / 'dm/gfx/tools/dmsh_chain.lock').write_text(toolchain['lock'])
-        (temporary / 'dm/gfx/nvn').mkdir(parents=True, exist_ok=True)
-        result = subprocess.run([sys.executable, '-I', '-B', str(temporary / 'dm/gfx/tools/dmsh_chain.py'), '--header'], env=env, capture_output=True, text=True)
-        if result.returncode:
-            raise ValueError('The selected source cannot describe its shader chain: ' + (result.stderr or result.stdout).strip()[-1000:])
-        header = (temporary / 'dm/gfx/nvn/dmsh_chain.h').read_text()
-        if not re.search(r'#define DMSH_CHAIN "' + re.escape(toolchain['shaderChain']) + r'"', header):
+        copy = Path(temporary) / 'source'
+        if subprocess.run(['/bin/cp', '-cR', str(snapshot['root']), str(copy)], capture_output=True).returncode:
+            shutil.rmtree(copy, ignore_errors=True)
+            shutil.copytree(snapshot['root'], copy, symlinks=True)
+        for relative in EXECUTABLES: (copy / relative).chmod(0o755)
+        chain = subprocess.run([sys.executable, '-I', '-B', str(copy / 'dm/gfx/tools/dmsh_chain.py')], env=env, capture_output=True, text=True)
+        if chain.returncode or not re.fullmatch(r'[0-9a-f]{12}', chain.stdout.strip()):
+            raise ValueError('The selected source cannot describe its shader chain: ' + (chain.stderr or chain.stdout).strip()[-1000:])
+        if f'"{chain.stdout.strip()}"' not in (copy / 'dm/gfx/nvn/dmsh_chain.h').read_text():
+            raise ValueError('The selected source does not hold the header of its own shader chain.')
+        wanted = tools_config()['sourceRequirement'].get('shaderChain')
+        if chain.stdout.strip() != wanted and not env.get('NXNATIVE_UPSTREAM_HOST_CACHE'):
             raise ValueError('The selected upstream source has a different shader format. Matching native tools are required.')
+        (copy / '.nxnative-source').write_text(snapshot['revision'] + '\n')
         if repo.exists(): shutil.rmtree(repo)
-        os.rename(temporary, repo)
+        os.rename(copy, repo)
 
 
 def validate_pipeline(pipeline):
-    for name in ('cli', 'find_repo', 'check_prereqs', 'build_nx_extract', 'build_mac_host', 'toolchain', 'mac_run'):
+    for name in ('cli', 'find_repo', 'check_prereqs', 'build_mac_host', 'mac_host', 'toolchain', 'mac_run', 'write_mac_programs'):
         if not callable(getattr(pipeline, name, None)):
             raise ValueError('The selected upstream source requires a newer adapter: ' + name)
-    if not {'work', 'game', 'patched', 'msl', 'gfx', 'lang', 'g'}.issubset(inspect.signature(pipeline.mac_run).parameters):
+    if not {'work', 'game', 'patched', 'msl', 'gfx', 'lang', 'env', 'g', 'parts', 'program_index'}.issubset(inspect.signature(pipeline.mac_run).parameters):
         raise ValueError('The selected upstream source uses an unsupported native launch interface.')
     if not {'repo', 'out', 'env', 'logs', 'g'}.issubset(inspect.signature(pipeline.build_mac_host).parameters):
         raise ValueError('The selected upstream source uses an unsupported native host interface.')
 
+
+def escape(value):
+    return value.replace('\\', '\\\\').replace('\t', '\\t').replace('\n', '\\n')
+
+
+def c_string(value):
+    return re.sub(r'\\(.)', lambda match: match[1], value[1:-1])
+
+
+def profile_row(key, spec, value):
+    """One row of the host's profile file from a value header_one writes as C"""
+    wrong = ValueError(f'The selected source writes the game profile value {key} in a form these native tools do not read. Select the source paired with the tools.')
+    if spec['kind'] == 'l':
+        items = C_STRING.findall(value)
+        if C_STRING.sub('', value).strip(' \t{},0') or len(items) > spec['capacity'] or len(items) % spec.get('group', 1): raise wrong
+        return [key, *(escape(c_string(item)) for item in items)]
+    if spec['kind'] == 's':
+        if not C_STRING.fullmatch(value): raise wrong
+        return [key, escape(c_string(value))]
+    match = C_INTEGER.fullmatch(value)
+    if not match or (spec['kind'] == 'u') != bool(match[2]): raise wrong
+    return [key, str(int(match[1], 0))]
+
+
+def write_profile(path, programs):
+    """The host's game profile (hle_nxnative_profile.c): what upstream's per-game header holds, from game.py header_one of each program"""
+    import game as gamemod
+    keys = json.loads((ROOT / tools_config()['runtimeFiles']['profileKeys']).read_text())['keys']
+    lines = ['nxnative-profile\t1']
+    for index, profile in programs:
+        try: text = gamemod.header_one(profile)
+        except SystemExit as error: raise ValueError(f'The game profile {profile.id} is invalid: {error}') from None
+        values = {match[1]: match[2] for match in map(PROFILE_LINE.match, text.splitlines()) if match}
+        unknown = [key for key in values if key not in keys]
+        if unknown: raise ValueError('The selected source sets game profile values these native tools do not know: ' + ', '.join(unknown) + '. Select the source paired with the tools.')
+        missing = [key for key, spec in keys.items() if not spec['optional'] and key not in values]
+        if missing: raise ValueError('The selected source does not set game profile values the native tools need: ' + ', '.join(missing) + '.')
+        lines.append(f'program\t{index}')
+        lines += ['\t'.join(profile_row(key, keys[key], value)) for key, value in values.items()]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + '.partial'); temporary.write_text('\n'.join(lines) + '\n'); os.replace(temporary, path)
+    return path
 
 
 def event(**value):
@@ -104,12 +137,8 @@ def event(**value):
 
 def environment():
     env = dict(os.environ)
-    env['PATH'] = os.pathsep.join([str(ROOT / 'bin'), str(Path(sys.executable).parent), str(ROOT / 'dotnet'), '/usr/bin', '/bin', '/usr/sbin', '/sbin'])
-    env['SPIRV_CROSS'] = str(ROOT / 'bin/spirv-cross')
-    env['DOTNET_ROOT'] = str(ROOT / 'dotnet')
-    env['DOTNET_ROOT_ARM64'] = str(ROOT / 'dotnet')
-    env['DOTNET_MULTILEVEL_LOOKUP'] = '0'
-    env['DOTNET_CLI_TELEMETRY_OPTOUT'] = '1'
+    env['PATH'] = os.pathsep.join([str(ROOT / 'bin'), str(Path(sys.executable).parent), '/usr/bin', '/bin', '/usr/sbin', '/sbin'])
+    for name in ('SPIRV_CROSS', 'XLATE', 'DM_GAMES_DIR', 'DM_GAMES_FIRST'): env.pop(name, None)
     env['PYTHONDONTWRITEBYTECODE'] = '1'
     env.setdefault('J', str(os.cpu_count() or 8))
     return env
@@ -235,7 +264,7 @@ def prepare(args):
     identity = tools['version']
     snapshot = source_snapshot()
     repo = output / 'pipeline' / identity / snapshot['revision']
-    env = environment(); os.environ.update(env)
+    env = environment(); os.environ.clear(); os.environ.update(env)
     materialize_source(snapshot, repo, env)
     spec = importlib.util.spec_from_file_location('nxnative_pipeline', repo / 'scripts/build_ipa_from_nsp.py')
     pipeline = importlib.util.module_from_spec(spec); spec.loader.exec_module(pipeline)
@@ -243,68 +272,115 @@ def prepare(args):
     pipeline.find_repo = lambda _: repo
     pipeline.TOOL_PATHS = []
     pipeline.apple_silicon = lambda: platform.machine() == 'arm64'
+    spirv_cross = repo / 'dm/gfx/tools/spirv_cross_bin/spirv-cross'
+
     def check_prereqs(_env, xlate, mac=False):
+        """Upstream's checks without Xcode, xcodebuild or Homebrew: the tools package carries zstd, glslang and the Metal entry point"""
         if not mac: raise ValueError('This runtime prepares macOS applications.')
-        for name in ('lz4.block', 'capstone', 'fontTools', 'backports.zstd', 'zbic'): __import__(name)
-        for name in ('xcrun', 'spirv-cross', 'zstd', 'dotnet'):
+        for name in ('lz4.block', 'capstone', 'fontTools', 'zbic'): __import__(name)
+        try: __import__('compression.zstd')
+        except ImportError: __import__('backports.zstd')
+        if callable(getattr(pipeline, 'check_capstone', None)): pipeline.check_capstone()
+        for name in ('xcrun', 'zstd', 'glslangValidator'):
             if not shutil.which(name, path=_env['PATH']): raise ValueError('The runtime tool is unavailable: ' + name)
-        if not xlate.is_file(): raise ValueError('The runtime shader translator is unavailable.')
+        metal = subprocess.run(['xcrun', '-sdk', 'macosx', 'metal', '--version'], capture_output=True, text=True, env=_env)
+        if metal.returncode or not metal.stdout.startswith('Apple metal version'):
+            raise ValueError('The Apple Metal compiler does not run: ' + ((metal.stderr or metal.stdout).strip().splitlines() or ['no output'])[-1])
+        if callable(getattr(pipeline, 'check_translator', None)): pipeline.check_translator(xlate, _env)
+        elif not Path(xlate).is_file(): raise ValueError('The shader translator is missing from the selected source.')
+        if not os.access(spirv_cross, os.X_OK): raise ValueError('SPIRV-Cross is missing from the selected source.')
     pipeline.check_prereqs = check_prereqs
-    pipeline.build_nx_extract = lambda *_args, **_kwargs: ROOT / 'tools/nx_extract/nx_extract'
-    pipeline.toolchain = lambda *_args, **_kwargs: (('cmd',['xcrun','-sdk','macosx','metal','--version']),('cmd',['spirv-cross','--revision']))
+    pipeline.toolchain = lambda *_args, **_kwargs: (('files', [spirv_cross]), *(('tool', ['xcrun', '-sdk', 'macosx', *query])
+        for query in (['metal', '--version'], ['metallib', '--version'], ['--show-sdk-version'], ['--show-sdk-build-version'])))
+    arm32 = tools.get('arm32Translator', {}).get('sources', {})
+    upstream_arm32 = getattr(pipeline, 'ensure_arm32_xlate', None)
+
+    def ensure_arm32_xlate(source_repo, destination, logs):
+        """The packaged translator when its sources are the selected source's; otherwise upstream's own build"""
+        packaged = ROOT / tools['runtimeFiles'].get('arm32Translator', 'bin/nxnative-arm32-xlate')
+        same = arm32 and all((Path(source_repo) / name).is_file() and hashlib.sha256((Path(source_repo) / name).read_bytes()).hexdigest() == digest for name, digest in arm32.items())
+        if not (same and packaged.is_file()): return upstream_arm32(source_repo, destination, logs)
+        destination.mkdir(parents=True, exist_ok=True)
+        return packaged
+    if callable(upstream_arm32): pipeline.ensure_arm32_xlate = ensure_arm32_xlate
     host = ROOT / 'bin/nxnative-host'
     upstream_host = pipeline.build_mac_host
+    profiles = output / 'profiles'
+
+    def programs_of(game):
+        """The programs header() puts in a host's table: the profile, then those its programs key names"""
+        import game as gamemod
+        return [(0, game)] + [(int(index), gamemod.load(name)) for index, name in game.pairs('programs')] if game.get('programs', '') else [(0, game)]
 
     def prepare_host(_repo, destination, host_env, _logs, game):
         nonlocal host
         host = ROOT / 'bin/nxnative-host'
-        import game as gamemod
-        host_env['NXNATIVE_PROFILE'] = str(game.table('game.tsv'))
-        host_env['NXNATIVE_UPSCALER_KEYS'] = ','.join(gamemod.upscaler_keys(game))
+        host_env['NXNATIVE_PROFILE'] = str(write_profile(profiles / (game.id + '.tsv'), programs_of(game)))
         cache = os.environ.get('NXNATIVE_UPSTREAM_HOST_CACHE')
-        if cache and (not host.is_file() or tools.get('nativeSourceRevision', tools.get('sourceRevision')) != snapshot['revision']):
+        if cache and (not host.is_file() or tools.get('nativeSourceRevision') != snapshot['revision']):
             try:
                 subprocess.run(['/usr/bin/xcode-select', '-p'], capture_output=True, check=True)
-                for tool in ('clang', 'metal'): subprocess.run(['/usr/bin/xcrun', '--find', tool], capture_output=True, check=True)
-                cached = Path(cache) / snapshot['revision'] / game.id / 'dmhost'
-                cached.parent.mkdir(parents=True, exist_ok=True)
-                host = upstream_host(_repo, cached, host_env, _logs, game)
+                for tool in ('clang', 'make'): subprocess.run(['/usr/bin/xcrun', '--find', tool], capture_output=True, check=True)
+                built = Path(cache) / snapshot['revision'] / game.id / 'dmhost'
+                built.parent.mkdir(parents=True, exist_ok=True)
+                upstream_env = dict(host_env); upstream_env.pop('NXNATIVE_PROFILE', None)
+                upstream_env['PATH'] = os.pathsep.join(part for part in upstream_env['PATH'].split(os.pathsep) if Path(part) != ROOT / 'bin')
+                host = upstream_host(_repo, built, upstream_env, _logs, game)
                 return host
             except Exception as error:
                 event(ev='say', msg='Upstream host build warning; using the packaged host: ' + str(error))
         destination.parent.mkdir(parents=True, exist_ok=True)
-        if not destination.is_file() or destination.stat().st_size != host.stat().st_size: shutil.copy2(host, destination)
+        if not destination.is_file() or destination.stat().st_size != host.stat().st_size:
+            destination.unlink(missing_ok=True)
+            if subprocess.run(['/bin/cp', '-c', str(host), str(destination)], capture_output=True).returncode: shutil.copy2(host, destination)
         return destination
     pipeline.build_mac_host = prepare_host
-    original_run = pipeline.mac_run
-    launched = {}
+    original_run, original_programs = pipeline.mac_run, pipeline.write_mac_programs
+    run_signature = inspect.signature(original_run)
+    launched, base = {}, {}
 
     def mac_run(*values, **keywords):
-        bound = inspect.signature(original_run).bind(*values, **keywords)
-        profile = bound.arguments['g']
-        command = original_run(*values, **keywords)
-        words = shlex.split(command); index = words.index('&&') + 1; values = {}
-        while index < len(words) and re.match(r'^[A-Za-z_][A-Za-z_0-9]*=', words[index]):
-            key, value = words[index].split('=',1); values[key] = value; index += 1
-        run = output / 'run'; (run / 'save').mkdir(parents=True, exist_ok=True); (run / 'temp').mkdir(exist_ok=True)
-        import game as gamemod
-        values.update(NXNATIVE_PROFILE=str(profile.table('game.tsv')), NXNATIVE_UPSCALER_KEYS=','.join(gamemod.upscaler_keys(profile)), DM_SAVE=str(run / 'save'), DM_TEMP=str(run / 'temp'))
+        bound = run_signature.bind(*values, **keywords); bound.apply_defaults()
+        game, index = bound.arguments['g'], bound.arguments['program_index']
+        if index is None or 'profile' not in base:
+            profile = write_profile(profiles / (game.id + '.tsv'), programs_of(game))
+            if index is None: base['profile'] = profile
+        else: profile = base['profile']
+        bound.arguments['env']['NXNATIVE_PROFILE'] = str(profile)   # the pipeline prebuild inside mac_run starts the host with this environment
+        parts = bound.arguments['parts'] if bound.arguments['parts'] is not None else {}
+        bound.arguments['parts'] = parts
+        command = original_run(*bound.args, **bound.kwargs)
+        parts['env']['NXNATIVE_PROFILE'] = profile
+        if index is not None: return command
         facts = {key: metadata.get(key) for key in ('format', 'titleId', 'versions', 'selectedUpdate', 'keyRequirement', 'generation')}
         facts['keyRequirement'] = 'none' if keyless else 'encrypted' if metadata.get('encrypted') else 'unknown'
-        facts['titleId'] = profile.id
+        facts['titleId'] = game.id
         facts['generation'] = generation(bound.arguments['game'], getattr(pipeline, 'pg', None))
         facts['selectedUpdate'] = package or metadata.get('selectedUpdate')
-        launched.update(inputFacts=facts,schemaVersion=1,titleId=profile.id,sourceRevision=snapshot['revision'],sourceKind=snapshot['kind'],sourceCommittedAt=snapshot.get('committedAt'),nativeToolsVersion=identity,nativeSourceRevision=tools.get('nativeSourceRevision'),nativeSourceCommittedAt=tools.get('nativeSourceCommittedAt'),command=str(host),args=words[index + 1:],cwd=str(run),env=values)
-        (output / 'launch.json').write_text(json.dumps(launched,ensure_ascii=False,indent=2)+'\n')
+        launched.update(inputFacts=facts, schemaVersion=1, titleId=game.id, sourceRevision=snapshot['revision'], sourceKind=snapshot['kind'], sourceCommittedAt=snapshot.get('committedAt'),
+                        nativeToolsVersion=identity, nativeSourceRevision=tools.get('nativeSourceRevision'), nativeSourceCommittedAt=tools.get('nativeSourceCommittedAt'),
+                        command=str(host), args=[str(parts['arg'])], cwd=str(parts['cwd']), env={key: str(value) for key, value in parts['env'].items()})
         return command
     pipeline.mac_run = mac_run
+
+    def write_mac_programs(first, runs):
+        """programs.tsv without DM_SAVE and DM_TEMP rows: every program keeps the save and temporary folders the launcher gives the first"""
+        table = original_programs(first, runs)
+        if not table: return table
+        lines = Path(table).read_text().splitlines()
+        Path(table).write_text('\n'.join(line if line.startswith('#') else '\t'.join(field for field in line.split('\t') if not field.startswith(('DM_SAVE=', 'DM_TEMP=')))
+                                         for line in lines) + '\n')
+        launched.setdefault('env', {})['DM_PROGRAMS'] = str(table)
+        return table
+    pipeline.write_mac_programs = write_mac_programs
     argv = [str(source if keyless else inputs), '--platform', 'mac', '--progress', args.progress, '--work-dir', str(output / 'work')]
     if keys: argv += ['--keys', str(keys)]
     if package: argv += ['--package', package]
     if args.language: argv += ['--language', args.language]
     status = pipeline.cli(argv)
     if status: return status
-    if not launched: raise ValueError('Preparation finished without a launch description.')
+    if not launched.get('command'): raise ValueError('Preparation finished without a launch description.')
+    (output / 'launch.json').write_text(json.dumps(launched, ensure_ascii=False, indent=2) + '\n')
     event(ev='prepared',launchFile=str(output / 'launch.json'),titleId=launched['titleId'])
     return 0
 

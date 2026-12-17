@@ -8,7 +8,6 @@ import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
 import {applyOverlays} from './overlays/apply.mjs';
 import {prepareDependencies} from './dependencies.mjs';
-import {LOCKED_ENVIRONMENT,lockCache} from '../../tools/build-locks.mjs';
 
 const require = createRequire(import.meta.url);
 const B = require('../../lib/package-format.cjs');
@@ -53,7 +52,7 @@ function nativeClosure(output) {
     for(const file of all.filter(nativeFile)){
         const info=MachO.readMachOLoadCommands(file),links=new Set();let changed=false;
         const relative=path.relative(output,file).split(path.sep).join('/');
-        const executable=relative.startsWith('python/')?path.join(output,'python/bin'):relative.startsWith('dotnet/')?path.join(output,'dotnet'):path.dirname(file);
+        const executable=relative.startsWith('python/')?path.join(output,'python/bin'):path.dirname(file);
         const expand=value=>value.startsWith('@loader_path/')?path.resolve(path.dirname(file),value.slice(13)):value.startsWith('@executable_path/')?path.resolve(executable,value.slice(17)):value;
         for(const image of info.slices){
             for(const dependency of image.dependencies){
@@ -73,30 +72,38 @@ function nativeClosure(output) {
     return result;
 }
 
-function exportSource(source, work, identity) {
-    const projected=path.join(work,'source'),record=path.join(work,'projection.json');
-    if(fs.existsSync(record)&&JSON.parse(fs.readFileSync(record)).identity===identity&&fs.existsSync(projected))return projected;
+function exportSource(source, work, identity, python) {
+    const projected=path.join(work,'source'),generated=path.join(work,'profile'),record=path.join(work,'projection.json');
+    if(fs.existsSync(record)&&JSON.parse(fs.readFileSync(record)).identity===identity&&fs.existsSync(projected)&&fs.existsSync(generated))
+        return {projected,generated,profiles:JSON.parse(fs.readFileSync(record)).profiles};
     fs.rmSync(projected,{recursive:true,force:true});fs.mkdirSync(projected,{recursive:true});
     const archive=path.join(work,'source.tar');run('git',['-C',source,'archive','--format=tar','--output',archive,sourceRevision(pin.source)]);
-    run('/usr/bin/tar',['-xf',archive,'-C',projected]);fs.unlinkSync(archive);applyOverlays(projected);json(record,{identity});return projected;
+    run('/usr/bin/tar',['-xf',archive,'-C',projected]);fs.unlinkSync(archive);
+    const profiles=applyOverlays(projected,{python,generated});json(record,{identity,profiles});return {projected,generated,profiles};
 }
 
+// bin/xcrun, with libexec/metal and libexec/metallib as the entry points xcrun -f names for a managed Metal toolchain
 function metalTool(output) {
     const executable=path.join(output,'bin/xcrun'),source=path.join(producer,'runtime/metal-toolchain.m');
     cached('/usr/bin/clang',['-arch','arm64','-mmacosx-version-min='+pin.minimumMacOS,'-fobjc-arc','-O2','-ffile-prefix-map='+producer+'=/nxnative-producer',source,'-framework','Foundation','-o',executable],[source],executable);
-    run(executable,['--check-native-metal']);
     return executable;
 }
 
-async function nativeHost(source,work,output,jobs) {
-    const owned=path.join(source,'nxnative'),host=path.join(source,'dm/host');
-    const flags=['-arch','arm64','-mmacosx-version-min='+pin.minimumMacOS,'-O1','-Wno-unused-function','-fobjc-arc','-ffile-prefix-map='+source+'=/nxnative','-fdebug-prefix-map='+work+'=/build','-I'+owned];
-    run('make',['-C',host,'-j'+jobs,'dmhost','CFLAGS='+flags.join(' '),'MACOS_MIN='+pin.minimumMacOS],{env:{...process.env,PATH:path.join(output,'python/bin')+path.delimiter+process.env.PATH}});
-    const executable=path.join(output,'bin/nxnative-host');copyFile(path.join(host,'dmhost'),executable);
+// The host builds for one registered profile (the Makefile requires GAME); the generated header in front of the
+// include path replaces that profile's constants with the table NXNATIVE_PROFILE fills at start.
+async function nativeHost(source,work,output,jobs,generated,profile) {
+    const host=path.join(source,'dm/host'),python=path.join(output,'python/bin/python3');
+    const flags=['-O2','-g','-Wall','-Wno-unused-function','-mmacosx-version-min='+pin.minimumMacOS,'-I'+generated,'-ffile-prefix-map='+source+'=/nxnative','-ffile-prefix-map='+generated+'=/nxnative/profile','-fdebug-prefix-map='+work+'=/build'];
+    run('make',['-C',host,'-j'+jobs,'GAME='+profile,'gen/'+profile+'/dmhost','CFLAGS='+flags.join(' '),'PYTHON='+python],{env:{...process.env,PATH:path.join(output,'python/bin')+path.delimiter+process.env.PATH,PYTHONDONTWRITEBYTECODE:'1'}});
+    const executable=path.join(output,'bin/nxnative-host');copyFile(path.join(host,'gen',profile,'dmhost'),executable);
+    const arm32=path.join(output,'bin/nxnative-arm32-xlate'),arm32Inputs=[path.join(source,'dm/tools/arm32_xlate.c'),path.join(source,'dm/host/arm32.h')];
+    run('/usr/bin/clang',['-arch','arm64','-mmacosx-version-min='+pin.minimumMacOS,'-O2','-Wall','-Wextra','-Wno-unused-function','-I'+host,'-ffile-prefix-map='+source+'=/nxnative',arm32Inputs[0],'-o',arm32]);
     const bootstrap=path.join(output,'bin/nxnative');
     cached('/usr/bin/clang',['-arch','arm64','-mmacosx-version-min='+pin.minimumMacOS,'-O2','-ffile-prefix-map='+producer+'=/nxnative-producer',path.join(producer,'runtime/bootstrap.c'),'-o',bootstrap],[path.join(producer,'runtime/bootstrap.c')],bootstrap);
     const metal=metalTool(output);
-    for(const file of [executable,metal,bootstrap]){run('/usr/bin/strip',['-S',file]);run('/usr/bin/codesign',['--force','--sign','-','--timestamp=none',file]);}
+    for(const file of [executable,arm32,metal,bootstrap]){run('/usr/bin/strip',['-S',file]);run('/usr/bin/codesign',['--force','--sign','-','--timestamp=none',file]);}
+    for(const name of ['metal','metallib'])copyFile(metal,path.join(output,'libexec',name));
+    return Object.fromEntries(arm32Inputs.map(file=>[path.relative(source,file),sha(fs.readFileSync(file))]));
 }
 
 export async function buildNxNative({work,output,dependencyWork,jobs=4,version=pin.version,check=false}={}) {
@@ -107,49 +114,40 @@ export async function buildNxNative({work,output,dependencyWork,jobs=4,version=p
     if(work===source||output===source||work.startsWith(source+path.sep)||output.startsWith(source+path.sep))throw Error('Build paths must be outside the upstream checkout.');
     if(fs.existsSync(path.join(output,'manifest.json')))throw Error('The output already contains a sealed runtime. Select a new output directory.');
     fs.mkdirSync(work,{recursive:true});fs.mkdirSync(output,{recursive:true});
-    const owned=inputFiles(),identity=sha(JSON.stringify({source:sourceProvenance(pin.source),owned})),projected=exportSource(source,work,identity);
     const dependencies=await prepareDependencies({work:dependencyWork||path.join(work,'dependencies'),output,jobs});
-    const env={...process.env,PATH:[path.join(output,'bin'),path.join(output,'python/bin'),path.join(output,'dotnet'),process.env.PATH].join(path.delimiter),SPIRV_CROSS:path.join(output,'bin/spirv-cross'),DOTNET_ROOT:path.join(output,'dotnet'),DOTNET_CLI_TELEMETRY_OPTOUT:'1',DOTNET_CLI_HOME:path.join(work,'dotnet-home'),...LOCKED_ENVIRONMENT.nuget(),PYTHONDONTWRITEBYTECODE:'1'};
-    const sdk=read('/usr/bin/which',['dotnet']),sdkEnvironment={...env};delete sdkEnvironment.DOTNET_ROOT;
-    const nxProject=path.join(projected,'dm/tools/nx_extract/nx_extract.csproj'),lock=path.join(producer,'nx-extract.lock.json');
-    // The locked packages come from the cache build-runtime --prepare filled; the restore has no other source.
-    run(sdk,['restore',nxProject,'--runtime','osx-arm64','--locked-mode','--lock-file-path',lock,'--source',lockCache('nuget')],{env:sdkEnvironment});
-    run(sdk,['publish',nxProject,'--no-restore','--runtime','osx-arm64','--self-contained','false','-c','Release','-o',path.join(output,'tools/nx_extract'),'-p:DebugType=None','-p:DebugSymbols=false','-p:PathMap='+projected+'=/nxnative'],{env:sdkEnvironment});
-    metalTool(output);
-    const python=path.join(output,'python/bin/python3');
-    run(python,[path.join(projected,'dm/gfx/tools/tool_lock.py'),'--update-lock'],{env});
-    run(python,[path.join(projected,'dm/gfx/tools/dmsh_chain.py'),'--header'],{env});
-    await nativeHost(projected,work,output,jobs);
-    const share=path.join(output,'share/nxnative');
-    for(const directory of ['scripts','dm/games','dm/tools','dm/gfx/tools','dm/gfx/nvn','dm/ios/tools']){
-        const input=path.join(projected,directory);
-        mapFiles(input,path.join(share,directory),relative=>{
-            const parts=relative.split(path.sep);if(parts.some(part=>['tests','fixtures','__pycache__'].includes(part)))return false;
-            if(directory==='dm/gfx/nvn')return relative==='dmsh_chain.h';
-            if(directory==='dm/tools')return relative.endsWith('.py')&&!['docs_symptoms.py'].includes(relative)||['nx_extract/Program.cs','nx_extract/nx_extract.csproj'].includes(relative.split(path.sep).join('/'));
-            if(directory==='dm/gfx/tools')return relative.endsWith('.py')||relative==='dmsh_chain.lock'||relative.startsWith('dmsh_xlate_bin'+path.sep)&&!relative.endsWith('.pdb')||['dmsh_xlate/Program.cs','dmsh_xlate/dmsh_xlate.csproj'].includes(relative.split(path.sep).join('/'));
-            return !relative.endsWith('README.md')&&!relative.endsWith('.md')&&!relative.endsWith('.sh')&&!relative.endsWith('.csproj');
-        });
-    }
+    const python=path.join(output,'python/bin/python3'),revision=sourceRevision(pin.source);
+    const owned=inputFiles(),identity=sha(JSON.stringify({source:sourceProvenance(pin.source),owned}));
+    const {projected,generated,profiles}=exportSource(source,work,identity,python);
+    // The host loads only the shader libraries of its chain version; the committed header must describe its own source.
+    const shaderChain=/^#define DMSH_CHAIN\s+"([0-9a-f]{12})"/m.exec(fs.readFileSync(path.join(projected,'dm/gfx/nvn/dmsh_chain.h'),'utf8'))?.[1];
+    if(!shaderChain||read(python,['-I','-B',path.join(projected,'dm/gfx/tools/dmsh_chain.py')],{env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}})!==shaderChain)
+        throw Error('The source shader chain header differs from its chain inputs.');
+    const arm32Sources=await nativeHost(projected,work,output,jobs,generated,profiles.buildProfile);
     copyFile(path.join(producer,'runtime/nxnative.py'),path.join(output,'runtime/nxnative.py'));
     for (const name of ['keyless_input.py']) copyFile(path.join(producer,'runtime',name),path.join(output,'runtime',name));
-    const runtime={schemaVersion:1,id:pin.id,version,sourceRevision:sourceRevision(pin.source),nativeSourceRevision:sourceRevision(pin.source),architecture:pin.architecture,minimumMacOS:pin.minimumMacOS,executableRelative:pin.output.executableRelative,runtimeFiles:{cli:'runtime/nxnative.py',host:'bin/nxnative-host',profileRoot:'share/nxnative/dm/games',extractor:'tools/nx_extract/nx_extract',python:'python/bin/python3',dotnet:'dotnet/dotnet'}};
-    runtime.capabilities={metalSourceObjects:true,nativeMetalObjects:true,keylessInputs:["nup","dump"],packageSelection:true};
-    runtime.requirements={metalCompiler:{delivery:'system',required:true,command:'/usr/bin/xcrun',sdk:'macosx',tools:['metal','metallib'],options:['-O1','-fpreserve-invariance'],version:read('/usr/bin/xcrun',['-sdk','macosx','metal','--version']).split('\n')[0],managedAcquisition:false}};
+    copyFile(path.join(generated,'profile-keys.json'),path.join(output,'runtime/profile-keys.json'));
+    const committed=read('git',['-C',source,'show','-s','--format=%cI',revision],{env:{...process.env,GIT_NO_LAZY_FETCH:'1',GIT_TERMINAL_PROMPT:'0'}});
+    if(!Number.isFinite(Date.parse(committed)))throw Error('The native source commit timestamp is unavailable.');
+    const runtime={schemaVersion:1,id:pin.id,version,nativeSourceRevision:revision,nativeSourceCommittedAt:new Date(committed).toISOString(),architecture:pin.architecture,minimumMacOS:pin.minimumMacOS,executableRelative:pin.output.executableRelative,
+        runtimeFiles:{cli:'runtime/nxnative.py',host:'bin/nxnative-host',python:'python/bin/python3',profileKeys:'runtime/profile-keys.json',arm32Translator:'bin/nxnative-arm32-xlate'},
+        sourceRequirement:{repository:pin.runtimeSource.repository,nativeSourceRevision:revision,adapter:pin.runtimeSource.adapter,shaderChain},
+        arm32Translator:{sources:arm32Sources},
+        capabilities:{keylessInputs:['nup','dump'],packageSelection:true,profileTable:true},
+        requirements:{metalCompiler:{required:true,sdk:'macosx',tools:['metal','metallib']}}};
     json(path.join(output,'runtime.json'),runtime);
-    const origins={schemaVersion:1,id:pin.id,version,source:sourceProvenance(pin.source),producerInputs:owned,dependencies,nuget:JSON.parse(fs.readFileSync(lock))};json(path.join(output,'source.json'),origins);
+    const origins={schemaVersion:1,id:pin.id,version,source:sourceProvenance(pin.source),sourceRequirement:runtime.sourceRequirement,nativeSourceCommittedAt:runtime.nativeSourceCommittedAt,producerInputs:owned,dependencies};
+    json(path.join(output,'source.json'),origins);
     addLicenses(output,pin.id,source);
     addLicenses(output,'libvpx',path.join(source,'dm/third_party/libvpx'));
     addLicense(output,'libvpx patent grant',path.join(source,'dm/third_party/libvpx/PATENTS'));
     addLicenses(output,'dav1d',path.join(source,'dm/third_party/dav1d'));
+    addLicenses(output,'opus',path.join(source,'dm/third_party/opus'));
+    addLicenses(output,'SPIRV-Cross',path.join(source,'dm/third_party/spirv-cross'));
+    addLicenses(output,'SPIRV-Cross',path.join(source,'dm/third_party/spirv-cross/LICENSES'));
     addLicenses(output,'stb_vorbis',path.join(source,'dm/third_party/stb_vorbis'));
-    addLicenses(output,'Ryujinx',path.join(source,'dm/third_party/ryujinx'));
-    addLicenses(output,'Spv.Generator',path.join(source,'dm/third_party/ryujinx/src/Spv.Generator'));
     addLicenses(output,'Vulkan-Headers',path.join(source,'dm/third_party/vulkan-headers'));
-    addLicenses(output,'MacNativeGames',path.join(source,'dm/third_party/macnativegames'));
     addLicense(output,'NVN',path.join(producer,'licenses/NVN.txt'));
     addLicense(output,'deko3d',path.join(producer,'licenses/deko3d.txt'));
-    addLicense(output,'LibHac',path.join(producer,'licenses/LibHac.txt'));
     const closure=nativeClosure(output);
     for(const file of files(output)){const mode=fs.statSync(file).mode&0o777;fs.chmodSync(file,mode&0o111?0o755:0o644);}
     const inventory=B.fileInventory(output).filter(file=>!file.endsWith('.inputs')).map(relative=>{
@@ -158,7 +156,7 @@ export async function buildNxNative({work,output,dependencyWork,jobs=4,version=p
         return {path:relative,size:stat.size,mode:stat.mode&0o777,sha256:sha(fs.readFileSync(file)),...(architectures?{architectures}:{})};
     });
     for(const file of files(output).filter(file=>file.endsWith('.inputs')))fs.unlinkSync(file);
-    const manifest={schemaVersion:1,managerId:pin.id,version,upstreamRevision:sourceRevision(pin.source),platform:pin.platform,arch:pin.architecture,minimumMacOS:pin.minimumMacOS,executableRelative:pin.output.executableRelative,files:inventory,dependencies:closure,provenance:{sourceUrl:pin.source.repository,sourceRevision:sourceRevision(pin.source),verifiedBuild:true,producerInputs:owned}};
+    const manifest={schemaVersion:1,managerId:pin.id,version,upstreamRevision:revision,platform:pin.platform,arch:pin.architecture,minimumMacOS:pin.minimumMacOS,executableRelative:pin.output.executableRelative,files:inventory,dependencies:closure,provenance:{sourceUrl:pin.source.repository,sourceRevision:revision,nativeSourceCommittedAt:runtime.nativeSourceCommittedAt,verifiedBuild:true,producerInputs:owned}};
     B.validateManifest(manifest);json(path.join(output,'manifest.json'),manifest);
     return {id:pin.id,version,output,executable:path.join(output,pin.output.executableRelative)};
 }

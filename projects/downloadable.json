@@ -2731,17 +2731,20 @@
       {
         "version": "MCLv9",
         "label": "nxnative native tools MCLv9"
+      },
+      {
+        "version": "MCLv10",
+        "label": "nxnative native tools MCLv10"
       }
     ],
     "build": {
-      "version": "MCLv9",
+      "version": "MCLv10",
       "architectures": [
         "arm64"
       ],
       "command": "tools/build-nxnative.mjs",
       "submodules": [
         "producers/package-support/src/external/glslang-nxnative",
-        "producers/package-support/src/external/spirv-cross",
         "producers/package-support/src/external/zstd",
         "sources/nxnative"
       ],
@@ -2752,26 +2755,12 @@
       ],
       "archives": [
         {
-          "file": "producers/nxnative/dotnet-sdk.json",
-          "pointer": ""
-        },
-        {
           "file": "producers/nxnative/dependencies.json",
           "pointer": "/python"
         },
         {
           "file": "producers/nxnative/dependencies.json",
-          "pointer": "/dotnet"
-        },
-        {
-          "file": "producers/nxnative/dependencies.json",
           "pointer": "/wheels"
-        }
-      ],
-      "locks": [
-        {
-          "tool": "nuget",
-          "file": "producers/nxnative/nx-extract.lock.json"
         }
       ]
     }

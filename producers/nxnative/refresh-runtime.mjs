@@ -67,13 +67,14 @@ export async function refreshRuntime({input,output,version=pin.version,work,jobs
  const metal=path.join(output,'bin/xcrun');
  run('/usr/bin/clang',['-arch',pin.architecture,'-mmacosx-version-min='+pin.minimumMacOS,'-fobjc-arc','-O2','-ffile-prefix-map='+producer+'=/nxnative-producer',path.join(producer,'runtime/metal-toolchain.m'),'-framework','Foundation','-o',metal]);
  run('/usr/bin/strip',['-S',metal]);run('/usr/bin/codesign',['--force','--sign','-','--timestamp=none',metal]);
+ for(const name of ['metal','metallib']){const entry=path.join(output,'libexec',name);if(fs.existsSync(entry))fs.copyFileSync(metal,entry);}
  for(const name of ['nxnative.py','keyless_input.py']) { fs.copyFileSync(path.join(producer,'runtime',name),path.join(output,'runtime',name));fs.chmodSync(path.join(output,'runtime',name),0o644); }
  const reusedPayload={id:manifest.managerId,version:manifest.version,manifestSha256:digest(bytes)};
  runtime.id=pin.id;runtime.version=version;json(path.join(output,'runtime.json'),runtime);
  origins.id=pin.id;origins.version=version;origins.producerInputs=owned;origins.reusedPayload=reusedPayload;json(path.join(output,'source.json'),origins);
  manifest.managerId=pin.id;manifest.version=version;manifest.provenance={...manifest.provenance,producerInputs:owned,reusedPayload};
  manifest.files=manifest.files.map(file=>{
-  const full=path.join(output,file.path),stat=fs.statSync(full),architectures=file.path===pin.output.executableRelative?Native.readMachOArchitectures(full,{allowLibrary:true}):file.architectures;
+  const full=path.join(output,file.path),stat=fs.statSync(full),architectures=[pin.output.executableRelative,'bin/xcrun','libexec/metal','libexec/metallib'].includes(file.path)?Native.readMachOArchitectures(full,{allowLibrary:true}):file.architectures;
   return {path:file.path,size:stat.size,mode:stat.mode&0o777,sha256:digest(fs.readFileSync(full)),...(architectures?{architectures}:{})};
  });
  B.validateManifest(manifest);B.verifyPayload(output,manifest);json(path.join(output,'manifest.json'),manifest);
