@@ -26,12 +26,14 @@ test('every macOS wheel tool is locked by version and hash, and a selection name
 test('a macOS Intel build installs wheels into one environment and only bottled formulae through Homebrew',t=>{
  const temp=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'darwin-tools-')));t.after(()=>fs.rmSync(temp,{recursive:true,force:true}));
  const calls=[],githubPath=path.join(temp,'github-path');
- const result=installBuildTools(['cmake','flex','pkgconf','sdl2'],{platform:'darwin',cpu:'x64',environment:{RUNNER_TEMP:temp,GITHUB_PATH:githubPath},execute:(command,args)=>{calls.push([command,...args]);}});
  const installed=path.join(temp,'runtime-installed-tools'),venv=path.join(installed,'python-tools'),selection=path.join(installed,'python-tools-requirements.txt');
+ const pkgconf=path.join(venv,'lib/python3.9/site-packages/pkgconf/.bin/pkgconf');
+ const result=installBuildTools(['cmake','flex','pkgconf','sdl2'],{platform:'darwin',cpu:'x64',environment:{RUNNER_TEMP:temp,GITHUB_PATH:githubPath},execute:(command,args)=>{calls.push([command,...args]);if(args.includes('pip'))fs.mkdirSync(path.dirname(pkgconf),{recursive:true});}});
  assert.deepEqual(result,{tools:['cmake','flex','pkgconf','sdl2'],platform:'darwin',wheels:['cmake','pkgconf'],brew:['sdl2']});
- assert.deepEqual(calls,[['python3','-m','venv',venv],[path.join(venv,'bin/python'),'-m','pip','install','--disable-pip-version-check','--only-binary=:all:','--no-deps','--require-hashes','--requirement',selection],['brew','install','sdl2']]);
+ assert.deepEqual(calls,[['/usr/bin/python3','-m','venv',venv],[path.join(venv,'bin/python'),'-m','pip','install','--disable-pip-version-check','--only-binary=:all:','--no-deps','--require-hashes','--requirement',selection],['brew','install','sdl2']]);
  assert.deepEqual(fs.readFileSync(selection,'utf8').split('\n').filter(line=>/^[a-z]/.test(line)).map(line=>line.split('==')[0]),['cmake','pkgconf']);
- for(const command of ['cmake','ctest','cpack','pkgconf','pkg-config'])assert.equal(fs.readlinkSync(path.join(installed,'bin',command)),path.join(venv,'bin',command));
+ for(const command of ['cmake','ctest','cpack'])assert.equal(fs.readlinkSync(path.join(installed,'bin',command)),path.join(venv,'bin',command));
+ for(const command of ['pkgconf','pkg-config'])assert.equal(fs.readlinkSync(path.join(installed,'bin',command)),pkgconf);
  assert.equal(fs.readFileSync(githubPath,'utf8'),path.join(installed,'bin')+'\n');
  fs.rmSync(path.join(installed,'bin','ninja'),{force:true});fs.writeFileSync(path.join(installed,'bin','ninja'),'');
  assert.throws(()=>installBuildTools(['ninja'],{platform:'darwin',cpu:'arm64',environment:{RUNNER_TEMP:temp},execute:()=>{}}),/unmanaged build tool/);

@@ -65,7 +65,9 @@ export function installBuildTools(tools,{platform=process.platform,cpu=process.a
  const run=(command,args)=>{const step=()=>execute(command,args,{maxBuffer:Infinity,env:{...environment,DEBIAN_FRONTEND:'noninteractive'},stdio:['inherit','inherit','pipe']});return ['brew','apt-get','sudo'].includes(command)||args.includes('pip')?retryNetwork(step):step();};
  if(platform==='darwin'){
   const selected=darwinToolSelection(tools,cpu);
-  if(selected.wheels.length)wheelTools({run,environment,requirements:'darwin-build-requirements.txt',packages:selected.wheels,commands:selected.commands,venvName:'python-tools'});
+  // Xcode's Python (/usr/bin/python3, 3.9) is the same on every Mac runner and in local builds; an image's other Pythons
+  // differ by image. The locked versions support it.
+  if(selected.wheels.length)wheelTools({run,environment,python:'/usr/bin/python3',requirements:'darwin-build-requirements.txt',packages:selected.wheels,commands:selected.commands,venvName:'python-tools'});
   // An installed but outdated image formula is kept as it is: upgrading it could compile it from source.
   if(selected.brew.length)run('brew',['install',...selected.brew]);
   return {tools,platform,wheels:selected.wheels,brew:selected.brew};
@@ -73,18 +75,26 @@ export function installBuildTools(tools,{platform=process.platform,cpu=process.a
  if(platform!=='linux')throw Error('Runtime build tools support macOS and Linux.');
  const selected=linuxToolSelection(tools),apt=args=>rootUser?run('apt-get',args):run('sudo',['apt-get',...args]);
  apt(['update']);apt(['install','--yes','--no-install-recommends',...selected.packages]);
- if(tools.includes('uv'))wheelTools({run,environment,requirements:'linux-build-requirements.txt',packages:['uv'],commands:['uv'],venvName:'uv'});
+ if(tools.includes('uv'))wheelTools({run,environment,python:'python3',requirements:'linux-build-requirements.txt',packages:['uv'],commands:['uv'],venvName:'uv'});
  return {tools,platform,packages:selected.packages};
 }
+// pkgconf's console scripts are Python wrappers that need importlib_metadata on Python 3.9; its wheel carries the
+// pkgconf executable itself (libSystem only), which serves both command names.
+const packageExecutables=Object.freeze({pkgconf:'pkgconf/.bin/pkgconf','pkg-config':'pkgconf/.bin/pkgconf'});
+function packageFile(venv,file){
+ const lib=path.join(venv,'lib'),versions=fs.readdirSync(lib).filter(name=>/^python3\.\d+$/.test(name));
+ if(versions.length!==1)throw Error('The build-tool environment has no single Python library directory.');
+ return path.join(lib,versions[0],'site-packages',file);
+}
 /** Install locked wheels into a virtual environment and link their commands into the installed-tools bin directory. */
-function wheelTools({run,environment,requirements,packages,commands,venvName}){
+function wheelTools({run,environment,python,requirements,packages,commands,venvName}){
  const root=installedToolsDirectory(environment),venv=path.join(root,venvName),bin=path.join(root,'bin');fs.mkdirSync(bin,{recursive:true});
  const selection=path.join(root,venvName+'-requirements.txt');
  fs.writeFileSync(selection,requirementBlocks(fs.readFileSync(new URL('./'+requirements,import.meta.url),'utf8'),packages));
- run('python3',['-m','venv',venv]);
+ run(python,['-m','venv',venv]);
  run(path.join(venv,'bin/python'),['-m','pip','install','--disable-pip-version-check','--only-binary=:all:','--no-deps','--require-hashes','--requirement',selection]);
  for(const command of commands){
-  const target=path.join(bin,command),source=path.join(venv,'bin',command);
+  const target=path.join(bin,command),source=packageExecutables[command]?packageFile(venv,packageExecutables[command]):path.join(venv,'bin',command);
   if(fs.lstatSync(target,{throwIfNoEntry:false})){if(!fs.lstatSync(target).isSymbolicLink()||fs.readlinkSync(target)!==source)throw Error('Refuse to replace an unmanaged build tool.');}
   else fs.symlinkSync(source,target);
  }
