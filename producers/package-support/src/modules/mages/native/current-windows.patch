@@ -1,5 +1,5 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 1c02efe..280d229 100644
+index 143019e..14e5491 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -9,7 +9,9 @@ if (POLICY CMP0174)
@@ -21,7 +21,7 @@ index 1c02efe..280d229 100644
      src/ui/selectionmenu.cpp
      src/ui/sysmesbox.cpp
      src/ui/backlogmenu.cpp
-@@ -384,6 +387,10 @@ set(Impacto_Src
+@@ -385,6 +388,10 @@ set(Impacto_Src
  
      src/vm/interface/scene3d.cpp
      src/vm/interface/input.cpp
@@ -32,7 +32,7 @@ index 1c02efe..280d229 100644
  
      src/audio/audiosystem.cpp
      src/audio/audiochannel.cpp
-@@ -876,7 +883,18 @@ FetchContent_Declare(
+@@ -878,7 +885,18 @@ FetchContent_Declare(
      EXCLUDE_FROM_ALL
  )
  
@@ -52,7 +52,7 @@ index 1c02efe..280d229 100644
  FetchContent_MakeAvailable(magic_enum)
  
  if (NOT DEFINED IMPACTO_DISABLE_MMAP)
-@@ -944,6 +962,7 @@ endif ()
+@@ -946,6 +964,7 @@ endif ()
  
  if (NOT DEFINED IMPACTO_DISABLE_OPENAL)
      find_package(OpenAL CONFIG REQUIRED)
@@ -60,7 +60,7 @@ index 1c02efe..280d229 100644
  
      list(APPEND Impacto_Libs
              ${OPENAL_LIBRARY}
-@@ -1010,9 +1029,18 @@ else ()
+@@ -1012,9 +1031,18 @@ else ()
          "$<IF:$<TARGET_EXISTS:SDL3::SDL3>,SDL3::SDL3,SDL3::SDL3-static>"
      )
      find_package(Ogg CONFIG REQUIRED)
@@ -82,7 +82,7 @@ index 1c02efe..280d229 100644
  
      list(APPEND Impacto_Libs
          ${SDL3_LIBRARIES}
-@@ -1041,14 +1069,15 @@ list(APPEND Impacto_Include_Dirs ${WebP_INCLUDE_DIRS})
+@@ -1043,14 +1071,15 @@ list(APPEND Impacto_Include_Dirs ${WebP_INCLUDE_DIRS})
  
  find_package(fmt CONFIG REQUIRED)
  find_package(glm CONFIG REQUIRED)
@@ -100,7 +100,7 @@ index 1c02efe..280d229 100644
  find_package(harfbuzz CONFIG REQUIRED)
  
  list(APPEND Impacto_Libs
-@@ -1192,7 +1221,8 @@ if (NOT DEFINED IMPACTO_DISABLE_FFMPEG)
+@@ -1227,7 +1256,8 @@ if (NOT DEFINED IMPACTO_DISABLE_FFMPEG)
      )
  
  
@@ -110,7 +110,7 @@ index 1c02efe..280d229 100644
      list(APPEND Impacto_Include_Dirs ${FFMPEG_INCLUDE_DIRS})
      list(APPEND Impacto_Libs ${FFMPEG_LIBRARIES})
  
-@@ -1453,9 +1483,13 @@ elseif(APPLE)
+@@ -1503,9 +1533,13 @@ elseif(APPLE)
      install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/resources"
          DESTINATION "Impacto.app/Contents/Resources/"
      )
@@ -155,10 +155,19 @@ index d14e239..52b9b3e 100644
      // Read tip entry from the data array
      TipsDataRecord record;
 diff --git a/src/inputsystem.cpp b/src/inputsystem.cpp
-index c0b3e32..e402210 100644
+index 6bb9547..9d483dd 100644
 --- a/src/inputsystem.cpp
 +++ b/src/inputsystem.cpp
-@@ -203,7 +203,7 @@ bool HandleEvent(SDL_Event const* ev) {
+@@ -190,7 +190,7 @@ static bool HandleKeyEvent(SDL_KeyboardEvent const* evt) {
+     return true;
+   }
+ #endif
+-  KeyboardButtonWentDown[evt->scancode] =
++  KeyboardButtonWentDown[evt->scancode] |=
+       (evt->down && !KeyboardButtonIsDown[evt->scancode]);
+   KeyboardButtonIsDown[evt->scancode] = evt->down;
+   return true;
+@@ -220,7 +220,7 @@ bool HandleEvent(SDL_Event const* ev) {
        }
        CurMousePos = SDLMouseCoordsToDesign((int)evt->x, (int)evt->y);
        CurrentInputDevice = Device::Mouse;
@@ -167,16 +176,7 @@ index c0b3e32..e402210 100644
            (evt->down && !MouseButtonIsDown[evt->button]);
        MouseButtonIsDown[evt->button] = evt->down;
        return true;
-@@ -220,7 +220,7 @@ bool HandleEvent(SDL_Event const* ev) {
-     case SDL_EVENT_KEY_UP: {
-       SDL_KeyboardEvent const* evt = &ev->key;
-       CurrentInputDevice = Device::Keyboard;
--      KeyboardButtonWentDown[evt->scancode] =
-+      KeyboardButtonWentDown[evt->scancode] |=
-           (evt->down && !KeyboardButtonIsDown[evt->scancode]);
-       KeyboardButtonIsDown[evt->scancode] = evt->down;
-       return true;
-@@ -232,7 +232,7 @@ bool HandleEvent(SDL_Event const* ev) {
+@@ -245,7 +245,7 @@ bool HandleEvent(SDL_Event const* ev) {
        SDL_GamepadButton button = NormalizeFaceButton(
            evt->which, static_cast<SDL_GamepadButton>(evt->button));
  
@@ -185,7 +185,7 @@ index c0b3e32..e402210 100644
            (evt->down && !ControllerButtonIsDown[button]);
        ControllerButtonIsDown[button] = evt->down;
        return true;
-@@ -443,4 +443,4 @@ void ClearTouch() {
+@@ -456,4 +456,4 @@ void ClearTouch() {
  }
  
  }  // namespace Input
@@ -213,7 +213,7 @@ index 734c9b6..fe0b509 100644
 \ No newline at end of file
 +}  // namespace Impacto
 diff --git a/src/log.cpp b/src/log.cpp
-index 048daf0..7a429f2 100644
+index f2f7891..e46e4f0 100644
 --- a/src/log.cpp
 +++ b/src/log.cpp
 @@ -1,5 +1,6 @@
@@ -226,7 +226,7 @@ index 048daf0..7a429f2 100644
 @@ -13,6 +14,7 @@ namespace Impacto {
  
  static SDL_LogOutputFunction DefaultLoggingFunction = nullptr;
- static std::unique_ptr<Io::Stream> FileLogStream = nullptr;
+ static std::unique_ptr<Io::PhysicalFileStream> FileLogStream = nullptr;
 +static std::mutex FileLogMutex;
  
  bool CheckLogConfig(LogLevel level, LogChannel channel) {
@@ -239,7 +239,7 @@ index 048daf0..7a429f2 100644
    if (!FileLogStream) return;
    static constexpr const char* SDL_priority_prefixes[] = {
        "INVALID", "TRACE", "VERBOSE", "DEBUG",
-@@ -113,14 +116,18 @@ void SetSDLLogger(SDL_LogOutputFunction loggingFunction) {
+@@ -114,14 +117,18 @@ void SetSDLLogger(SDL_LogOutputFunction loggingFunction) {
  void LogInitFile() {
    if (UserConfig::CommonSettings.LogFile.empty() ||
        !UserConfig::CommonSettings.LoggingToFile) {
@@ -260,19 +260,19 @@ index 048daf0..7a429f2 100644
      IoError err = Io::PhysicalFileStream::Create(
          UserConfig::CommonSettings.LogFile, &stream,
          CF::CREATE | CF::CREATE_DIRS | CF::WRITE | CF::UNBUFFERED |
-@@ -130,6 +137,7 @@ void LogInitFile() {
+@@ -131,6 +138,7 @@ void LogInitFile() {
               "Failed to open save file for writing\n");
        return;
      }
 +    const std::lock_guard lock(FileLogMutex);
-     FileLogStream.reset(stream);
+     FileLogStream.reset(static_cast<Io::PhysicalFileStream*>(stream));
    }
  }
 diff --git a/src/main.cpp b/src/main.cpp
-index 892aab1..ca790b3 100644
+index 6556b00..8a919c4 100644
 --- a/src/main.cpp
 +++ b/src/main.cpp
-@@ -2,25 +2,53 @@
+@@ -2,21 +2,29 @@
  #include <SDL3/SDL_main.h>
  
  #include <ranges>
@@ -300,6 +300,9 @@ index 892aab1..ca790b3 100644
  #include "io/filemeta.h"
 +#include "renderer/window.h"
  
+ #ifndef IMPACTO_DISABLE_IMGUI
+ #include "overlay/updater.h"
+@@ -26,6 +34,26 @@
  using namespace Impacto;
  
  static uint64_t t;
@@ -326,7 +329,7 @@ index 892aab1..ca790b3 100644
  static float TickDeltaTime() {
    // TODO: Better FPS lock
    uint64_t t2 = SDL_GetPerformanceCounter();
-@@ -88,6 +116,32 @@ static void HandleArguments(std::vector<std::string_view> args) {
+@@ -93,6 +121,32 @@ static void HandleArguments(std::vector<std::string_view> args) {
          };
  
      const auto argHandlers = std::tuple{
@@ -359,7 +362,7 @@ index 892aab1..ca790b3 100644
          make_handler(
              [&](std::string_view input) {
                Impacto::UserConfig::CommonSettings.LogFile = std::string(input);
-@@ -222,6 +276,11 @@ int main(int argc, char* argv[]) {
+@@ -270,6 +324,11 @@ int main(int argc, char* argv[]) {
    EM_ASM(EGL.antialias = false;);
  #endif
    try {
@@ -371,8 +374,8 @@ index 892aab1..ca790b3 100644
      Profile::Init();
      Profile::Configure();
      Game::Init();
-@@ -239,8 +298,40 @@ int main(int argc, char* argv[]) {
-       Game::InitGameProfile();
+@@ -292,8 +351,40 @@ int main(int argc, char* argv[]) {
+ #endif
      }
      t = SDL_GetPerformanceCounter();
 +    uint32_t frames = 0;
@@ -413,7 +416,7 @@ index 892aab1..ca790b3 100644
      }
  
      ImpLog(LogLevel::Info, LogChannel::General, "Bye!\n");
-@@ -250,11 +341,13 @@ int main(int argc, char* argv[]) {
+@@ -303,11 +394,13 @@ int main(int argc, char* argv[]) {
    } catch (std::exception const& e) {
      ImpLog(LogLevel::Fatal, LogChannel::General,
             "Fatal error occured: {}, exiting!\n", e.what());
@@ -455,7 +458,7 @@ index c1e8c2b..22b6d85 100644
    LayFileTexXMultiplier =
        TryGetMember<float>("LayFileTexXMultiplier").value_or(1.0f);
 diff --git a/src/profile/game.h b/src/profile/game.h
-index 2f16263..9bc423d 100644
+index aceee77..bfa3f45 100644
 --- a/src/profile/game.h
 +++ b/src/profile/game.h
 @@ -18,6 +18,7 @@ inline std::optional<std::string> CursorArrowPath;
@@ -796,28 +799,19 @@ index 5d5ef91..a801c34 100644
 \ No newline at end of file
 +}  // namespace Impacto
 diff --git a/src/renderer/window.cpp b/src/renderer/window.cpp
-index 216f931..f684a9e 100644
+index ad2f1c3..0a29882 100644
 --- a/src/renderer/window.cpp
 +++ b/src/renderer/window.cpp
-@@ -339,6 +339,7 @@ bool BaseWindow::CreateSDLWindow(SDL_WindowFlags flags) {
+@@ -330,6 +330,7 @@ void BaseWindow::RequestFauxBorderless() {
+ 
+ bool BaseWindow::CreateSDLWindow(SDL_WindowFlags flags) {
    auto const& config = UserConfig::CommonSettings;
-   WindowWidth = config.ResolutionWidth;
-   WindowHeight = config.ResolutionHeight;
 +  if (DiagnosticHiddenWindow) flags |= SDL_WINDOW_HIDDEN;
  
  #if IMPACTO_USE_SDL_HIGHDPI
    flags |= SDL_WINDOW_HIGH_PIXEL_DENSITY;
-@@ -410,7 +411,7 @@ void BaseWindow::ApplyWindowSettings() {
-   ImpLog(LogLevel::Debug, LogChannel::General,
-          "Window size (screen coords): {:d} x {:d}\n", WindowWidth,
-          WindowHeight);
--  SDL_ShowWindow(SDLWindow);
-+  if (!DiagnosticHiddenWindow) SDL_ShowWindow(SDLWindow);
-   SDL_GetWindowSizeInPixels(SDLWindow, &WindowWidth, &WindowHeight);
-   DpiScale = SDL_GetWindowDisplayScale(SDLWindow);
-   RecreateFBOs = true;
 diff --git a/src/renderer/window.h b/src/renderer/window.h
-index 95cf6b7..3b620c3 100644
+index 69275ab..5419264 100644
 --- a/src/renderer/window.h
 +++ b/src/renderer/window.h
 @@ -8,6 +8,7 @@ namespace Impacto {
@@ -828,8 +822,8 @@ index 95cf6b7..3b620c3 100644
  
  void InitWindow();
  void SetWindowIcon(SDL_Window* window);
-@@ -82,4 +83,4 @@ class BaseWindow {
-   void SetWindowedSizing();
+@@ -96,4 +97,4 @@ class BaseWindow {
+   void RequestFauxBorderless();
  };
  
 -}  // namespace Impacto
@@ -1390,10 +1384,10 @@ index 06ff454..362ee36 100644
 \ No newline at end of file
 +}  // namespace Impacto
 diff --git a/src/vm/inst_dialogue.cpp b/src/vm/inst_dialogue.cpp
-index 8a167f5..ec3fa2d 100644
+index 5585e5a..01825cc 100644
 --- a/src/vm/inst_dialogue.cpp
 +++ b/src/vm/inst_dialogue.cpp
-@@ -283,7 +283,7 @@ VmInstruction(InstMesSetID) {
+@@ -284,7 +284,7 @@ VmInstruction(InstMesSetID) {
    uint8_t kind = type & 0x7F;
    switch (kind) {
      case 0: {  // SetSavePointPage0
@@ -1402,7 +1396,7 @@ index 8a167f5..ec3fa2d 100644
          PopUint16(savePointId);
          if (!GetFlag(SF_MESSAVEPOINT_SSP)) {
            SaveSystem::SetCheckpointId(savePointId);
-@@ -1167,7 +1167,8 @@ VmInstruction(InstTips) {
+@@ -1168,7 +1168,8 @@ VmInstruction(InstTips) {
        PopUint16(tipsLabelNum);
        uint32_t tipsDataAdr =
            ScriptGetLabelAddress(thread->ScriptBufferId, tipsLabelNum);
@@ -1433,10 +1427,10 @@ index b9bbac1..bac9a74 100644
    (void)name;                                                             \
    thread->IpOffset += 2;
 diff --git a/src/vm/inst_misc.cpp b/src/vm/inst_misc.cpp
-index c50faf6..db42704 100644
+index e8187bc..21b51d2 100644
 --- a/src/vm/inst_misc.cpp
 +++ b/src/vm/inst_misc.cpp
-@@ -21,6 +21,8 @@
+@@ -24,6 +24,8 @@
  
  #include "../profile/vm.h"
  #include "../games/cc/titlemenu.h"
@@ -1445,7 +1439,7 @@ index c50faf6..db42704 100644
  #include "../games/cclcc/systemmenu.h"
  #include "../games/cclcc/helpmenu.h"
  namespace Impacto {
-@@ -607,8 +609,43 @@ VmInstruction(InstTitleMenuNew) {
+@@ -616,8 +618,43 @@ VmInstruction(InstTitleMenuNew) {
        break;
    }
  }
@@ -1537,7 +1531,7 @@ index 48d2b3f..13f26fd 100644
          SaveSystem::SetCheckpointId(checkpointId);
          ImpLogSlow(
 diff --git a/src/vm/interface/input.cpp b/src/vm/interface/input.cpp
-index 0792797..8b9b51e 100644
+index 5d47e03..81057a3 100644
 --- a/src/vm/interface/input.cpp
 +++ b/src/vm/interface/input.cpp
 @@ -1,4 +1,5 @@

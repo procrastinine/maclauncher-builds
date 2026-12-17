@@ -10,7 +10,7 @@ const Patches = require("./source-patches");
 const Pins = require("./sources.json");
 const { throwIfAborted } = require('../../../../../../lib/abort.cjs');
 
-const VERSION = "0.10.8.937-MCLv1";
+const VERSION = "0.10.9.1155-MCLv3";
 // Exact upstream sources of this build: { repository, revision } each.
 const SOURCES = Object.freeze(Object.fromEntries(["impacto", "avcpp", "atrac9", "magicEnum"]
   .map(id => [id, Object.freeze({ repository: Pins[id].repository, revision: sourceRevision(Pins[id]) })])));
@@ -22,7 +22,7 @@ const ABI_PROFILE = Object.freeze({ input: "windows-sc3-input-v1", audio: "windo
 function applyIdentity(directory) {
   const file=path.join(directory,"src/renderer/window.cpp");let text=fs.readFileSync(file,"utf8");
   const replace=(before,after)=>{if(text.split(before).length!==2)throw new Error("Pinned Impacto game identity boundary changed.");text=text.replace(before,after);};
-  replace('SDLWindow = SDL_CreateWindow("Impacto", WindowWidth, WindowHeight, flags);','const char *game_name = SDL_getenv("MACLAUNCHER_GAME_NAME");\n  SDLWindow = SDL_CreateWindow(game_name && *game_name ? game_name : "Impacto", WindowWidth, WindowHeight, flags);');
+  replace('SDLWindow = SDL_CreateWindow("Impacto", config.ResolutionWidth,','const char *game_name = SDL_getenv("MACLAUNCHER_GAME_NAME");\n  SDLWindow = SDL_CreateWindow(game_name && *game_name ? game_name : "Impacto", config.ResolutionWidth,');
   replace('SDL_SetWindowTitle(SDLWindow, Profile::Game::WindowName.c_str());','const char *game_name = SDL_getenv("MACLAUNCHER_GAME_NAME");\n  SDL_SetWindowTitle(SDLWindow, game_name && *game_name ? game_name : Profile::Game::WindowName.c_str());');
   replace('void SetWindowIcon(SDL_Window* window) {','void SetWindowIcon(SDL_Window* window) {\n  const char *file = SDL_getenv("MACLAUNCHER_GAME_ICON");\n  if (file && *file) {\n    int width, height, channels;\n    if (uint8_t *pixels = stbi_load(file, &width, &height, &channels, STBI_rgb_alpha)) {\n      SDL_Surface *icon = SDL_CreateSurfaceFrom(width, height, SDL_PIXELFORMAT_RGBA32, pixels, width * 4);\n      if (icon) { SDL_SetWindowIcon(window, icon); SDL_DestroySurface(icon); }\n      stbi_image_free(pixels);\n      if (icon) return;\n    }\n  }');
   fs.writeFileSync(file,text);
