@@ -896,7 +896,7 @@ index 1effac9..fdc72b5 100644
 \ No newline at end of file
 +}
 diff --git a/src/subtitle/subtitlesystem.cpp b/src/subtitle/subtitlesystem.cpp
-index 9b0a3ea..d402301 100644
+index 9b0a3ea..3d4bf24 100644
 --- a/src/subtitle/subtitlesystem.cpp
 +++ b/src/subtitle/subtitlesystem.cpp
 @@ -1,7 +1,7 @@
@@ -908,26 +908,6 @@ index 9b0a3ea..d402301 100644
  #include "ass/subtitlerenderer.h"
  #endif
  
-@@ -22,6 +22,9 @@ void SubtitleInit() {
-     case SubtitleAssBackendType::LibAss:
-       Ass::SubtitleRenderer::InitSystem();
-       break;
-+#else
-+    case SubtitleAssBackendType::LibAss:
-+      throw std::runtime_error("LibAss subtitle backend is unavailable in this build");
- #endif
-     case SubtitleAssBackendType::None:
-       break;
-@@ -52,6 +55,9 @@ SubtitlePlayer::SubtitlePlayer(float width, float height) {
-       Backends[GetBackendIndex(SubtitleType::Ass)] =
-           std::make_unique<Ass::SubtitleRenderer>(*this, width, height);
-       break;
-+#else
-+    case SubtitleAssBackendType::LibAss:
-+      throw std::runtime_error("LibAss subtitle backend is unavailable in this build");
- #endif
-     case SubtitleAssBackendType::None:
-       break;
 diff --git a/src/texture/ddsloader.cpp b/src/texture/ddsloader.cpp
 index 7810919..47b8a8f 100644
 --- a/src/texture/ddsloader.cpp
@@ -1178,6 +1158,22 @@ index 8f7e70e..e110c62 100644
    RNE,
    Dash,
    CHLCC,
+diff --git a/src/userconfig.h b/src/userconfig.h
+index c7ef32c..25da677 100644
+--- a/src/userconfig.h
++++ b/src/userconfig.h
+@@ -82,7 +82,11 @@ struct AdvancedConfig {
+   RendererType ActiveRenderer = RendererType::OpenGL;
+   VideoPlayerType VideoPlayer = VideoPlayerType::FFmpeg;
+   AudioBackendType ActiveAudioBackend = AudioBackendType::OpenAL;
++#ifndef IMPACTO_DISABLE_LIBASS
+   SubtitleAssBackendType SubtitleAssBackend = SubtitleAssBackendType::LibAss;
++#else
++  SubtitleAssBackendType SubtitleAssBackend = SubtitleAssBackendType::None;
++#endif
+   SubtitleTextBackendType SubtitleTextBackend = SubtitleTextBackendType::None;
+   SubtitleBmpBackendType SubtitleBmpBackend = SubtitleBmpBackendType::None;
+   bool ForceBorderless = false;
 diff --git a/src/video/ffmpegplayer.cpp b/src/video/ffmpegplayer.cpp
 index e162e37..cbfc89f 100644
 --- a/src/video/ffmpegplayer.cpp
