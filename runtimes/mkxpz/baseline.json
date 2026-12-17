@@ -2,7 +2,7 @@
   "upstream": {
     "repository": "https://github.com/mkxp-z/mkxp-z",
     "gitlink": "producers/package-support/src/external/mkxp-z",
-    "sha256": "364394e8cb3089b1f5adb12a4ab524770e743bf3973ec53e8f411ba5e11886d6",
-    "bytes": 14544828
+    "sha256": "a620d2b0b387f2180c3001f0006be84e77f6b19e837cd1d8b66705c2d5e3e482",
+    "bytes": 14544713
   }
 }
