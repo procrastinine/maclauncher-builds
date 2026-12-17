@@ -195,10 +195,10 @@ inline FEXCore::HostFeatures DarwinHostFeatures() {
   Features.SupportsCLZERO = (DCZID & 0x10) == 0 && (4U << (DCZID & 0xf)) == 64;
   Features.Supports3DNow = true;
   Features.SupportsAES256 = Features.SupportsAES;
-  // Process-level features (FEX 2611): an x86-64 guest with AVX and no SVE, on a host that is neither Linux nor Windows.
+  // An x86-64 guest with AVX and no SVE, on a host that is neither Linux nor Windows; guest faults raise host signals.
+  Features.SupportsAVXInst = 1;
   Features.ProcessFeatures.HostType = FEXCore::HostFeatures::HostTypeEnum::Unknown;
   Features.ProcessFeatures.Is64BitMode = 1;
-  Features.ProcessFeatures.SupportsAVX = 1;
   Features.ProcessFeatures.SupportsSVE128 = 0;
   Features.ProcessFeatures.SupportsSVE256 = 0;
   Features.ProcessPID = getpid();

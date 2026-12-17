@@ -1,0 +1,243 @@
+Subject: [PATCH] Keep HLT exits and signal-raised guest faults for the Darwin host
+
+FEX-2612 routes every synchronous guest fault through a frontend handler
+and removes the HLT exit to the embedding caller. The Darwin host returns
+from FEXCore at HLT stubs and delivers guest exceptions from host signal
+contexts, so this restores both paths: EnableExitOnHLT, the SIGILL,
+SIGTRAP and SIGSEGV dispatcher entries, and the per-process choice of
+fault-free synchronous dispatch, which the Darwin host leaves off.
+
+diff --git a/FEXCore/Source/Interface/Context/Context.h b/FEXCore/Source/Interface/Context/Context.h
+index cce4d5113..55f95ab69 100644
+--- a/FEXCore/Source/Interface/Context/Context.h
++++ b/FEXCore/Source/Interface/Context/Context.h
+@@ -457,6 +457,14 @@ public:
+     UpdateAtomicTSOEmulationConfig();
+   }
+ 
++  void EnableExitOnHLT() override {
++    ExitOnHLT = true;
++  }
++
++  bool ExitOnHLTEnabled() const {
++    return ExitOnHLT;
++  }
++
+   bool AreMonoHacksActive() const {
+     return Config.MonoHacks && MonoDetected;
+   }
+@@ -492,6 +500,7 @@ private:
+   bool VectorAtomicTSOEmulationEnabled = false;
+   bool MemcpyAtomicTSOEmulationEnabled = false;
+ 
++  bool ExitOnHLT = false;
+   FEX_CONFIG_OPT(AppFilename, APP_FILENAME);
+ 
+   std::shared_mutex CustomIRMutex;
+diff --git a/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp b/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp
+index 1fb812a54..c903d3ba4 100644
+--- a/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp
++++ b/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp
+@@ -398,6 +398,51 @@ void Dispatcher::EmitDispatcher() {
+     hlt(0);
+   }
+ 
++  {
++    // Guest SIGILL handler
++    // Needs to be distinct from the SignalHandlerReturnAddress
++    GuestSignal_SIGILL = GetCursorAddress<uint64_t>();
++
++    SpillStaticRegs(TMP1);
++
++    hlt(0);
++  }
++
++  {
++    // Guest SIGTRAP handler
++    // Needs to be distinct from the SignalHandlerReturnAddress
++    GuestSignal_SIGTRAP = GetCursorAddress<uint64_t>();
++
++    SpillStaticRegs(TMP1);
++
++    brk(0);
++  }
++
++  ARMEmitter::BackwardLabel GuestSIGSEGVLabelPostSpill;
++  {
++    // Guest Overflow handler
++    // Needs to be distinct from the SignalHandlerReturnAddress
++    GuestSignal_SIGSEGV = GetCursorAddress<uint64_t>();
++
++    SpillStaticRegs(TMP1);
++
++    (void)Bind(&GuestSIGSEGVLabelPostSpill);
++
++    // hlt/udf = SIGILL
++    // brk = SIGTRAP
++    // ??? = SIGSEGV
++    // Force a SIGSEGV by loading zero
++    if (CTX->ExitOnHLTEnabled()) {
++      ldr(ARMEmitter::XReg::x0, STATE_PTR(CpuStateFrame, ReturningStackLocation));
++      add(ARMEmitter::Size::i64Bit, ARMEmitter::Reg::rsp, ARMEmitter::Reg::r0, 0);
++      PopCalleeSavedRegisters();
++      ret();
++    } else {
++      LoadConstant(ARMEmitter::Size::i64Bit, ARMEmitter::Reg::r1, 0);
++      ldr(ARMEmitter::XReg::x1, ARMEmitter::Reg::r1);
++    }
++  }
++
+   {
+     // Faultless synchronous signal.
+     // Some games abuse SIGILL/SIGTRAP/SIGSEGV heavily and the fault overhead is visible.
+@@ -637,8 +682,7 @@ void Dispatcher::EmitDispatcher() {
+     ldr(TMP2, STATE_PTR(CpuStateFrame, State.rip));
+     str(TMP2, STATE, offsetof(FEXCore::Core::CpuStateFrame, SynchronousFaultData) + 8);
+ 
+-    ldr(TMP1, STATE, offsetof(FEXCore::Core::CpuStateFrame, Pointers.GuestSignal_SynchronousFault));
+-    br(TMP1);
++    (void)b(&GuestSIGSEGVLabelPostSpill);
+   }
+ 
+   {
+@@ -2741,6 +2785,9 @@ void Dispatcher::InitThreadPointers(FEXCore::Core::InternalThreadState* Thread)
+     Ptrs.ThreadDispatchSyscallHandler = ThreadDispatchSyscallHandler;
+     Ptrs.ThreadDispatchCPUIDHandler = ThreadDispatchCPUIDHandler;
+     Ptrs.ThreadDispatchRemoveCodeEntry = ThreadDispatchRemoveCodeEntry;
++    Ptrs.GuestSignal_SIGILL = GuestSignal_SIGILL;
++    Ptrs.GuestSignal_SIGTRAP = GuestSignal_SIGTRAP;
++    Ptrs.GuestSignal_SIGSEGV = GuestSignal_SIGSEGV;
+     Ptrs.GuestSignal_SynchronousFault = GuestSignal_SynchronousFault;
+     Ptrs.SignalReturnHandler = SignalHandlerReturnAddress;
+     Ptrs.SignalReturnHandlerRT = SignalHandlerReturnAddressRT;
+diff --git a/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.h b/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.h
+index 649d5f755..a97ccfe1e 100644
+--- a/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.h
++++ b/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.h
+@@ -87,6 +87,9 @@ private:
+   uint64_t ExitFunctionLinkerAddress {};
+   uint64_t SignalHandlerReturnAddress {};
+   uint64_t SignalHandlerReturnAddressRT {};
++  uint64_t GuestSignal_SIGILL {};
++  uint64_t GuestSignal_SIGTRAP {};
++  uint64_t GuestSignal_SIGSEGV {};
+   uint64_t GuestSignal_SynchronousFault {};
+ 
+   uint64_t PauseReturnInstruction {};
+diff --git a/FEXCore/Source/Interface/Core/JIT/JIT.cpp b/FEXCore/Source/Interface/Core/JIT/JIT.cpp
+index a95584e55..cd7063620 100644
+--- a/FEXCore/Source/Interface/Core/JIT/JIT.cpp
++++ b/FEXCore/Source/Interface/Core/JIT/JIT.cpp
+@@ -769,7 +769,7 @@ void Arm64JITCore::EmitTFCheck() {
+   str(TMP1, STATE, offsetof(FEXCore::Core::CpuStateFrame, SynchronousFaultData));
+   str(ARMEmitter::XReg::zr, STATE, offsetof(FEXCore::Core::CpuStateFrame, SynchronousFaultData) + 8);
+ 
+-  ldr(TMP1, STATE, offsetof(FEXCore::Core::CpuStateFrame, Pointers.GuestSignal_SynchronousFault));
++  ldr(TMP1, STATE, offsetof(FEXCore::Core::CpuStateFrame, Pointers.GuestSignal_SIGTRAP));
+   br(TMP1);
+ 
+   (void)Bind(&l_TFBlocked);
+diff --git a/FEXCore/Source/Interface/Core/JIT/MiscOps.cpp b/FEXCore/Source/Interface/Core/JIT/MiscOps.cpp
+index c9609d44d..5cd0c7747 100644
+--- a/FEXCore/Source/Interface/Core/JIT/MiscOps.cpp
++++ b/FEXCore/Source/Interface/Core/JIT/MiscOps.cpp
+@@ -84,8 +84,29 @@ DEF_OP(Break) {
+   str(TMP1, STATE, offsetof(FEXCore::Core::CpuStateFrame, SynchronousFaultData));
+   str(FaultGPR.X(), STATE, offsetof(FEXCore::Core::CpuStateFrame, SynchronousFaultData) + 8);
+ 
+-  ldr(TMP1, STATE, offsetof(FEXCore::Core::CpuStateFrame, Pointers.GuestSignal_SynchronousFault));
+-  br(TMP1);
++  if (CTX->HostFeatures.ProcessFeatures.SupportsFaultFreeSynchronousFaults) {
++    ldr(TMP1, STATE, offsetof(FEXCore::Core::CpuStateFrame, Pointers.GuestSignal_SynchronousFault));
++    br(TMP1);
++  } else {
++    switch (Op->Reason.Signal) {
++    case Core::FAULT_SIGILL:
++      ldr(TMP1, STATE, offsetof(FEXCore::Core::CpuStateFrame, Pointers.GuestSignal_SIGILL));
++      br(TMP1);
++      break;
++    case Core::FAULT_SIGTRAP:
++      ldr(TMP1, STATE, offsetof(FEXCore::Core::CpuStateFrame, Pointers.GuestSignal_SIGTRAP));
++      br(TMP1);
++      break;
++    case Core::FAULT_SIGSEGV:
++      ldr(TMP1, STATE, offsetof(FEXCore::Core::CpuStateFrame, Pointers.GuestSignal_SIGSEGV));
++      br(TMP1);
++      break;
++    default:
++      ldr(TMP1, STATE, offsetof(FEXCore::Core::CpuStateFrame, Pointers.GuestSignal_SIGTRAP));
++      br(TMP1);
++      break;
++    }
++  }
+ }
+ 
+ DEF_OP(GetRoundingMode) {
+diff --git a/FEXCore/include/FEXCore/Core/Context.h b/FEXCore/include/FEXCore/Core/Context.h
+index 7e1d30770..1eab21a8c 100644
+--- a/FEXCore/include/FEXCore/Core/Context.h
++++ b/FEXCore/include/FEXCore/Core/Context.h
+@@ -167,6 +167,14 @@ public:
+    */
+   FEX_DEFAULT_VISIBILITY virtual void SetHardwareTSOSupport(bool HardwareTSOSupported) = 0;
+ 
++  /**
++   * @brief Enable exiting the JIT when HLT is hit.
++   *
++   * This is to workaround a bug in Wine's longjump function which breaks our unittests.
++   *
++   */
++  FEX_DEFAULT_VISIBILITY virtual void EnableExitOnHLT() = 0;
++
+   /**
+    * @brief Adds a new Thunk trampoline handler
+    *
+diff --git a/FEXCore/include/FEXCore/Core/CoreState.h b/FEXCore/include/FEXCore/Core/CoreState.h
+index ad373ab44..0b41b7aaf 100644
+--- a/FEXCore/include/FEXCore/Core/CoreState.h
++++ b/FEXCore/include/FEXCore/Core/CoreState.h
+@@ -417,6 +417,9 @@ struct JITPointers {
+   uint64_t ThreadDispatchSyscallHandler {};
+   uint64_t ThreadDispatchCPUIDHandler {};
+   uint64_t ThreadDispatchRemoveCodeEntry {};
++  uint64_t GuestSignal_SIGILL {};
++  uint64_t GuestSignal_SIGTRAP {};
++  uint64_t GuestSignal_SIGSEGV {};
+   uint64_t GuestSignal_SynchronousFault {};
+   uint64_t SignalReturnHandler {};
+   uint64_t SignalReturnHandlerRT {};
+diff --git a/FEXCore/include/FEXCore/Core/HostFeatures.h b/FEXCore/include/FEXCore/Core/HostFeatures.h
+index c25d4a410..e0020c0dc 100644
+--- a/FEXCore/include/FEXCore/Core/HostFeatures.h
++++ b/FEXCore/include/FEXCore/Core/HostFeatures.h
+@@ -52,7 +52,8 @@ struct HostFeatures {
+    * Unlike the `HostFeaturesHash` below, this data changes codegen depending on if the process is Linux, Arm64EC, or Wow64.
+    */
+   struct ProcessFeaturesHash {
+-    HostTypeEnum HostType : 2 {};
++    HostTypeEnum HostType                      : 2 {};
++    uint8_t SupportsFaultFreeSynchronousFaults : 1 {};
+     // This only determines the starting mode a process started in.
+     // The process can technically long jump to-from the other modes.
+     uint8_t Is64BitMode : 1 {};
+@@ -61,7 +62,7 @@ struct HostFeatures {
+     uint8_t SupportsSVE128 : 1 {};
+     uint8_t SupportsSVE256 : 1 {};
+ 
+-    uint8_t pad : 3 {};
++    uint8_t pad : 2 {};
+   };
+   static_assert(sizeof(ProcessFeaturesHash) == 1);
+ 
+diff --git a/Source/Common/HostFeatures.cpp b/Source/Common/HostFeatures.cpp
+index f95b0b716..99ddfc94d 100644
+--- a/Source/Common/HostFeatures.cpp
++++ b/Source/Common/HostFeatures.cpp
+@@ -705,6 +705,7 @@ FEXCore::HostFeatures FetchHostFeatures(bool Is64BitMode) {
+     .ProcessFeatures =
+       {
+         .HostType = FEXCore::HostFeatures::HostTypeEnum::Linux,
++        .SupportsFaultFreeSynchronousFaults = true,
+         .Is64BitMode = Is64BitMode,
+       },
+     .ProcessPID = static_cast<uint32_t>(::getpid())};

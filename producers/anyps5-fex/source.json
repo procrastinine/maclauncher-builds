@@ -280,6 +280,12 @@
       "summary": "Darwin anonymous cache invalidation clears resident entries with exact host-page edges"
     },
     {
+      "file": "overlays/fex/0020-darwin-signal-exits.patch",
+      "target": "fex",
+      "license": "MIT",
+      "summary": "HLT exits to the embedding host and signal-raised guest faults, with fault-free synchronous dispatch left to the host's choice"
+    },
+    {
       "file": "overlays/anyps5/guestcpu-arm64.patch",
       "target": "anyps5",
       "license": "GPL-2.0-only",

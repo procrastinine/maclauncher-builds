@@ -45,3 +45,5 @@ The x87 status change is by Avery Felts from the MetalSharp-Wine FEX series. The
 
 
 `0019-darwin-zero-anonymous-caches.patch` clears anonymous lookup caches, cached native return addresses and allocator bitsets on Darwin. Aligned host pages use `MADV_ZERO`; partial host-page edges use exact stores to preserve adjacent entries. Darwin `MADV_DONTNEED` is an access hint and does not clear resident bytes. Native code-file page eviction is outside the Darwin path.
+
+`0020-darwin-signal-exits.patch` keeps two embedding paths that FEX-2612 replaced with a frontend synchronous fault handler: `EnableExitOnHLT`, which returns from FEXCore to the caller at a guest HLT, and the SIGILL, SIGTRAP and SIGSEGV dispatcher entries that raise guest faults as host signals. Fault-free synchronous dispatch is a per-process host feature again; the Darwin host leaves it off, and its signal delegator delivers guest exceptions from the host signal context.
