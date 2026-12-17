@@ -590,10 +590,14 @@
       {
         "version": "0.9.5-git-MCLv9",
         "label": "GemRB 0.9.5-git-MCLv9"
+      },
+      {
+        "version": "0.9.5-git-MCLv10",
+        "label": "GemRB 0.9.5-git-MCLv10"
       }
     ],
     "build": {
-      "version": "0.9.5-git-MCLv9",
+      "version": "0.9.5-git-MCLv10",
       "command": "tools/build-portable-runtime.mjs",
       "architectures": [
         "x64",
@@ -1734,10 +1738,14 @@
       {
         "version": "1.8.0-MCLv9",
         "label": "System3 SDL2 1.8.0-MCLv9"
+      },
+      {
+        "version": "1.8.0-MCLv10",
+        "label": "System3 SDL2 1.8.0-MCLv10"
       }
     ],
     "build": {
-      "version": "1.8.0-MCLv9",
+      "version": "1.8.0-MCLv10",
       "command": "tools/build-system3.mjs",
       "architectures": [
         "x64",
@@ -1784,10 +1792,14 @@
       {
         "version": "1.13.0-MCLv7",
         "label": "System3.5 decompiler 1.13.0-MCLv7"
+      },
+      {
+        "version": "1.14.0-MCLv8",
+        "label": "System3.5 decompiler 1.14.0-MCLv8"
       }
     ],
     "build": {
-      "version": "1.13.0-MCLv7",
+      "version": "1.14.0-MCLv8",
       "command": "producers/package-support/scripts/build-decompiler.mjs",
       "architectures": [
         "x64",
@@ -1863,10 +1875,14 @@
       {
         "version": "2.20.0-MCLv9",
         "label": "xsystem35 SDL2 2.20.0-MCLv9"
+      },
+      {
+        "version": "2.20.0-MCLv10",
+        "label": "xsystem35 SDL2 2.20.0-MCLv10"
       }
     ],
     "build": {
-      "version": "2.20.0-MCLv9",
+      "version": "2.20.0-MCLv10",
       "command": "tools/build-portable-runtime.mjs",
       "architectures": [
         "x64",
@@ -2815,10 +2831,14 @@
       {
         "version": "MCLv9",
         "label": "Prosper x86-64 MCLv9"
+      },
+      {
+        "version": "MCLv10",
+        "label": "Prosper x86-64 MCLv10"
       }
     ],
     "build": {
-      "version": "MCLv9",
+      "version": "MCLv10",
       "command": "tools/build-prosper.mjs",
       "architectures": [
         "x64"

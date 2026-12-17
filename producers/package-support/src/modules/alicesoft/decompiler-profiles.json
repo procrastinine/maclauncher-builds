@@ -22,6 +22,10 @@
       {
         "version": "1.13.0-MCLv7",
         "toolVersion": "1.13.0"
+      },
+      {
+        "version": "1.14.0-MCLv8",
+        "toolVersion": "1.14.0"
       }
     ]
   }

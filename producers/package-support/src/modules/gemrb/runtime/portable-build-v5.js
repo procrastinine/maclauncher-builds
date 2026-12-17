@@ -11,7 +11,7 @@ const Prefix = require("../../shared/runtime/portable-dependency-prefix");
 const { throwIfAborted } = require('../../../../../../lib/abort.cjs');
 const Overlay = require("./portable-overlay-v5");
 const PayloadContent = require("./payload-content");
-const VERSION = "0.9.5-git-MCLv9";
+const VERSION = "0.9.5-git-MCLv10";
 const {upstreamRevision} = require("../../../../../../lib/projects.mjs");
 const REVISION = upstreamRevision("gemrb", "gemrb");
 const SOURCE_SHA256 = "8fa74bb83dd85ead39ab73068055414c1eaad58c8a05ada31c7d212ed59eef48";
@@ -23,7 +23,7 @@ function configureOptions({ prefix, sdk, tools, python, architecture = process.a
   return [...Fonts.cmakeOptions({ prefix, sdk, ninja: tools.ninja, architecture, pathMappings, options: [] }),
     "-DCMAKE_OBJC_COMPILER=/usr/bin/clang", "-DCMAKE_OBJCXX_COMPILER=/usr/bin/clang++", `-DCMAKE_OBJC_FLAGS=${flags}`, `-DCMAKE_OBJCXX_FLAGS=${flags}`,
     "-DDISABLE_WERROR=ON", "-DUSE_TRACY=OFF", "-DSKIP_DEMO_DATA=ON", "-DSDL_BACKEND=SDL2", "-DOPENGL_BACKEND=None", "-DUSE_SDLMIXER=ON", "-DUSE_OPENAL=ON", "-DUSE_LIBVLC=OFF",
-    "-DUSE_FREETYPE=ON", "-DUSE_PNG=ON", "-DUSE_VORBIS=ON", "-DPYTHON_VERSION=3.14", "-DPython_FIND_FRAMEWORK=NEVER", "-DPython_FIND_REGISTRY=NEVER",
+    "-DFONTS_DIR=/Library/Fonts", "-DUSE_FREETYPE=ON", "-DUSE_PNG=ON", "-DUSE_VORBIS=ON", "-DPYTHON_VERSION=3.14", "-DPython_FIND_FRAMEWORK=NEVER", "-DPython_FIND_REGISTRY=NEVER",
     `-DPython_LIBRARY=${python.library}`, `-DPython_INCLUDE_DIR=${python.includeDir}`, `-DPython_ROOT_DIR=${python.prefix}`,
     `-DZLIB_LIBRARY=${sdk}/usr/lib/libz.tbd`, `-DZLIB_INCLUDE_DIR=${sdk}/usr/include`, `-DIconv_LIBRARY=${sdk}/usr/lib/libiconv.tbd`, `-DIconv_INCLUDE_DIR=${sdk}/usr/include`,
     `-DOPENAL_LIBRARY=${sdk}/System/Library/Frameworks/OpenAL.framework`, `-DOPENAL_INCLUDE_DIR=${sdk}/System/Library/Frameworks/OpenAL.framework/Headers`];
