@@ -3,7 +3,8 @@ import path from 'node:path';
 
 // Direct3D compatibility corrections for DXMT. The defects were identified by Alloy's DXMT
 // patches (https://github.com/FlakeIdea/alloy, patches/dxmt-main 0005, 0006, 0007 and 0012, and
-// alloy-engine-sources-dxmt-dx12-3.0.1 patch 0122); this file implements them against the pinned
+// alloy-engine-sources-dxmt-dx12-3.0.1 patch 0122) and by steamac's DXMT patch 0028
+// (https://github.com/fxgl/steamac, host/dxmt/patches); this file implements them against the pinned
 // DXMT source. The adapted files remain under DXMT's LGPL-2.1 terms.
 function edit(root, file, before, after) {
   const full = path.join(root, file), text = fs.readFileSync(full, 'utf8');
@@ -279,10 +280,47 @@ function compressedCopies(root) {
         auto &cmd_cp = allocator_->EncodeBlitCommand<wmtcmd_blit_copy_from_texture_to_texture>();`);
 }
 
+// Queue shutdown wakes the encode and finish threads until both have left their loops. A single
+// notify can be lost, and at destruction no later chunk would wake a sleeping thread, so the game
+// never exits.
+function queueShutdown(root) {
+  const file = 'src/dxmt/dxmt_command_queue.cpp';
+  edit(root, file, `  ready_for_encode++;
+  ready_for_encode.notify_one();
+  ready_for_commit++;
+  ready_for_commit.notify_one();
+  SharedEventListener_destroy(shared_event_listener);
+  encodeThread.join();`, `  ready_for_encode++;
+  ready_for_commit++;
+  SharedEventListener_destroy(shared_event_listener);
+  while (!encode_exited.load() || !finish_exited.load()) {
+    ready_for_encode.notify_all();
+    ready_for_commit.notify_all();
+    if (!encode_exited.load() || !finish_exited.load())
+      Sleep(1);
+  }
+  encodeThread.join();`);
+  edit(root, file, `  TRACE("encoder thread gracefully terminates");
+#endif
+  return 0;`, `  TRACE("encoder thread gracefully terminates");
+#endif
+  encode_exited.store(true);
+  return 0;`);
+  edit(root, file, `  TRACE("finishing thread gracefully terminates");
+  return 0;`, `  TRACE("finishing thread gracefully terminates");
+  finish_exited.store(true);
+  return 0;`);
+  edit(root, 'src/dxmt/dxmt_command_queue.hpp', '  std::atomic_bool stopped;\n', `  std::atomic_bool stopped;
+  std::atomic_bool encode_exited = false;
+  std::atomic_bool finish_exited = false;
+`);
+}
+
 export function applyCompatibilityOverlay(root) {
   tenBitLayer(root);
   commandList4(root);
   pipelineLibraries(root);
   queueClock(root);
   compressedCopies(root);
+  queueShutdown(root);
 }

@@ -120,7 +120,8 @@ test('the Wine window adapter retains both original call tables and appends one 
 test('the compatibility corrections apply once to the pinned DXMT source',t=>{
  if(!fs.existsSync(path.join(dxmtSource,'src/d3d12/d3d12_command_list.cpp')))return t.skip('Optional DXMT source is not initialized.');
  const root=temporary(t),files=['src/dxmt/dxmt_presenter.cpp','src/d3d12/d3d12_device.hpp','src/d3d12/d3d12_device.cpp','src/d3d12/d3d12_command_list.cpp',
-  'src/d3d12/d3d12_command_queue.cpp','src/d3d12/d3d12_pipeline_graphics.cpp','src/d3d12/d3d12_pipeline_compute.cpp'];
+  'src/d3d12/d3d12_command_queue.cpp','src/d3d12/d3d12_pipeline_graphics.cpp','src/d3d12/d3d12_pipeline_compute.cpp',
+  'src/dxmt/dxmt_command_queue.cpp','src/dxmt/dxmt_command_queue.hpp'];
  for(const file of files){const target=path.join(root,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(dxmtSource,file),target);}
  applyCompatibilityOverlay(root);
  const read=file=>fs.readFileSync(path.join(root,file),'utf8');
@@ -141,6 +142,11 @@ test('the compatibility corrections apply once to the pinned DXMT source',t=>{
   assert.doesNotMatch(read(file).match(/GetCachedBlob[\s\S]+?\n  \}/)[0],/IMPLEMENT_ME/);
  const queue=read('src/d3d12/d3d12_command_queue.cpp');
  assert.match(queue,/\*pFrequency = 1000000000ull;/);assert.match(queue,/QueryPerformanceCounter\(&counter\);/);
+ // Queue shutdown keeps waking both threads until each has left its loop, then joins them.
+ const shutdown=read('src/dxmt/dxmt_command_queue.cpp');
+ assert.match(shutdown,/while \(!encode_exited\.load\(\) \|\| !finish_exited\.load\(\)\) \{\n    ready_for_encode\.notify_all\(\);[\s\S]+?\n  \}\n  encodeThread\.join\(\);/);
+ assert.equal(shutdown.split('encode_exited.store(true);').length,2);assert.equal(shutdown.split('finish_exited.store(true);').length,2);
+ assert.match(read('src/dxmt/dxmt_command_queue.hpp'),/std::atomic_bool finish_exited = false;/);
  assert.throws(()=>applyCompatibilityOverlay(root),/compatibility source anchor changed/);
 });
 
