@@ -29,6 +29,26 @@ const linuxTools=Object.freeze({
  xz:{packages:['xz-utils'],commands:['xz']},
  zstd:{packages:['zstd'],commands:['zstd']}
 });
+// On macOS the Python-packaged tools come from the hashed wheels in darwin-build-requirements.txt. Homebrew builds
+// no Intel macOS bottles, so on an Intel runner `brew install` compiles them, and meson's Python, from source. On
+// Intel hosts pkgconf also comes from its wheel, and flex from the Xcode toolchain (flex 2.6.4), because neither has
+// a pourable Intel bottle. Every other declared tool still comes from Homebrew.
+const darwinWheelTools=Object.freeze({cmake:['cmake','ctest','cpack'],ninja:['ninja'],meson:['meson'],uv:['uv','uvx'],pkgconf:['pkgconf','pkg-config']});
+const darwinWheelsEverywhere=new Set(['cmake','ninja','meson','uv']);
+const intelXcodeTools=new Set(['flex']);
+export function darwinToolSelection(tools,cpu=process.arch){
+ if(!Array.isArray(tools)||tools.some(name=>typeof name!=='string'))throw Error('Choose declared build-tool names.');
+ const wheels=tools.filter(name=>Object.hasOwn(darwinWheelTools,name)&&(darwinWheelsEverywhere.has(name)||cpu==='x64'));
+ const xcode=cpu==='x64'?tools.filter(name=>intelXcodeTools.has(name)):[];
+ return {wheels,xcode,brew:tools.filter(name=>!wheels.includes(name)&&!xcode.includes(name)),commands:[...new Set(wheels.flatMap(name=>darwinWheelTools[name]))]};
+}
+/** The requirement blocks of a hashed requirements file for the named packages, in file order. */
+export function requirementBlocks(text,names){
+ const blocks=text.split(/\n(?=[A-Za-z0-9])/).map(block=>block.trim()).filter(Boolean),wanted=new Set(names);
+ const picked=blocks.filter(block=>wanted.has(/^([A-Za-z0-9_.-]+)==/.exec(block)?.[1].toLowerCase()));
+ if(picked.length!==wanted.size)throw Error('The build tool requirements do not lock every selected tool.');
+ return picked.join('\n')+'\n';
+}
 export function linuxToolSelection(tools){
  if(!Array.isArray(tools)||tools.some(name=>typeof name!=='string'||!Object.hasOwn(linuxTools,name)))throw Error('A Linux recipe names an unsupported build tool.');
  return {packages:[...new Set(tools.flatMap(name=>linuxTools[name].packages))],commands:[...new Set(tools.flatMap(name=>linuxTools[name].commands))]};
@@ -39,24 +59,36 @@ export function installedToolsDirectory(environment=process.env){
  return path.join(root,'runtime-installed-tools');
 }
 /** Install the declared host tools; source and package architectures are independent. */
-export function installBuildTools(tools,{platform=process.platform,environment=process.env,execute=(command,args,options)=>execFileSync(command,args,{...options,maxBuffer:Infinity}),rootUser=process.getuid?.()===0}={}){
+export function installBuildTools(tools,{platform=process.platform,cpu=process.arch,environment=process.env,execute=(command,args,options)=>execFileSync(command,args,{...options,maxBuffer:Infinity}),rootUser=process.getuid?.()===0}={}){
  if(!Array.isArray(tools)||tools.some(name=>!(/^[a-z0-9][a-z0-9@+._-]{0,63}$/).test(name)))throw Error('Choose declared build-tool names.');
  if(!tools.length)return {tools:[],platform};
  const run=(command,args)=>{const step=()=>execute(command,args,{maxBuffer:Infinity,env:{...environment,DEBIAN_FRONTEND:'noninteractive'},stdio:['inherit','inherit','pipe']});return ['brew','apt-get','sudo'].includes(command)||args.includes('pip')?retryNetwork(step):step();};
- if(platform==='darwin'){run('brew',['install',...tools]);return {tools,platform};}
+ if(platform==='darwin'){
+  const selected=darwinToolSelection(tools,cpu);
+  if(selected.wheels.length)wheelTools({run,environment,requirements:'darwin-build-requirements.txt',packages:selected.wheels,commands:selected.commands,venvName:'python-tools'});
+  // An installed but outdated image formula is kept as it is: upgrading it could compile it from source.
+  if(selected.brew.length)run('brew',['install',...selected.brew]);
+  return {tools,platform,wheels:selected.wheels,brew:selected.brew};
+ }
  if(platform!=='linux')throw Error('Runtime build tools support macOS and Linux.');
  const selected=linuxToolSelection(tools),apt=args=>rootUser?run('apt-get',args):run('sudo',['apt-get',...args]);
  apt(['update']);apt(['install','--yes','--no-install-recommends',...selected.packages]);
- if(tools.includes('uv')){
-  const root=installedToolsDirectory(environment),venv=path.join(root,'uv'),bin=path.join(root,'bin');fs.mkdirSync(bin,{recursive:true});
-  run('python3',['-m','venv',venv]);
-  run(path.join(venv,'bin/python'),['-m','pip','install','--disable-pip-version-check','--only-binary=:all:','--no-deps','--require-hashes','--requirement',new URL('./linux-build-requirements.txt',import.meta.url).pathname]);
-  const target=path.join(bin,'uv'),source=path.join(venv,'bin/uv');
-  if(fs.existsSync(target)){if(!fs.lstatSync(target).isSymbolicLink()||fs.readlinkSync(target)!==source)throw Error('Refuse to replace an unmanaged build tool.');}
-  else fs.symlinkSync(source,target);
-  if(environment.GITHUB_PATH)fs.appendFileSync(environment.GITHUB_PATH,bin+'\n');
- }
+ if(tools.includes('uv'))wheelTools({run,environment,requirements:'linux-build-requirements.txt',packages:['uv'],commands:['uv'],venvName:'uv'});
  return {tools,platform,packages:selected.packages};
+}
+/** Install locked wheels into a virtual environment and link their commands into the installed-tools bin directory. */
+function wheelTools({run,environment,requirements,packages,commands,venvName}){
+ const root=installedToolsDirectory(environment),venv=path.join(root,venvName),bin=path.join(root,'bin');fs.mkdirSync(bin,{recursive:true});
+ const selection=path.join(root,venvName+'-requirements.txt');
+ fs.writeFileSync(selection,requirementBlocks(fs.readFileSync(new URL('./'+requirements,import.meta.url),'utf8'),packages));
+ run('python3',['-m','venv',venv]);
+ run(path.join(venv,'bin/python'),['-m','pip','install','--disable-pip-version-check','--only-binary=:all:','--no-deps','--require-hashes','--requirement',selection]);
+ for(const command of commands){
+  const target=path.join(bin,command),source=path.join(venv,'bin',command);
+  if(fs.lstatSync(target,{throwIfNoEntry:false})){if(!fs.lstatSync(target).isSymbolicLink()||fs.readlinkSync(target)!==source)throw Error('Refuse to replace an unmanaged build tool.');}
+  else fs.symlinkSync(source,target);
+ }
+ if(environment.GITHUB_PATH)fs.appendFileSync(environment.GITHUB_PATH,bin+'\n');
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
  try{const args=process.argv.slice(2);if(args.length!==2||args[0]!=='--tools')throw Error('Use --tools "declared tool names".');console.log(JSON.stringify(installBuildTools(args[1].split(/\s+/).filter(Boolean))));}

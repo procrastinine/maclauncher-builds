@@ -3,12 +3,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {linuxToolSelection,installedToolsDirectory} from './build-tools.mjs';
+import {linuxToolSelection,darwinToolSelection,installedToolsDirectory} from './build-tools.mjs';
 import {lockedEnvironment} from './build-locks.mjs';
 const systemDirectories=process.platform==='win32'?[]:['/usr/bin','/bin','/usr/sbin','/sbin'];
 const locate=(name,env)=>{try{return execFileSync('/usr/bin/which',[name],{maxBuffer:Infinity,encoding:'utf8',env,stdio:['ignore','pipe','ignore']}).trim();}catch{return undefined;}};
 /** Limit additional executable and library discovery to declared build tools. */
-export function runtimeBuildEnvironment(build,{environment=process.env,platform=process.platform}={}){
+export function runtimeBuildEnvironment(build,{environment=process.env,platform=process.platform,cpu=process.arch}={}){
  const env={...environment,MACLAUNCHER_PACKAGE_PRODUCER:'1'},aliases=fs.mkdtempSync(path.join(os.tmpdir(),'runtime-build-tools-'));
  try{
   const names=new Set(build.tools||[]),brew=platform==='darwin'?locate('brew',environment):undefined,prefixes=[];
@@ -21,6 +21,17 @@ export function runtimeBuildEnvironment(build,{environment=process.env,platform=
     if(!file||!path.isAbsolute(file))throw Error('Declared Linux build tool is not installed: '+name);
     fs.symlinkSync(file,path.join(aliases,name));
    }
+  }
+  if(platform==='darwin'&&names.size){
+   // Tools installed from the locked wheels (build-tools.mjs) are linked like Linux tools; the rest are formulae.
+   const selected=darwinToolSelection([...names],cpu);
+   const search={...environment,PATH:[path.join(installedToolsDirectory(environment),'bin'),environment.PATH].filter(Boolean).join(path.delimiter)};
+   for(const name of selected.commands){
+    const file=locate(name,search);
+    if(!file||!path.isAbsolute(file))throw Error('Declared macOS build tool is not installed: '+name);
+    fs.symlinkSync(file,path.join(aliases,name));
+   }
+   names.clear();for(const name of selected.brew)names.add(name);
   }
   if(platform==='darwin'&&names.size){
    if(!brew)throw Error('Install the declared Homebrew build formulae.');

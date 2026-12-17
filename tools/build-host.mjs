@@ -4,7 +4,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {macosSDKVersion} from '../lib/reproducible-build.mjs';
-import {installBuildTools,installedToolsDirectory} from './build-tools.mjs';
+import {installBuildTools,installedToolsDirectory,darwinToolSelection} from './build-tools.mjs';
 const HOST_OS=Object.freeze({darwin:'macos',linux:'linux'});
 
 /** A build runs on the OS and CPU of the GitHub-hosted runner its record selects. */
@@ -38,10 +38,10 @@ export function prepareBuildHost({build,label,runner,rustToolchain,install=true,
  if(install&&build.cleanupRunner===true)run(process.execPath,[fileURLToPath(new URL('./cleanup-runner.mjs',import.meta.url)),...(environment.GITHUB_ACTIONS==='true'&&environment.RUNNER_ENVIRONMENT==='github-hosted'?['--apply']:[]),'--tools',(build.tools||[]).join(' ')],{env:current()});
  if(build.tools?.length){
   if(install){
-   const toolEnvironment={...current(),HOMEBREW_NO_AUTO_UPDATE:'1',HOMEBREW_NO_INSTALL_CLEANUP:'1'};delete toolEnvironment.GITHUB_PATH;
-   installTools(build.tools,{platform,environment:toolEnvironment,execute:run});
+   const toolEnvironment={...current(),HOMEBREW_NO_AUTO_UPDATE:'1',HOMEBREW_NO_INSTALL_CLEANUP:'1',HOMEBREW_NO_INSTALL_UPGRADE:'1'};delete toolEnvironment.GITHUB_PATH;
+   installTools(build.tools,{platform,cpu,environment:toolEnvironment,execute:run});
   }
-  if(platform==='linux'&&build.tools.includes('uv'))paths.push(path.join(installedToolsDirectory(environment),'bin'));
+  if(platform==='linux'&&build.tools.includes('uv')||platform==='darwin'&&darwinToolSelection(build.tools,cpu).wheels.length)paths.push(path.join(installedToolsDirectory(environment),'bin'));
  }
  if(build.rustComponents?.length||build.rustTargets?.length){
   if(rustToolchain)env.RUSTUP_TOOLCHAIN=rustToolchain;
