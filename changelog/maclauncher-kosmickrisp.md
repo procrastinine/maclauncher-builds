@@ -8,6 +8,8 @@ Workaround 19, for threadgroup spills under indirect compute dispatch on M1 and 
 
 Applications that the driver configuration marks as using the depth bounds test only to cull work (the idTech engine) are reported depthBounds in every emulation mode and draw without the depth bounds test on Apple7 to Apple9.
 
+The fragment shader key includes the input attachment color map, so pipelines that differ only in their dynamic rendering input attachment mapping no longer share a fragment shader. A geometry shader whose outputs total more than 124 scalars draws through the compute geometry path, because Metal mesh pipelines accept no more. Default-mode lines are drawn one sub-pixel step lower only in mesh pipelines; a vertex-pipeline line on a pixel row boundary keeps the row above it. HDR10 (PQ) and HLG swapchains present with extended dynamic range in 10-bit as well as float formats, and HLG swapchains take the system's HLG tone mapping.
+
 ## 27.0.0-devel-MCLv15
 
 On macOS, an opaque Vulkan swapchain publishes its composition mode to the presentation layer while keeping the native Metal layer non-opaque. Its final blit writes alpha one.
