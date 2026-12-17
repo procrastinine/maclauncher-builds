@@ -21,7 +21,7 @@ const shaderIncludes=fsr3?path.join(source,'sdk/include/FidelityFX/gpu'):shaders
 // --phase compile runs the compilers; --phase assemble writes the provider payload and its
 // metadata from their outputs alone. Without --phase both run.
 const phase=process.argv.includes('--phase')?process.argv[process.argv.indexOf('--phase')+1]:null;
-const hostOverlay=path.join(out,'host-overlay');
+const hostOverlay=path.join(out,'host-overlay'),shaderOverlay=path.join(out,'shader-overlay');
 const passes = fsr3?['prepare_inputs','luma_pyramid','shading_change_pyramid','shading_change','prepare_reactivity','luma_instability','accumulate','accumulate','rcas','debug_view','autogen_reactive']:['depth_clip', 'reconstruct_previous_depth', 'lock', 'accumulate', 'accumulate', 'rcas', 'compute_luminance_pyramid', 'autogen_reactive', 'tcr_autogen'];
 /** Compile the shaders and the host library into the output directory. */
 async function compile(){
@@ -35,6 +35,21 @@ async function compile(){
     if(!header.includes(from))throw new Error('FSR3 context capacity declaration changed.');
     await fs.mkdir(path.join(hostOverlay,'FidelityFX/host'),{recursive:true});
     await fs.writeFile(path.join(hostOverlay,'FidelityFX/host/ffx_fsr3upscaler.h'),header.replace(from,'#define FFX_FSR3UPSCALER_CONTEXT_SIZE (FFX_SDK_DEFAULT_CONTEXT_SIZE * (sizeof(wchar_t) / 2))'));
+    // FSR 3.1.5's RCAS lower limiter (FidelityFX SDK 2.0.0, MIT): scale each channel's hit-min by the
+    // center luma over the ring's minimum luma, so the sharpened output stays non-negative. The SDK
+    // 1.1.4 header otherwise stays as published; fsr1/ffx_fsr1.h includes nothing, so the overlay
+    // directory precedes the SDK's shader include directory.
+    let rcas=await fs.readFile(path.join(shaderIncludes,'fsr1/ffx_fsr1.h'),'utf8');
+    for(const [type,min,rcp,four] of [['FfxFloat32','ffxMin(ffxMin3(bL, dL, fL), hL)','ffxReciprocal','FfxFloat32(4.0)'],
+      ['FfxFloat16','min(ffxMin3Half(bL, dL, fL), hL)','ffxReciprocalHalf','FFX_BROADCAST_FLOAT16(4.0)'],
+      ['FfxFloat16x2','min(ffxMin3Half(bL, dL, fL), hL)','ffxReciprocalHalf','FFX_BROADCAST_FLOAT16X2(4.0)']]){
+      const spaced=type==='FfxFloat32',lines=['R','G','B'].map(c=>spaced?`     ${type} hitMin${c} = mn4${c} * ${rcp}(${four} * mx4${c});`:`  ${type} hitMin${c}=mn4${c}*${rcp}(${four}*mx4${c});`).join('\n');
+      if(rcas.split(lines).length!==2)throw new Error('The RCAS limiter declaration changed: '+type);
+      const indent=spaced?'     ':'  ',limited=['R','G','B'].map(c=>spaced?`     ${type} hitMin${c} = mn4${c} * ${rcp}(${four} * mx4${c}) * lowerLimiterMultiplier;`:`  ${type} hitMin${c}=mn4${c}*${rcp}(${four}*mx4${c}) * lowerLimiterMultiplier;`).join('\n');
+      rcas=rcas.replace(lines,`${indent}const ${type} lowerLimiterMultiplier = ffxSaturate(eL / ${min});\n`+limited);
+    }
+    await fs.mkdir(path.join(shaderOverlay,'fsr1'),{recursive:true});
+    await fs.writeFile(path.join(shaderOverlay,'fsr1/ffx_fsr1.h'),rcas);
   }
   const signatures = (msl, reflected) => {
     const entry = /kernel\s+void\s+(\w+)\s*\(([\s\S]*?)\)\s*\{/.exec(msl);
@@ -64,7 +79,7 @@ async function compile(){
         FFX_FSR2_OPTION_UPSAMPLE_USE_LANCZOS_TYPE: 2,
         FFX_FSR2_OPTION_REPROJECT_SAMPLERS_USE_DATA_HALF: 0,
       };
-      run(path.join(tools, 'dxc'), ['-spirv', '-fspv-target-env=vulkan1.1', '-T', 'cs_6_0', '-E', 'CS', '-O3', '-fvk-t-shift', '32', '0', '-fvk-u-shift', '64', '0', '-I', shaderIncludes,
+      run(path.join(tools, 'dxc'), ['-spirv', '-fspv-target-env=vulkan1.1', '-T', 'cs_6_0', '-E', 'CS', '-O3', '-fvk-t-shift', '32', '0', '-fvk-u-shift', '64', '0', ...(fsr3?['-I', shaderOverlay]:[]), '-I', shaderIncludes,
         ...Object.entries(defines).flatMap(([k, v]) => ['-D', `${fsr3?k.replace('FSR2','FSR3UPSCALER'):k}=${v}`]), path.join(shaders, `ffx_${shaderPrefix}_${passes[pass]}_pass.hlsl`), '-Fo', spv]);
       run(path.join(tools, 'spirv-cross'), [spv, '--msl', '--msl-version', '23000', '--output', metal]);
       const reflection = JSON.parse(run(path.join(tools, 'spirv-cross'), [spv, '--reflect']));
