@@ -3,6 +3,7 @@
 #define CORE_LIBS_PRX_LIBC_INCLUDE_GUESTCPUARM64_HPP
 
 #include <array>
+#include <cmath>
 #include <cstdint>
 
 namespace GuestCpu {
@@ -47,6 +48,9 @@ inline std::uint32_t MxcsrMask() { return GuestCpuHost_nid_no_patch().MxcsrMask(
 inline std::array<std::uint32_t, 7> X87Environment() { return GuestCpuHost_nid_no_patch().X87Environment(); }
 inline void SetX87Environment(const std::array<std::uint32_t, 7>& value) { GuestCpuHost_nid_no_patch().SetX87Environment(value); }
 inline void RaiseInvalidForSignalingNan(float value) { GuestCpuHost_nid_no_patch().RaiseInvalidForSignalingNan(value); }
+// FSCALE: the value times two to the exponent, rounded to T.
+template <typename T>
+inline T X87Scale(const T value, const int exponent) { return std::scalbn(value, exponent); }
 
 }
 

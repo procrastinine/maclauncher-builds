@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// The SSE and SSE2 operations VectorAlgorithms.cpp uses, with their x86 lane semantics, for the arm64 build:
+// The SSE and SSE2 operations VectorAlgorithms.cpp and libc's MathExact.cpp use, with their x86 lane semantics, for the arm64 build:
 // MINPS/MAXPS return the second operand when either is NaN, CMPLTPS/CMPEQPS are ordered, CMPNLESS is true when
 // unordered, UCOMISS is false when unordered, and the scalar forms keep the upper lanes of the first operand.
 #pragma once
 #include <bit>
+#include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <limits>
 
 #include "SceTypes.hpp"
 
@@ -88,3 +90,18 @@ inline __m128d Sse2Arm64ShufflePd(__m128d a, __m128d b, int control) { return __
 #define _MM_SHUFFLE(z, y, x, w) (((z) << 6) | ((y) << 4) | ((x) << 2) | (w))
 #endif
 inline __m128d _mm_unpackhi_pd(__m128d a, __m128d b) { return __m128d{a[1], b[1]}; }
+// CVTSD2SI and CVTSS2SI round in the current rounding mode, CVTTSD2SI and CVTTSS2SI truncate; a NaN or a value outside
+// the integer's range gives the integer indefinite value, the most negative integer.
+namespace Sse2Arm64 {
+template<typename I, typename F>
+inline I Convert(F value, bool truncate) {
+    const F rounded = truncate ? std::trunc(value) : std::nearbyint(value);
+    const F limit = std::ldexp(F(1), std::numeric_limits<I>::digits);
+    if (!(rounded >= -limit && rounded < limit)) return std::numeric_limits<I>::min();
+    return static_cast<I>(rounded);
+}
+}
+inline long long _mm_cvtsd_si64(__m128d value) { return Sse2Arm64::Convert<long long>(value[0], false); }
+inline long long _mm_cvtss_si64(__m128 value) { return Sse2Arm64::Convert<long long>(value[0], false); }
+inline int _mm_cvttsd_si32(__m128d value) { return Sse2Arm64::Convert<int>(value[0], true); }
+inline int _mm_cvtt_ss2si(__m128 value) { return Sse2Arm64::Convert<int>(value[0], true); }

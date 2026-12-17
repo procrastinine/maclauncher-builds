@@ -7,6 +7,7 @@ import {applyArm64TlsOverlay} from './tls.mjs';
 import {applyArm64ThreadsOverlay} from './threads.mjs';
 import {applyArm64FloatStringsOverlay} from './floating80.mjs';
 import {applyArm64FormattingOverlay} from './formatting80.mjs';
+import {applyArm64MathOverlay} from './math80.mjs';
 export {applyArm64FormattingOverlay};
 export {copyArm64GuestFloatSources} from './floating80.mjs';
 export {copyArm64GuestThreadSources} from './threads.mjs';
@@ -147,4 +148,5 @@ export function applyArm64LibrariesOverlay(root) {
     edit('core/libs/prx/libSceLibcInternal/FloatWords.cpp', (source, file) => replace(source,
         'static_assert(sizeof(long double) == 16 && std::numeric_limits<long double>::digits == 64);\n',
         '#if defined(__x86_64__)\nstatic_assert(sizeof(long double) == 16 && std::numeric_limits<long double>::digits == 64);\n#endif\n', file));
+    applyArm64MathOverlay(root);
 }
