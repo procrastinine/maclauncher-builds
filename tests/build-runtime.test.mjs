@@ -129,6 +129,16 @@ test('a dumb HTTP source falls back to one full fetch of the same group',()=>{
  assert.deepEqual(calls.map(args=>[args.includes('--depth'),named(args)]),[[true,['a','b']],[false,['a','b']]]);
 });
 
+test('a group retried after a network failure checks its submodules out again',()=>{
+ const calls=[],waits=[];
+ initializeGitlinks({paths:['a','b'],directory:'/fixture',wait:milliseconds=>waits.push(milliseconds),run:(args,cwd)=>{
+  if(args[0]==='ls-files')return '160000 '+'a'.repeat(40)+' 0\ta\n160000 '+'a'.repeat(40)+' 0\tb\n';
+  calls.push(args);if(calls.length===1)throw Object.assign(Error('clone failed'),{stderr:"fatal: unable to access 'https://github.com/o/b/': Could not resolve host: github.com"});return '';
+ }});
+ assert.deepEqual(calls.map(args=>[args.includes('--force'),named(args)]),[[false,['a','b']],[true,['a','b']]]);
+ assert.equal(waits.length,1);
+});
+
 test('a recursive build recurses into its own sources and never into the shared source owners',()=>{
  const build=buildRecord(readProjects(root,{resolvePins:false}).projects.find(project=>project.id==='ai5'));
  assert.equal(build.recursiveSubmodules,true);

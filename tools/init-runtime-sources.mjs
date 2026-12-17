@@ -34,7 +34,7 @@ const CLONE_JOBS='8';
 /** Initialize the declared gitlink paths, level by level: one `submodule update` per superproject
  * and recursion group, then the gitlinks inside them. The result lists each newly initialized
  * gitlink once, in the order of the paths that name it. */
-export function initializeGitlinks({paths,directory,run,allowRecursive=false,state=sourceState()}){
+export function initializeGitlinks({paths,directory,run,allowRecursive=false,state=sourceState(),wait}){
  const items=paths.map(selected=>({selected,current:directory,remaining:selected,chain:[]})),fresh=new Set();
  for(let level=items;level.length;){
   const groups=new Map(),next=[];
@@ -51,15 +51,18 @@ export function initializeGitlinks({paths,directory,run,allowRecursive=false,sta
    if(item.remaining!==link)next.push(Object.assign(item,{current:path.join(item.current,link),remaining:item.remaining.slice(link.length+1)}));
   }
   for(const {current,recursive,links} of groups.values()){
-   const args=['submodule','update','--init','--jobs',CLONE_JOBS];
+   // A retry checks every submodule out again: a failed clone stops Git before any checkout, and on the
+   // next update Git skips the checkout of a submodule whose clone already sits at the pinned commit.
+   let attempt=0;
    retryNetwork(()=>{
+    const args=['submodule','update','--init',...(attempt++?['--force']:[]),'--jobs',CLONE_JOBS];
     try{run([...args,'--depth','1',...(recursive?['--recursive']:[]),'--',...links],current);}
     catch(error){
      if(!/dumb http transport does not support shallow capabilities/i.test(String(error.stderr||error.message)))throw error;
      // The pinned commits are unchanged; older Git servers need a full fetch.
      run([...args,...(recursive?['--recursive']:[]),'--',...links],current);
     }
-   });
+   },wait?{wait}:undefined);
   }
   level=next;
  }
