@@ -1,11 +1,7 @@
 export const changes = [
 {file: "core/libs/prx/libSceAgcDriver/Execution/src/Driver/Draw/Draw.cpp", replacements: [
-[`    }
-    const auto& graphics = decode->state;
-    auto& pixel = tail.pixel;
-    pixel = decode->pixel;
-`, `    }
-    const auto& graphics = decode->state;
+[`    const auto& graphics = decode->state;
+    const auto writesMemory = [](const DrawProgram& program) {`, `    const auto& graphics = decode->state;
     if (graphics.stages.mesh && localDevice->Target().meshAsCompute) {
         const auto& mesh = *graphics.stages.mesh;
         const auto sharedBytes = static_cast<std::uint64_t>(mesh.ldsSizeDwords) * 4u + static_cast<std::uint64_t>(mesh.maxVertices) * 4u + 8u;
@@ -16,23 +12,17 @@ export const changes = [
             return DrawVerdict::Nothing;
         }
     }
-    auto& pixel = tail.pixel;
-    pixel = decode->pixel;
-`],
-[`        }
-    }
+    const auto writesMemory = [](const DrawProgram& program) {`],
+[`    if (tail.queue != nullptr && tail.queue->splitPrepare) return DrawVerdict::Nothing;
     std::vector<Graphics::GuestMemorySnapshot> snapshots;
-    const auto snapshot = [&] {
-`, `        }
-    }
-    if (!programs.empty() && programResults.front() != nullptr && programResults.front()->meshEmulation == ShaderRecompiler::MeshEmulationRole::Compute) {
+`, `    if (!programs.empty() && programResults.front() != nullptr && programResults.front()->meshEmulation == ShaderRecompiler::MeshEmulationRole::Compute) {
         static const ShaderRecompiler::RecompileResult noFragment;
         const auto* fragment = programResults.back() != nullptr && programs.back().binary.stage == Stage::Fragment ? programResults.back() : &noFragment;
         results.push_back(ShaderRecompiler::BuildMeshPassthroughVertexShader(*programResults.front(), *fragment, localDevice->Target(), graphics.layerExports != 0));
         stages.insert(stages.begin() + 1, Graphics::CompiledShader{Stage::Vertex, &results.back(), 0});
     }
+    if (tail.queue != nullptr && tail.queue->splitPrepare) return DrawVerdict::Nothing;
     std::vector<Graphics::GuestMemorySnapshot> snapshots;
-    const auto snapshot = [&] {
 `]
 ]},
 {file: "core/libs/prx/libSceAgcDriver/Execution/src/VulkanDevice.cpp", replacements: [
@@ -121,7 +111,7 @@ inline VkPipelineStageFlags PipelineStages(std::span<const CompiledShader> shade
     std::uint32_t expandedIndexCount = 0;
 `],
 ["        APS5_LOG_CHARS_OUT_DEBUG(\"Mesh path\");\n        Require(context.meshShader, \"device does not support mesh shaders\");\n        const auto& mesh = *state.stages.mesh;\n", "        APS5_LOG_CHARS_OUT_DEBUG(\"Mesh path\");\n        const auto emulated = std::find_if(shaders.begin(), shaders.end(), [](const CompiledShader& shader) { return EmulatedMesh(shader); });\n        if (emulated != shaders.end()) plan.emulatedMesh = emulated->program;\n        Require(context.meshShader || (plan.emulatedMesh != nullptr && args == nullptr), \"device does not support mesh shaders\");\n        const auto& mesh = *state.stages.mesh;\n"],
-["            const auto grid = MeshGridFor(context, groups, draw.instanceCount);\n            Require(grid.has_value(), \"mesh draw exceeds workgroup count limits\");\n            APS5_LOG_OUT_DEBUG(\"Mesh primitives=%u groups=%u as %u x %u\", primitives, groups, grid->groups, grid->layers);\n            plan.meshGroups = grid->groups;\n            plan.meshLayers = grid->layers;\n            plan.meshLayerStride = grid->layerStride;\n        }\n", "            if (plan.emulatedMesh != nullptr) {\n                Require(groups <= context.limits.maxComputeWorkGroupCount[0] && draw.instanceCount <= context.limits.maxComputeWorkGroupCount[1], \"emulated mesh draw exceeds compute workgroup count limits\");\n                APS5_LOG_OUT_DEBUG(\"Mesh primitives=%u groups=%u\", primitives, groups);\n                plan.meshGroups = groups;\n            } else {\n            const auto grid = MeshGridFor(context, groups, draw.instanceCount);\n            Require(grid.has_value(), \"mesh draw exceeds workgroup count limits\");\n            APS5_LOG_OUT_DEBUG(\"Mesh primitives=%u groups=%u as %u x %u\", primitives, groups, grid->groups, grid->layers);\n            plan.meshGroups = grid->groups;\n            plan.meshLayers = grid->layers;\n            plan.meshLayerStride = grid->layerStride;\n            }\n        }\n"],
+["            const auto grid = MeshGridFor(context, groups, draw.instanceCount);\n            Require(grid.has_value(), \"mesh draw exceeds workgroup count limits\");\n            APS5_LOG_OUT_DEBUG(\"Mesh primitives=%u groups=%u as %u x %u\", primitives, groups, grid->groups, grid->layers);\n            plan.meshGroups = grid->groups;\n            plan.meshLayers = grid->layers;\n            plan.meshLayerStride = grid->layerStride;\n", "            if (plan.emulatedMesh != nullptr) {\n                Require(groups <= context.limits.maxComputeWorkGroupCount[0] && draw.instanceCount <= context.limits.maxComputeWorkGroupCount[1], \"emulated mesh draw exceeds compute workgroup count limits\");\n                APS5_LOG_OUT_DEBUG(\"Mesh primitives=%u groups=%u\", primitives, groups);\n                plan.meshGroups = groups;\n            } else {\n            const auto grid = MeshGridFor(context, groups, draw.instanceCount);\n            Require(grid.has_value(), \"mesh draw exceeds workgroup count limits\");\n            APS5_LOG_OUT_DEBUG(\"Mesh primitives=%u groups=%u as %u x %u\", primitives, groups, grid->groups, grid->layers);\n            plan.meshGroups = grid->groups;\n            plan.meshLayers = grid->layers;\n            plan.meshLayerStride = grid->layerStride;\n            }\n"],
 [`    const auto* args = indirect != nullptr ? indirect->args : nullptr;
     if (state.stages.mesh && (args != nullptr || state.tessellationCapture != nullptr)) {
 `, `    const auto* args = indirect != nullptr ? indirect->args : nullptr;
@@ -193,14 +183,10 @@ std::array<VkBuffer, 3> recordMeshEmulation(const Context& context, VkCommandBuf
 
 bool WriteOnlyPasses() {
 `],
-[`    if (UsesMeshWindow(shaders)) PrepareMeshWindow(context);
-    const auto start = recorder->StartDrawPass(passKey, capture || readsTarget || gpuIndirect || meshIndirect || captured || !record.staged.empty() || PixelFunctionLdsSubgroup(shaders) != 0u, fenced, passAccess);
-    if (record.spaceKeep != nullptr) *record.spaceKeep = reserveSpaceKeep(*recorder, resources);
-    for (const auto& target : record.multisampleTargets) KeepMultisampleTarget_nid_no_patch(target);
-`, `    if (UsesMeshWindow(shaders)) PrepareMeshWindow(context);
-    const auto start = recorder->StartDrawPass(passKey, capture || readsTarget || gpuIndirect || meshIndirect || captured || !record.staged.empty() || inputs.emulatedMesh != nullptr || PixelFunctionLdsSubgroup(shaders) != 0u, fenced, passAccess);
-    if (record.spaceKeep != nullptr) *record.spaceKeep = reserveSpaceKeep(*recorder, resources);
-    for (const auto& target : record.multisampleTargets) KeepMultisampleTarget_nid_no_patch(target);
+[` && !gpuIndirect && !meshIndirect && !captured;
+    const auto start = recorder->StartDrawPass(passKey, inputs.indexInputBehindGpuWrite || capture || readsTarget || gpuIndirect || meshIndirect || captured || heap || !record.staged.empty() || PixelFunctionLdsSubgroup(shaders) != 0u, fenced, passAccess, parallelThis);
+`, ` && !gpuIndirect && !meshIndirect && !captured && inputs.emulatedMesh == nullptr;
+    const auto start = recorder->StartDrawPass(passKey, inputs.indexInputBehindGpuWrite || capture || readsTarget || gpuIndirect || meshIndirect || captured || heap || !record.staged.empty() || inputs.emulatedMesh != nullptr || PixelFunctionLdsSubgroup(shaders) != 0u, fenced, passAccess, parallelThis);
 `],
 [`    std::shared_ptr<Buffer> meshArguments;
     VkBuffer argumentBuffer = VK_NULL_HANDLE;
@@ -211,14 +197,14 @@ bool WriteOnlyPasses() {
 [`        }
         // Earlier recorded work (dispatches, the previous draw) wrote the images in the general
 `, `        }
-        if (inputs.emulatedMesh != nullptr) meshBuffers = recordMeshEmulation(context, commands, *recorder, state, draw, shaders, inputs, record, resources, drawBindings, meshArguments, countBarrier);
+        if (inputs.emulatedMesh != nullptr) meshBuffers = recordMeshEmulation(context, cb, *recorder, state, draw, shaders, inputs, record, resources, drawBindings, meshArguments, countBarrier);
         // Earlier recorded work (dispatches, the previous draw) wrote the images in the general
 `],
 [`    APS5_LOG_CHARS_OUT_DEBUG("Resources bound");
-    pushDrawConstants(*record.pipeline, commands, state, draw, shaders, resources, record.pushBytes, record.pushStages, meshArguments != nullptr ? meshArguments->DeviceAddress() : 0, !inputs.restartTable.empty(), inputs.meshLayerStride);
+    pushDrawConstants(*record.pipeline, cb, state, draw, shaders, resources, pushBytes, pushStages, meshArguments != nullptr ? meshArguments->DeviceAddress() : 0, !inputs.restartTable.empty(), inputs.meshLayerStride);
 `, `    APS5_LOG_CHARS_OUT_DEBUG("Resources bound");
-    if (inputs.emulatedMesh != nullptr) pushMeshBuffers(context, commands, VK_PIPELINE_BIND_POINT_GRAPHICS, record.pipeline->Layout(), meshBuffers);
-    pushDrawConstants(*record.pipeline, commands, state, draw, shaders, resources, record.pushBytes, record.pushStages, meshArguments != nullptr ? meshArguments->DeviceAddress() : 0, !inputs.restartTable.empty(), inputs.meshLayerStride);
+    if (inputs.emulatedMesh != nullptr) pushMeshBuffers(context, cb, VK_PIPELINE_BIND_POINT_GRAPHICS, record.pipeline->Layout(), meshBuffers);
+    pushDrawConstants(*record.pipeline, cb, state, draw, shaders, resources, pushBytes, pushStages, meshArguments != nullptr ? meshArguments->DeviceAddress() : 0, !inputs.restartTable.empty(), inputs.meshLayerStride);
 `],
 [`    Require(lean || !multisampled, "multisampled draws are only rendered as recorded draws");
     for (const auto& binding : targets) {
@@ -226,44 +212,22 @@ bool WriteOnlyPasses() {
     Require(lean || inputs.emulatedMesh == nullptr, "emulated mesh draws are only rendered as recorded draws");
     for (const auto& binding : targets) {
 `],
-[`        // hit's proof is the template's ProveCurrent and nothing needs completion work.
-        if (recipeOut != nullptr && DrawRecipes() && cacheable && !outcome.waited && args == nullptr && resources->Reusable() && !resources->SpaceReuse() && resolved.moved.empty() && !multisampled && !pipeline->ReordersSamples()) {
-            auto recipe = std::make_shared<DrawRecipe>();
-`, `        // hit's proof is the template's ProveCurrent and nothing needs completion work.
-        if (recipeOut != nullptr && DrawRecipes() && cacheable && !outcome.waited && args == nullptr && resources->Reusable() && !resources->SpaceReuse() && resolved.moved.empty() && !multisampled && inputs.emulatedMesh == nullptr && !pipeline->ReordersSamples()) {
-            auto recipe = std::make_shared<DrawRecipe>();
+[`        if (recipeOut != nullptr && DrawRecipes() && cacheable && contentKey != nullptr && !outcome.waited && args == nullptr && resources->Reusable() && !resources->SpaceReuse() && !pipeline->ReordersSamples() && !prepared.maskedDepth &&
+`, `        if (recipeOut != nullptr && DrawRecipes() && cacheable && contentKey != nullptr && !outcome.waited && args == nullptr && resources->Reusable() && !resources->SpaceReuse() && inputs.emulatedMesh == nullptr && !pipeline->ReordersSamples() && !prepared.maskedDepth &&
 `]
 ]},
 {file: "core/libs/prx/libSceAgcDriver/Graphics/src/Pipeline.cpp", replacements: [
-[`
-bool libraryKeys(PipelineLibraryKeys& keys, const Context& context, const State& state, const VertexInputLayout& input, const PipelineSetLayouts& resources, std::span<const CompiledShader> shaders) {
-    using Stage = ShaderRecompiler::ShaderStage;
-    if (!context.graphicsPipelineLibrary || context.pipelineExecutableInfo || (state.stages.tessellation && !context.tessellationPipelineCache) || state.depthBiasPerFace || state.rectList || BarycentricPatches(state, shaders) || SplitsAlternateAlpha(state) || std::ranges::any_of(shaders, [](const CompiledShader& shader) { return shader.program != nullptr && shader.program->functionLdsBuffer; }) || UsesMeshWindow(shaders) || FragmentInterlock(shaders)) return false;
-    keys = {};
-    for (const auto& shader : shaders) {
-`, `
-bool libraryKeys(PipelineLibraryKeys& keys, const Context& context, const State& state, const VertexInputLayout& input, const PipelineSetLayouts& resources, std::span<const CompiledShader> shaders) {
-    using Stage = ShaderRecompiler::ShaderStage;
-    if (std::ranges::any_of(shaders, [](const CompiledShader& shader) { return EmulatedMesh(shader); })) return false;
-    if (!context.graphicsPipelineLibrary || context.pipelineExecutableInfo || (state.stages.tessellation && !context.tessellationPipelineCache) || state.depthBiasPerFace || state.rectList || BarycentricPatches(state, shaders) || SplitsAlternateAlpha(state) || std::ranges::any_of(shaders, [](const CompiledShader& shader) { return shader.program != nullptr && shader.program->functionLdsBuffer; }) || UsesMeshWindow(shaders) || FragmentInterlock(shaders)) return false;
-    keys = {};
-    for (const auto& shader : shaders) {
+[`    if (UsesMeshWindow(shaders)) return Path::MeshWindow;
+`, `    if (UsesMeshWindow(shaders)) return Path::MeshWindow;
+    if (std::ranges::any_of(shaders, [](const CompiledShader& shader) { return EmulatedMesh(shader); })) return Path::GeometryStage;
 `],
-[`        Require(context.tessellationShader, "device does not support tessellation shaders");
-        Require(state.stages.tessellation->inputControlPoints <= context.limits.maxTessellationPatchSize && state.stages.tessellation->outputControlPoints <= context.limits.maxTessellationPatchSize, "tessellation patch exceeds device limits");
-    }
-    if (state.stages.mesh) {
+[`    if (state.stages.mesh) {
         Require(context.meshShader, "device does not support VK_EXT_mesh_shader");
         const auto& mesh = *state.stages.mesh;
         const auto invocations = state.stages.vertexWaveSize == 64u && context.subgroup.subgroupSize == 32u ? mesh.threadsPerGroup / 2u : mesh.threadsPerGroup;
         ValidateMeshLimits(context, mesh, invocations);
     }
-    const auto pushStages = PushConstantStages(shaders);
-    Require(pushStages == 0 || context.limits.maxPushConstantsSize >= PushBlockBytes(dynamicRendering), "graphics push constant range exceeds device limit");
-`, `        Require(context.tessellationShader, "device does not support tessellation shaders");
-        Require(state.stages.tessellation->inputControlPoints <= context.limits.maxTessellationPatchSize && state.stages.tessellation->outputControlPoints <= context.limits.maxTessellationPatchSize, "tessellation patch exceeds device limits");
-    }
-    const auto emulatedMesh = std::find_if(shaders.begin(), shaders.end(), [](const CompiledShader& shader) { return EmulatedMesh(shader); });
+`, `    const auto emulatedMesh = std::find_if(shaders.begin(), shaders.end(), [](const CompiledShader& shader) { return EmulatedMesh(shader); });
     const bool emulated = emulatedMesh != shaders.end();
     Require(!emulated || context.pushDescriptor, "emulated mesh records require push descriptors");
     if (state.stages.mesh) {
@@ -277,59 +241,24 @@ bool libraryKeys(PipelineLibraryKeys& keys, const Context& context, const State&
             ValidateMeshLimits(context, mesh, invocations);
         }
     }
-    const auto pushStages = PushConstantStages(shaders);
-    Require(pushStages == 0 || context.limits.maxPushConstantsSize >= PushBlockBytes(dynamicRendering), "graphics push constant range exceeds device limit");
 `],
-[`        for (std::uint32_t i = 0; i < shaders.size(); ++i) {
-            const auto& shader = *shaders[i].program;
-            _modules[i] = CreateShaderModule(context, shader.spirv.data(), shader.spirv.size() * sizeof(std::uint32_t), "vkCreateShaderModule graphics");
+[`            _modules[i] = CreateShaderModule(context, words.data(), words.size() * sizeof(std::uint32_t), "vkCreateShaderModule graphics");
             const auto stage = VulkanStage(shaders[i].stage);
-            stages[i].sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
-            stages[i].stage = stage;
-            stages[i].module = _modules[i];
-            stages[i].pName = "main";
-            if (shaders[i].stage == ShaderRecompiler::ShaderStage::Mesh && context.meshWave32 && shader.hostSubgroupSize == 32u) stages[i].pNext = &meshSubgroup;
-            specializations.emplace_back(shader, state.meshLayerBase, state.meshLayerCount);
-            stages[i].pSpecializationInfo = specializations.back().Info();
-        }
-`, `        for (std::uint32_t i = 0; i < shaders.size(); ++i) {
-            const auto& shader = *shaders[i].program;
-            _modules[i] = CreateShaderModule(context, shader.spirv.data(), shader.spirv.size() * sizeof(std::uint32_t), "vkCreateShaderModule graphics");
+`, `            _modules[i] = CreateShaderModule(context, words.data(), words.size() * sizeof(std::uint32_t), "vkCreateShaderModule graphics");
             const auto stage = VulkanStage(shaders[i]);
-            stages[i].sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
-            stages[i].stage = stage;
-            stages[i].module = _modules[i];
-            stages[i].pName = "main";
-            if (!emulated && shaders[i].stage == ShaderRecompiler::ShaderStage::Mesh && context.meshWave32 && shader.hostSubgroupSize == 32u) stages[i].pNext = &meshSubgroup;
-            specializations.emplace_back(shader, state.meshLayerBase, state.meshLayerCount);
-            stages[i].pSpecializationInfo = specializations.back().Info();
-        }
 `],
-[`        // layout, so later draws bind their own ShaderResources' set under it.
-        const bool pixelLds = std::ranges::any_of(shaders, [](const CompiledShader& shader) { return shader.program != nullptr && shader.program->functionLdsBuffer; });
-        const bool meshWindow = UsesMeshWindow(shaders);
+[`            if (shaders[i].stage == ShaderRecompiler::ShaderStage::Mesh && context.meshWave32 && shader.hostSubgroupSize == 32u) stages[i].pNext = &meshSubgroup;
+`, `            if (!emulated && shaders[i].stage == ShaderRecompiler::ShaderStage::Mesh && context.meshWave32 && shader.hostSubgroupSize == 32u) stages[i].pNext = &meshSubgroup;
+`],
+[`        const bool meshWindow = UsesMeshWindow(shaders);
         const auto pixelLdsLayouts = pixelLds || meshWindow ? PixelFunctionLdsSetLayouts(context) : PixelFunctionLdsLayouts{};
-        const std::array<VkDescriptorSetLayout, 4> setLayouts{resources.main, (pixelLds || meshWindow) && !resources.split ? pixelLdsLayouts.empty : resources.fragment, pixelLds ? pixelLdsLayouts.buffer : pixelLdsLayouts.empty, meshWindow ? MeshWindowSetLayout(context) : VK_NULL_HANDLE};
-        const VkPushConstantRange push{pushStages, 0, PipelinePushSlotBytes};
-        const std::array<VkPushConstantRange, 2> slots{{{pushStagesOf(context), 0, PipelinePushSlotBytes}, {VK_SHADER_STAGE_FRAGMENT_BIT, PipelinePushSlotBytes, PipelinePushSlotBytes}}};
-        VkPipelineLayoutCreateInfo layoutInfo{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
-        layoutInfo.flags = pixelLds || meshWindow || !resources.split ? 0 : VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT;
-        layoutInfo.setLayoutCount = meshWindow ? 4u : pixelLds ? 3u : resources.split ? 2u : 1u;
-        layoutInfo.pSetLayouts = setLayouts.data();
-        layoutInfo.pushConstantRangeCount = dynamicRendering ? static_cast<std::uint32_t>(slots.size()) : pushStages != 0 ? 1 : 0;
-        layoutInfo.pPushConstantRanges = dynamicRendering ? slots.data() : pushStages != 0 ? &push : nullptr;
-        Check(context.Function<PFN_vkCreatePipelineLayout>("vkCreatePipelineLayout")(context.device, &layoutInfo, nullptr, &layout), "vkCreatePipelineLayout graphics");
-        std::vector<VkAttachmentDescription> colors;
-        std::vector<VkAttachmentReference> references(state.blends.size(), VkAttachmentReference{VK_ATTACHMENT_UNUSED, attachmentLayout});
-        for (std::uint32_t index = 0; index < state.colors.size(); ++index) {
-`, `        // layout, so later draws bind their own ShaderResources' set under it.
-        const bool pixelLds = std::ranges::any_of(shaders, [](const CompiledShader& shader) { return shader.program != nullptr && shader.program->functionLdsBuffer; });
-        const bool meshWindow = UsesMeshWindow(shaders);
+`, `        const bool meshWindow = UsesMeshWindow(shaders);
         Require(!emulated || !pixelLds, "an emulated mesh pipeline with a pixel function LDS buffer is unsupported");
         Require(!emulated || !meshWindow, "an emulated mesh pipeline with a mesh window buffer is unsupported");
         const auto pixelLdsLayouts = pixelLds || meshWindow ? PixelFunctionLdsSetLayouts(context) : PixelFunctionLdsLayouts{};
-        std::array<VkDescriptorSetLayout, 4> setLayouts{resources.main, (pixelLds || meshWindow) && !resources.split ? pixelLdsLayouts.empty : resources.fragment, pixelLds ? pixelLdsLayouts.buffer : pixelLdsLayouts.empty, meshWindow ? MeshWindowSetLayout(context) : VK_NULL_HANDLE};
-        if (emulated) {
+`],
+[`        const VkPushConstantRange push{pushStages, 0, PipelinePushSlotBytes};
+        const std::array<VkPushConstantRange, 2> slots{{{pushStagesOf(context), 0, PipelinePushSlotBytes},`, `        if (emulated) {
             const auto createSetLayout = [&](std::span<const VkDescriptorSetLayoutBinding> bindings, VkDescriptorSetLayoutCreateFlags flags) {
                 VkDescriptorSetLayoutCreateInfo info{VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
                 info.flags = flags;
@@ -347,14 +276,16 @@ bool libraryKeys(PipelineLibraryKeys& keys, const Context& context, const State&
             setLayouts[ShaderRecompiler::MeshEmulationDescriptorSet] = meshBuffersLayout;
         }
         const VkPushConstantRange push{pushStages, 0, PipelinePushSlotBytes};
-        const std::array<VkPushConstantRange, 2> slots{{{pushStagesOf(context) | (emulated ? VK_SHADER_STAGE_COMPUTE_BIT : 0u), 0, PipelinePushSlotBytes}, {VK_SHADER_STAGE_FRAGMENT_BIT, PipelinePushSlotBytes, PipelinePushSlotBytes}}};
-        VkPipelineLayoutCreateInfo layoutInfo{VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
-        layoutInfo.flags = pixelLds || meshWindow || !resources.split ? 0 : VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT;
-        layoutInfo.setLayoutCount = meshWindow ? 4u : emulated || pixelLds ? 3u : resources.split ? 2u : 1u;
-        layoutInfo.pSetLayouts = setLayouts.data();
-        layoutInfo.pushConstantRangeCount = dynamicRendering ? static_cast<std::uint32_t>(slots.size()) : pushStages != 0 ? 1 : 0;
-        layoutInfo.pPushConstantRanges = dynamicRendering ? slots.data() : pushStages != 0 ? &push : nullptr;
-        Check(context.Function<PFN_vkCreatePipelineLayout>("vkCreatePipelineLayout")(context.device, &layoutInfo, nullptr, &layout), "vkCreatePipelineLayout graphics");
+        const std::array<VkPushConstantRange, 2> slots{{{pushStagesOf(context) | (emulated ? VK_SHADER_STAGE_COMPUTE_BIT : 0u), 0, PipelinePushSlotBytes},`],
+[`        layoutInfo.setLayoutCount = meshWindow ? 4u : pixelLds ? 3u : resources.split ? 2u : 1u;
+        heapStages = BindlessHeapStages(shaders);
+`, `        layoutInfo.setLayoutCount = meshWindow ? 4u : emulated || pixelLds ? 3u : resources.split ? 2u : 1u;
+        heapStages = BindlessHeapStages(shaders);
+        Require(!emulated || heapStages == 0u, "an emulated mesh pipeline that reads the bindless heap is unsupported");
+`],
+[`"vkCreatePipelineLayout graphics");
+        std::vector<VkAttachmentDescription> colors;
+`, `"vkCreatePipelineLayout graphics");
         if (emulated) {
             const auto index = static_cast<std::size_t>(emulatedMesh - shaders.begin());
             VkComputePipelineCreateInfo computeInfo{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};
@@ -364,8 +295,6 @@ bool libraryKeys(PipelineLibraryKeys& keys, const Context& context, const State&
             stages.erase(stages.begin() + static_cast<std::ptrdiff_t>(index));
         }
         std::vector<VkAttachmentDescription> colors;
-        std::vector<VkAttachmentReference> references(state.blends.size(), VkAttachmentReference{VK_ATTACHMENT_UNUSED, attachmentLayout});
-        for (std::uint32_t index = 0; index < state.colors.size(); ++index) {
 `],
 [`            tessellation.patchControlPoints = state.stages.tessellation ? state.stages.tessellation->inputControlPoints : 3u;
             pipelineInfo.pTessellationState = &tessellation;
@@ -475,12 +404,10 @@ void Framebuffer::Abandon() noexcept {
 `]
 ]},
 {file: "core/libs/prx/libSceAgcDriver/Graphics/src/ShaderResources.cpp", replacements: [
-[`            }
-            const VkShaderStageFlags flags = VulkanStage(shader.stage);
-            std::uint64_t stageStorageBuffers = 0;
-`, `            }
-            const VkShaderStageFlags flags = VulkanStage(shader);
-            std::uint64_t stageStorageBuffers = 0;
+[`            const VkShaderStageFlags flags = VulkanStage(shader.stage);
+            for (const auto& [base, bytes] : BindlessReadableRanges(*shader.program)) guestMemory.AddReadable(base, static_cast<std::size_t>(bytes));
+`, `            const VkShaderStageFlags flags = VulkanStage(shader);
+            for (const auto& [base, bytes] : BindlessReadableRanges(*shader.program)) guestMemory.AddReadable(base, static_cast<std::size_t>(bytes));
 `],
 [`            tableElements[table.set] += elements;
             if (table.sampled) tableFlags[table.set] |= VulkanStage(table.stage);
@@ -507,13 +434,7 @@ void Framebuffer::Abandon() noexcept {
     const bool passthrough = vertex && shader.meshEmulation == ShaderRecompiler::MeshEmulationRole::Passthrough;
     if (rectListControl) {
 `],
-[`    }
-    const auto model = mesh ? spv::ExecutionModelMeshEXT : control ? spv::ExecutionModelTessellationControl : evaluation ? spv::ExecutionModelTessellationEvaluation : geometry ? spv::ExecutionModelGeometry : vertex ? spv::ExecutionModelVertex : spv::ExecutionModelFragment;
-    const auto& words = shader.spirv;
-`, `    }
-    const auto model = meshCompute ? spv::ExecutionModelGLCompute : mesh ? spv::ExecutionModelMeshEXT : control ? spv::ExecutionModelTessellationControl : evaluation ? spv::ExecutionModelTessellationEvaluation : geometry ? spv::ExecutionModelGeometry : vertex ? spv::ExecutionModelVertex : spv::ExecutionModelFragment;
-    const auto& words = shader.spirv;
-`],
+[`    const auto model = mesh ? spv::ExecutionModelMeshEXT :`, `    const auto model = meshCompute ? spv::ExecutionModelGLCompute : mesh ? spv::ExecutionModelMeshEXT :`],
 [`    Module module;
     module.pointSizeOutput = (state.vertexPoints && stage == Stage::Vertex) || (mesh && state.stages.mesh.has_value() && state.stages.mesh->outputPrimitiveSize == 1u);
 `, `    Module module;
@@ -527,13 +448,7 @@ void Framebuffer::Abandon() noexcept {
                     Require((subgroup.supportedStages & (meshCompute ? VK_SHADER_STAGE_COMPUTE_BIT : VulkanStage(stage))) != 0, "subgroup capability " + std::to_string(instruction[1]) + " is unsupported for shader stage " + std::to_string(VulkanStage(stage)));
                     Require((subgroup.supportedOperations & subgroupOperations) == subgroupOperations, "device lacks operations for subgroup capability " + std::to_string(instruction[1]));
 `],
-[`                }
-                Require(extension == "SPV_KHR_float_controls" || (fmaFloat16 && extension == "SPV_KHR_fma") || (imageInt64Atomics && extension == "SPV_EXT_shader_image_int64") || (viewportIndexLayer && extension == "SPV_EXT_shader_viewport_index_layer") || (fragment && demoteToHelperInvocation && extension == "SPV_EXT_demote_to_helper_invocation") || (mesh && (extension == "SPV_EXT_mesh_shader" || extension == "SPV_KHR_physical_storage_buffer")) || (fragment && !primitiveLocations.empty() && extension == "SPV_EXT_mesh_shader") || (geometry && state.tessellationCapture && extension == "SPV_KHR_physical_storage_buffer") || ((descriptorIndexing || runtimeDescriptorArray) && extension == "SPV_EXT_descriptor_indexing") || (shader.bdaAbiVersion == ShaderRecompiler::BdaAbi::Version && (extension == "SPV_KHR_physical_storage_buffer" || extension == "SPV_KHR_8bit_storage")), "unsupported SPIR-V extension");
-                break;
-`, `                }
-                Require(extension == "SPV_KHR_float_controls" || (fmaFloat16 && extension == "SPV_KHR_fma") || (imageInt64Atomics && extension == "SPV_EXT_shader_image_int64") || (viewportIndexLayer && extension == "SPV_EXT_shader_viewport_index_layer") || (fragment && demoteToHelperInvocation && extension == "SPV_EXT_demote_to_helper_invocation") || (passthrough && extension == "SPV_KHR_physical_storage_buffer") || (mesh && (extension == "SPV_EXT_mesh_shader" || extension == "SPV_KHR_physical_storage_buffer")) || (fragment && !primitiveLocations.empty() && extension == "SPV_EXT_mesh_shader") || (geometry && state.tessellationCapture && extension == "SPV_KHR_physical_storage_buffer") || ((descriptorIndexing || runtimeDescriptorArray) && extension == "SPV_EXT_descriptor_indexing") || (shader.bdaAbiVersion == ShaderRecompiler::BdaAbi::Version && (extension == "SPV_KHR_physical_storage_buffer" || extension == "SPV_KHR_8bit_storage")), "unsupported SPIR-V extension");
-                break;
-`],
+[`) || (mesh && (extension == "SPV_EXT_mesh_shader"`, `) || (passthrough && extension == "SPV_KHR_physical_storage_buffer") || (mesh && (extension == "SPV_EXT_mesh_shader"`],
 [`        mode(spv::ExecutionModeLocalSize, {paired ? config.threadsPerGroup / 2u : config.threadsPerGroup, 1, 1});
         mode(spv::ExecutionModeOutputVertices, {config.maxVertices});
 `, `        mode(spv::ExecutionModeLocalSize, {paired ? config.threadsPerGroup / 2u : config.threadsPerGroup, 1, 1});
@@ -625,10 +540,10 @@ void Framebuffer::Abandon() noexcept {
             BuildPreparedShaderKey
 `],
 [`            DepthBitsTextureWidth
-            HashBytes
+            ExactF32Arithmetic
 `, `            DepthBitsTextureWidth
             EmulatedMeshSlots
-            HashBytes
+            ExactF32Arithmetic
 `]
 ]},
 {file: "core/shader/recompiler/CacheKey.hpp", replacements: [
@@ -652,11 +567,7 @@ void Framebuffer::Abandon() noexcept {
     if (targetOptions.meshAsCompute) result.meshEmulation = MeshEmulationRole::Compute;
     if (request.shader.stage == ShaderStage::Mesh && request.graphics) result.meshBarycentrics = request.graphics->meshBarycentrics;
 `],
-[`        if (op == spv::OpDecorate && count == 4u && materialized[cursor + 2u] == spv::DecorationBinding) bindingNumbers.emplace(materialized[cursor + 1u], materialized[cursor + 3u]);
-        if (op == spv::OpDecorate && count == 4u && materialized[cursor + 2u] == spv::DecorationDescriptorSet && (materialized[cursor + 3u] == PixelFunctionLdsDescriptorSet || materialized[cursor + 3u] == MeshWindowDescriptorSet || (compute && materialized[cursor + 3u] == WorkgroupMemoryDescriptorSet))) ldsBuffers.insert(materialized[cursor + 1u]);
-`, `        if (op == spv::OpDecorate && count == 4u && materialized[cursor + 2u] == spv::DecorationBinding) bindingNumbers.emplace(materialized[cursor + 1u], materialized[cursor + 3u]);
-        if (op == spv::OpDecorate && count == 4u && materialized[cursor + 2u] == spv::DecorationDescriptorSet && (materialized[cursor + 3u] == PixelFunctionLdsDescriptorSet || materialized[cursor + 3u] == MeshWindowDescriptorSet || materialized[cursor + 3u] == MeshEmulationDescriptorSet || (compute && materialized[cursor + 3u] == WorkgroupMemoryDescriptorSet))) ldsBuffers.insert(materialized[cursor + 1u]);
-`]
+[`materialized[cursor + 3u] == MeshWindowDescriptorSet || materialized[cursor + 3u] == BindlessImageAbi::HeapDescriptorSet ||`, `materialized[cursor + 3u] == MeshWindowDescriptorSet || materialized[cursor + 3u] == BindlessImageAbi::HeapDescriptorSet || materialized[cursor + 3u] == MeshEmulationDescriptorSet ||`]
 ]},
 {file: "core/shader/recompiler/Recompiler.hpp", replacements: [
 [`    bool float64DenormPreserve = false;
@@ -721,12 +632,8 @@ struct GeometryStageLimits {
 `]
 ]},
 {file: "core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvEmitterState.hpp", replacements: [
-[`    SpirvTableAccess tableAccess;
-    SpirvEmitterState(const IrProgram& program, const ShaderStageInputInfo& inputInfo);
-
-`, `    SpirvTableAccess tableAccess;
-    SpirvEmitterState(const IrProgram& program, const ShaderStageInputInfo& inputInfo, bool meshAsCompute = false);
-
+[`    SpirvEmitterState(const IrProgram& program, const ShaderStageInputInfo& inputInfo);
+`, `    SpirvEmitterState(const IrProgram& program, const ShaderStageInputInfo& inputInfo, bool meshAsCompute = false);
 `],
 [`    bool float64DenormPreserve = false;
     bool depthRangeRemap = false;
@@ -765,14 +672,14 @@ SpirvEmitterState::SpirvEmitterState(const IrProgram& program, const ShaderStage
 ]},
 {file: "core/shader/recompiler/SpirvBackend/src/SpirvMemory/SpirvEmitterHelpers.cpp", replacements: [
 [`
-void EmitBaseHeader(SpirvModule& module, const IrProgram& program) {
+void EmitBaseHeader(SpirvModule& module, const IrProgram& program, bool deviceAddressStore) {
     module.EmitCapability(spv::CapabilityShader);
-    const bool physical = program.Info().usesDma || program.Resources().stage == IrShaderStage::Mesh;
+    const bool physical = program.Info().usesDma || program.Resources().stage == IrShaderStage::Mesh || deviceAddressStore;
     if (physical) {
 `, `
-void EmitBaseHeader(SpirvModule& module, const IrProgram& program, bool meshAsCompute) {
+void EmitBaseHeader(SpirvModule& module, const IrProgram& program, bool deviceAddressStore, bool meshAsCompute) {
     module.EmitCapability(spv::CapabilityShader);
-    const bool physical = program.Info().usesDma || (program.Resources().stage == IrShaderStage::Mesh && !meshAsCompute);
+    const bool physical = program.Info().usesDma || (program.Resources().stage == IrShaderStage::Mesh && !meshAsCompute) || deviceAddressStore;
     if (physical) {
 `],
 [`    }
@@ -793,11 +700,9 @@ void EmitBaseHeader(SpirvModule& module, const IrProgram& program, bool meshAsCo
         const auto& mesh = VertexInfo(state).mesh;
         state.module.EmitCapability(spv::CapabilityMeshShadingEXT);
 `],
-[`    state.entryLabel = state.module.AllocateId();
-    EmitBaseHeader(state.module, state.program);
+[` || state.requirements.narrowImageAtomicLocks);
     for (const auto capability : state.requirements.capabilities) {
-`, `    state.entryLabel = state.module.AllocateId();
-    EmitBaseHeader(state.module, state.program, state.meshAsCompute);
+`, ` || state.requirements.narrowImageAtomicLocks, state.meshAsCompute);
     for (const auto capability : state.requirements.capabilities) {
 `]
 ]},
@@ -1057,12 +962,8 @@ std::uint32_t MeshPushAddress(SpirvEmitterState& state, std::uint32_t first) {
 `]
 ]},
 {file: "core/shader/recompiler/SpirvBackend/include/SpirvBackend/SpirvEmitterHelpers.hpp", replacements: [
-[`void CheckBindings(const IrProgram& program, const CompiledBindingLayout& bindings);
-void EmitBaseHeader(SpirvModule& module, const IrProgram& program);
-void DefineInputs(SpirvEmitterState& state);
-`, `void CheckBindings(const IrProgram& program, const CompiledBindingLayout& bindings);
-void EmitBaseHeader(SpirvModule& module, const IrProgram& program, bool meshAsCompute = false);
-void DefineInputs(SpirvEmitterState& state);
+[`void EmitBaseHeader(SpirvModule& module, const IrProgram& program, bool deviceAddressStore = false);
+`, `void EmitBaseHeader(SpirvModule& module, const IrProgram& program, bool deviceAddressStore = false, bool meshAsCompute = false);
 `]
 ]}
 ];
