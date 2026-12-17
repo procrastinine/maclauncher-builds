@@ -12,7 +12,7 @@ const sdl3 = require("../../../../../dependencies/sdl3.json");
 const archives = require("./archives.json");
 const { throwIfAborted } = require('../../../../../../lib/abort.cjs');
 
-const PROFILE = "26.12-MCLv1";
+const PROFILE = "26.12-MCLv9";
 const FNA_REVISION = upstreamRevision("fna", "fna");
 const FNA3D_REVISION = upstreamRevision("fna", "fna3d");
 const DOTNET_VERSION = "8.0.32";
