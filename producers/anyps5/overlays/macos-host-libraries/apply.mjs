@@ -16,6 +16,7 @@ export function applyHostLibrariesOverlay(projectionRoot) {
     if (before !== after) { fs.writeFileSync(file, after); changes.push(relative); }
   };
   const commonHeader = 'core/libs/prx/libc/include/specifics/macos/NetworkInterfaces.hpp';
+  fs.mkdirSync(path.dirname(path.join(projectionRoot, commonHeader)), {recursive: true});
   fs.writeFileSync(path.join(projectionRoot, commonHeader), fs.readFileSync(new URL('./DarwinNetworkInterfaces.hpp', import.meta.url)));
   changes.push(commonHeader);
   const header = 'core/libs/prx/libSceNetCtl/include/DarwinNetwork.hpp';
@@ -27,8 +28,19 @@ export function applyHostLibrariesOverlay(projectionRoot) {
       'static std::vector<in_addr> HostDnsServers() {\n#ifdef __APPLE__\n    return DarwinNetwork::DnsServers();\n#else\n    std::ifstream config', file);
     text = replaceOnce(text, '    return servers;\n}\n#endif\n\nstatic bool QueryHostIpv4Interface',
       '    return servers;\n#endif\n}\n#endif\n\nstatic bool QueryHostIpv4Interface', file);
-    return replaceOnce(text, '#elif defined(__linux__)\n    ifaddrs* interfaces = nullptr;',
-      '#elif defined(__APPLE__)\n    const auto traffic = DarwinNetwork::InterfaceTraffic();\n    sent = traffic.sent;\n    received = traffic.received;\n#elif defined(__linux__)\n    ifaddrs* interfaces = nullptr;', file);
+    // Interface byte counts come from the 64-bit interface statistics; the getifaddrs if_data counters are 32-bit.
+    return replaceOnce(text, `#elif defined(__APPLE__)
+    ifaddrs* interfaces = nullptr;
+    if (getifaddrs(&interfaces) != 0) throw std::runtime_error("sceNetCtlGetIfStat: the host interface list is unavailable");
+    for (auto* item = interfaces; item; item = item->ifa_next) {
+        if (!item->ifa_addr || item->ifa_addr->sa_family != AF_LINK || !item->ifa_data) continue;
+        if (!(item->ifa_flags & IFF_UP) || (item->ifa_flags & IFF_LOOPBACK)) continue;
+        const auto* statistics = static_cast<const struct if_data*>(item->ifa_data);
+        sent += statistics->ifi_obytes;
+        received += statistics->ifi_ibytes;
+    }
+    freeifaddrs(interfaces);
+#else`, '#elif defined(__APPLE__)\n    const auto traffic = DarwinNetwork::InterfaceTraffic();\n    sent = traffic.sent;\n    received = traffic.received;\n#else', file);
   });
   edit('core/libs/CMakeLists.txt', (text, file) => replaceOnce(text,
     'target_link_libraries(libSceUsbStorageDialog PRIVATE libSceUserService)',
@@ -47,8 +59,8 @@ export function applyHostLibrariesOverlay(projectionRoot) {
       '    const bool titleReadsMouse = MouseIsOpen_nid_no_patch();\n    keyboardMouse.SetTitleReadsMouse(titleReadsMouse);', file);
     text = replaceOnce(text, '    if (event.type == SDL_WINDOWEVENT) {\n        if (keyboardMouse.HandleEvent',
       '    if (window.Handle() != nullptr) {\n        const auto windowId = SDL_GetWindowID(window.Handle());\n        switch (event.type) {\n            case SDL_WINDOWEVENT: if (event.window.windowID != windowId) return; break;\n            case SDL_KEYDOWN: case SDL_KEYUP: if (event.key.windowID != windowId) return; break;\n            case SDL_MOUSEMOTION: if (event.motion.windowID != windowId) return; break;\n            case SDL_MOUSEBUTTONDOWN: case SDL_MOUSEBUTTONUP: if (event.button.windowID != windowId) return; break;\n            case SDL_MOUSEWHEEL: if (event.wheel.windowID != windowId) return; break;\n            default: break;\n        }\n    }\n    if (event.type == SDL_WINDOWEVENT) {\n        if (keyboardMouse.HandleEvent', file);
-    return replaceOnce(text, '    if (requests.toggleMouse) setMouseMode(!keyboardMouse.MouseMode());',
-      '    if (requests.toggleMouse) {\n        if (titleReadsMouse) {\n            guestMouseCaptureAllowed = !guestMouseCaptureAllowed;\n            setMouseMode(false);\n        } else {\n            setMouseMode(!keyboardMouse.MouseMode());\n            guestMouseCaptureAllowed = keyboardMouse.MouseMode();\n        }\n    }', file);
+    return replaceOnce(text, '    if (requests.toggleMouse) {\n        setMouseMode(!keyboardMouse.MouseMode());\n        mouseModePaused = false;',
+      '    if (requests.toggleMouse) {\n        if (titleReadsMouse) {\n            guestMouseCaptureAllowed = !guestMouseCaptureAllowed;\n            setMouseMode(false);\n        } else {\n            setMouseMode(!keyboardMouse.MouseMode());\n            guestMouseCaptureAllowed = keyboardMouse.MouseMode();\n        }\n        mouseModePaused = false;', file);
   });
   edit('core/libs/prx/libSceVideoOut/include/MouseInput.hpp', (text, file) => replaceOnce(text,
     '    void UpdateCapture(bool allowed);', '    void UpdateCapture(bool allowed, bool mouseToStick = false);', file));
@@ -98,8 +110,8 @@ void windowDrawableSize(void* context, std::uint32_t* width, std::uint32_t* heig
       '            OnMainThread([&] { mouseInput->UpdateCapture(padInput->GuestMouseCaptureAllowed(), padInput->MouseModeEnabled()); });', file);
   });
   edit('core/libs/prx/libSceVideoOut/CMakeLists.txt', (text, file) => replaceOnce(text,
-    'target_link_libraries(libSceVideoOut PRIVATE libSceAgcDriver libScePad libSceUserService libSceMouse libSceKeyboard libSceIme libc libkernel decoder_png ${videoOutSdl})',
-    'target_link_libraries(libSceVideoOut PRIVATE libSceAgcDriver libScePad libSceUserService libSceMouse libSceKeyboard libSceIme libc libkernel decoder_png ${videoOutSdl})\nif(APPLE)\n    target_link_libraries(libSceVideoOut PRIVATE objc)\nendif()', file));
+    'target_link_libraries(libSceVideoOut PRIVATE libSceAgcDriver libScePad libSceUserService libSceMouse libSceKeyboard libSceIme libc libkernel libkernel_sys decoder_png ${videoOutSdl})',
+    'target_link_libraries(libSceVideoOut PRIVATE libSceAgcDriver libScePad libSceUserService libSceMouse libSceKeyboard libSceIme libc libkernel libkernel_sys decoder_png ${videoOutSdl})\nif(APPLE)\n    target_link_libraries(libSceVideoOut PRIVATE objc)\nendif()', file));
   edit('core/libs/prx/libSceAgcDriver/Execution/src/Driver/Presentation.cpp', (text, file) => replaceOnce(text,
     '            presentable = presenting->Presentable();', `            presentable = presenting->Presentable();
 #ifdef __APPLE__

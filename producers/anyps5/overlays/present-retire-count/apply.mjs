@@ -50,10 +50,12 @@ export async function applyPresentRetireCountOverlay(root) {
       'std::atomic<std::uint64_t> completionLabelsCountedLate{0};\n' +
       'std::atomic<std::uint64_t> lateStampsRead{0};\n');
     source = replace(source,
-      '    if (result != VK_SUCCESS) return;\n    const auto period = context.limits.timestampPeriod;\n    if (!GpuTimingEnabled()) {\n',
-      '    if (result != VK_SUCCESS) {\n' +
-      '        if (result == VK_NOT_READY && !GpuTimingEnabled() && batch.batchTiming == 0) batch.stampsLate = true;\n' +
-      '        return;\n' +
+      '        if (result != VK_SUCCESS) return;\n    }\n    const auto period = context.limits.timestampPeriod;\n    if (!GpuTimingEnabled()) {\n',
+      '        if (result != VK_SUCCESS) {\n' +
+      '            // Batch stamps alone occupy the first pool\'s first two queries.\n' +
+      '            if (result == VK_NOT_READY && !GpuTimingEnabled() && batch.batchTiming == 0 && first == 0) batch.stampsLate = true;\n' +
+      '            return;\n' +
+      '        }\n' +
       '    }\n' +
       '    const auto period = context.limits.timestampPeriod;\n    if (!GpuTimingEnabled()) {\n');
     source = replace(source,
@@ -81,6 +83,7 @@ export async function applyPresentRetireCountOverlay(root) {
       '        const auto period = context.limits.timestampPeriod;\n' +
       '        entry.gpuStartNs = static_cast<double>(stamps[0]) * period;\n' +
       '        entry.gpuEndNs = static_cast<double>(stamps[1]) * period;\n' +
+      '        noteStampedBatch(entry.gpuEndNs - entry.gpuStartNs);\n' +
       '        lateStampsRead.fetch_add(1, std::memory_order_relaxed);\n' +
       '    }\n' +
       '    context.Function<PFN_vkDestroyQueryPool>("vkDestroyQueryPool")(context.device, entry.lateStamps, nullptr);\n' +

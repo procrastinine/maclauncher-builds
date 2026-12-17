@@ -55,8 +55,38 @@ template <class Visit>
 void visitReadablePages`);
   memory=replace(memory,'        MEMORY_BASIC_INFORMATION memory{};\n        require(VirtualQuery(reinterpret_cast<const void*>(cursor), &memory, sizeof(memory)) == sizeof(memory), "cannot query guest memory after a failed committed read");\n        const bool readable = memory.State == MEM_COMMIT && (memory.Protect & (PAGE_GUARD | PAGE_NOACCESS)) == 0 && readableProtection(memory.Protect & 0xffu);\n        visit(offset, chunk, readable && readPages(destination + offset, cursor, chunk));',
    '#ifdef _WIN32\n        MEMORY_BASIC_INFORMATION memory{};\n        require(VirtualQuery(reinterpret_cast<const void*>(cursor), &memory, sizeof(memory)) == sizeof(memory), "cannot query guest memory after a failed committed read");\n        const bool readable = memory.State == MEM_COMMIT && (memory.Protect & (PAGE_GUARD | PAGE_NOACCESS)) == 0 && readableProtection(memory.Protect & 0xffu);\n        visit(offset, chunk, readable && readPages(destination + offset, cursor, chunk));\n#else\n        visit(offset, chunk, readPages(destination + offset, cursor, chunk));\n#endif');
-  memory=replace(memory,'#ifdef _WIN32\n    if (GuestArena::GuestArenaCopyOwned_nid_no_patch(source, destination, bytes)) return;\n    visitReadablePages(destination, source, bytes,', '#if defined(_WIN32) || defined(__APPLE__)\n#ifdef _WIN32\n    if (GuestArena::GuestArenaCopyOwned_nid_no_patch(source, destination, bytes)) return;\n#endif\n    visitReadablePages(destination, source, bytes,');
-  memory=replace(memory,'#ifdef _WIN32\n    bool same = false;\n    if (GuestArena::GuestArenaCompareOwned_nid_no_patch(address, expected, bytes, &same)) return same;\n    constexpr std::size_t ChunkBytes = 64 * PageBytes;', '#if defined(_WIN32) || defined(__APPLE__)\n#ifdef _WIN32\n    bool same = false;\n    if (GuestArena::GuestArenaCompareOwned_nid_no_patch(address, expected, bytes, &same)) return same;\n#endif\n    constexpr std::size_t ChunkBytes = 64 * PageBytes;');
+  // The known-zero region walk queries Windows memory state; the Darwin readers above serve the Apple branches below.
+  memory=replace(memory,'template <class Visit>\nvoid visitZeroRegions(', '#ifdef _WIN32\ntemplate <class Visit>\nvoid visitZeroRegions(');
+  memory=replace(memory,'        offset += count;\n    }\n}\n#endif\n\nvoid copyCommittedBytes', '        offset += count;\n    }\n}\n#endif\n#endif\n\nvoid copyCommittedBytes');
+  memory=replace(memory,'    });\n#else\n    std::memcpy(destination, reinterpret_cast<const void*>(source), bytes);\n#endif\n}\n\nbool equalsCommittedBytes', `    });
+#elif defined(__APPLE__)
+    visitReadablePages(destination, source, bytes, [&](std::size_t offset, std::size_t count, bool read) {
+        if (!read) std::memset(destination + offset, 0, count);
+    });
+#else
+    std::memcpy(destination, reinterpret_cast<const void*>(source), bytes);
+#endif
+}
+
+bool equalsCommittedBytes`);
+  memory=replace(memory,'    return equal;\n#else\n    return std::memcmp(reinterpret_cast<const void*>(address), expected, bytes) == 0;\n#endif', `    return equal;
+#elif defined(__APPLE__)
+    constexpr std::size_t ChunkBytes = 64 * PageBytes;
+    struct CompareChunkStorage {};
+    auto& current = HostThreadLocal<std::vector<std::byte>, CompareChunkStorage>();
+    if (current.size() < ChunkBytes) current.resize(ChunkBytes);
+    for (std::size_t done = 0; done < bytes; done += ChunkBytes) {
+        const auto count = std::min(ChunkBytes, bytes - done);
+        bool equal = true;
+        visitReadablePages(current.data(), address + done, count, [&](std::size_t offset, std::size_t length, bool read) {
+            if (read && equal && std::memcmp(current.data() + offset, expected + done + offset, length) != 0) equal = false;
+        });
+        if (!equal) return false;
+    }
+    return true;
+#else
+    return std::memcmp(reinterpret_cast<const void*>(address), expected, bytes) == 0;
+#endif`);
   memory=replace(memory,'    std::memcpy(reinterpret_cast<void*>(address), source.data(), source.size());', `#ifdef __APPLE__
     GuestWriteWatch::GuestWriteWatchBeginHostWrite_nid_postfix(reinterpret_cast<const void*>(address), source.size());
 #endif
@@ -65,7 +95,7 @@ void visitReadablePages`);
     GuestWriteWatch::GuestWriteWatchEndHostWrite_nid_postfix(reinterpret_cast<const void*>(address), source.size());
 #endif`);
   memory=replace(memory,'        if (source.size() >= PageBytes) copyOwnBytes(address, source);\n        else std::memcpy(destination, source.data(), source.size());', '        copyOwnBytes(address, source);');
-  memory=replace(memory,'        if (importMayWriteGuest) open.emplace(reinterpret_cast<void*>(first), static_cast<std::size_t>(stop - first));', '        if (importMayWriteGuest) open.emplace(reinterpret_cast<void*>(first), static_cast<std::size_t>(stop - first), GuestArena::HostWrite::Import{});');
+  memory=replace(memory,'        if (importMayWriteGuest && !open.emplace(reinterpret_cast<void*>(first), static_cast<std::size_t>(stop - first), GuestArena::HostWrite::Try).Open()) return false;', '        if (importMayWriteGuest && !open.emplace(reinterpret_cast<void*>(first), static_cast<std::size_t>(stop - first), GuestArena::HostWrite::Import{}).Open()) return false;');
   await fs.writeFile(memoryFile,memory);changes.push(memoryRelative);
   const arenaHeaderRelative='core/libs/prx/libc/include/GuestArena.hpp';
   const arenaHeaderFile=path.join(root,arenaHeaderRelative);
@@ -86,8 +116,7 @@ public:
   let arena=await fs.readFile(arenaFile,'utf8');
   arena=replace(arena,'bool GuestArenaBeginHostWrite_nid_postfix(void* pointer, std::size_t bytes) {',`#ifdef __APPLE__
 bool GuestArenaBeginImportWrite_nid_postfix(void* pointer, std::size_t bytes) {
-    GuestWriteWatch::GuestWriteWatchBeginHostWrite_nid_postfix(pointer, bytes);
-    return true;
+    return GuestWriteWatch::GuestWriteWatchTryBeginHostWrite_nid_postfix(pointer, bytes);
 }
 #endif
 

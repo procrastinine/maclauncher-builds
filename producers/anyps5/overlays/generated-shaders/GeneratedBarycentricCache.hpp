@@ -84,6 +84,17 @@ inline Key MakeKey(const RecompileResult& vertex, const RecompileResult& fragmen
     add(target.float32FlushToZero); add(target.waveLdsMemoryBarriers); add(target.float32DenormPreserve);
     add(target.fusedExactArithmetic); add(target.largePixelFunctionLdsBuffer); add(target.pixelFunctionStorageDwords);
     add(target.deviceScopeLdsMemoryBarriers);
+    const auto add64 = [&](std::uint64_t value) { add(value); add(value >> 32u); };
+    for (const auto value : target.featureDigest) add64(value);
+    for (const auto value : target.storageReadFormats) add64(value);
+    add(target.maxImageArrayLayers); add(target.tessellationEvaluationSubgroups); add(target.pixelWave32Subgroups);
+    add(target.spannedAnySubgroup); add(target.windowSelects); add(target.splitWaveGroups);
+    add(target.exactRobustLoads); add(target.ldsLockFences); add(target.deviceAtomicWorkgroupMemoryBarriers);
+    add(target.fragmentBarycentricBuiltins); add(target.meshWindowBuffer); add(target.hostInterpolationFirst);
+    add(target.shaderImageMinLod); add(target.float16WidenNans); add(target.float16NarrowNans);
+    add(target.float16HostNans); add(target.meshInlineFunctions); add(target.spannedShuffleThroughMemory);
+    add(target.spannedUnreachableStays); add(target.spannedUnreachableVerify); add(target.bindlessImages);
+    add(target.twoLaneSpanReadInline); add(target.allowBdaLookupUnroll);
     return key;
 }
 

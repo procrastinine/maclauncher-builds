@@ -19,22 +19,30 @@ export async function applyValidationCacheOverlay(root) {
     await fs.writeFile(vertexFile, vertex);
     const file = path.join(base, 'src/Draw.cpp');
     let source = await fs.readFile(file, 'utf8');
+    // Expanded quad-list and strip-patch indices are clamped at the first zero-fetch vertex like the
+    // other indexed paths; a draw without vertex attributes keeps its indices, as on those paths.
     source = replace(source, '            expand(readIndex);', `            expand(readIndex);
 #ifdef __APPLE__
-            if (const auto zeroFrom = ZeroFetchVertex(shaders.front().program->vertexAttributes)) {
-                const auto limit = *zeroFrom > draw.firstVertex ? *zeroFrom - draw.firstVertex : 0u;
+            if (const auto zeroFrom = shaders.front().program->vertexAttributes.empty() ? std::nullopt : ZeroFetchVertex(shaders.front().program->vertexAttributes)) {
+                const auto limit = static_cast<std::uint32_t>(std::clamp<std::int64_t>(static_cast<std::int64_t>(*zeroFrom) - static_cast<std::int32_t>(draw.firstVertex), 0, std::numeric_limits<std::uint32_t>::max()));
                 if (maxIdx > limit) {
-                    maxIdx = ClampDrawIndices(indexCopy->Bytes().first(expandedIndexBytes), sizeof(std::uint32_t), false, limit).value_or(0u);
+                    const auto clamped = ClampDrawIndices(indexCopy->Bytes().first(expandedIndexBytes), sizeof(std::uint32_t), false, limit);
+                    maxIdx = clamped ? clamped->highest : 0u;
+                    if (clamped) minIdx = clamped->lowest;
                 }
             }
 #endif`);
-    const clamp = 'if (*highest >= limit && *highest - limit >= ZeroFetchSlack)';
-    if (source.split(clamp).length !== 3) throw Error('AnyPS5 index zero-fetch boundaries changed');
-    source = source.replaceAll(clamp, `if (*highest > limit
+    // Without the slack, any index past the first zero-fetch vertex is clamped on Apple devices.
+    source = replace(source, '            if (bounds->highest >= limit && bounds->highest - limit >= ZeroFetchSlack) bounds = ClampDrawIndices(kept, draw.indexSize, restartLeft, limit);', `            if (bounds->highest > limit
+#ifndef __APPLE__
+                && bounds->highest - limit >= ZeroFetchSlack
+#endif
+            ) bounds = ClampDrawIndices(kept, draw.indexSize, restartLeft, limit);`);
+    source = replace(source, '            if (*highest >= limit && *highest - limit >= ZeroFetchSlack) {', `            if (*highest > limit
 #ifndef __APPLE__
                 && *highest - limit >= ZeroFetchSlack
 #endif
-            )`);
+            ) {`);
     const start = source.indexOf('// ValidateShaders decodes every SPIR-V instruction');
     const end = source.indexOf('// The resource cache key of a recorded draw:', start);
     if (start < 0 || end < 0) throw Error('AnyPS5 validation cache boundaries changed');

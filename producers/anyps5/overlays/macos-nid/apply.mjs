@@ -14,7 +14,7 @@ export function applyNidOverlay(root){
  writer=replace(writer,'    const auto oldSize = Read<std::uint32_t>(binary, location.SizeField);',
   '    const auto oldSize = Read<std::uint32_t>(binary, location.SizeField);\n    RequireRange(binary, oldOffset, oldSize);');
  writer=replace(writer,'        Write(binary, location.SizeField, static_cast<std::uint32_t>(trie.size()));','        Write(binary, location.SizeField, oldSize);');
- const growth=writer.indexOf('    if (segment.FileOffset + segment.FileSize != binary.size())');
+ const growth=writer.indexOf('    if (segment.FileOffset > binary.size() || segment.FileSize != binary.size() - segment.FileOffset)');
  const finish=writer.lastIndexOf('\n}');
  if(growth<0||finish<growth)throw Error('The AnyPS5 Mach-O linkedit growth boundary changed.');
  writer=writer.slice(0,growth)+fs.readFileSync(new URL('./LinkeditGrowth.inc',import.meta.url),'utf8').trimEnd()+writer.slice(finish);

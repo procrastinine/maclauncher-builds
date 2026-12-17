@@ -29,7 +29,6 @@ export async function applyStorageCompatibility(edit) {
     });
     await edit('core/libs/prx/libSceAgcDriver/Graphics/include/PlaceholderImages.hpp', source => {
         const condition = '    if (!storageImageMultisample && (shape.usage & VK_IMAGE_USAGE_STORAGE_BIT) != 0 && shape.samples != VK_SAMPLE_COUNT_1_BIT) return std::nullopt;';
-        source = replace(source, '    const auto shape = PlaceholderImageShapeOf(heap);', '    auto shape = PlaceholderImageShapeOf(heap);');
         return replace(source, condition, apple(condition, '    if (!storageImageMultisample && (shape.usage & VK_IMAGE_USAGE_STORAGE_BIT) != 0) shape.samples = VK_SAMPLE_COUNT_1_BIT;'));
     });
 }

@@ -91,7 +91,7 @@ bool AsyncRegistrationPrepare() {`, file);
         static_cast<void>(PlanRegistered(snapshot, *localDevice, registered, true, &snapshot.prepared->deferred));`, file);
     source = '#include "prx/libSceAgcDriver/Execution/include/Driver/Shaders/RectanglePreparation.hpp"\n' + source;
     source = replace(source,
-      '    ResolvePreparedGraphics(front, fragment, 17, target);\n    return PreparedRectangle(front, vertexId, fragmentId);',
+      '    ResolvePreparedGraphics(front, fragment, 17, target, false, true);\n    return PreparedRectangle(front, vertexId, fragmentId);',
       `    ShaderPreparationTransaction transaction;
     auto& selected = transaction.Edit(front);
     auto shaders = PrepareRequestedRectanglePair(selected, selected.entries, transaction.Read(*fragment).entries,

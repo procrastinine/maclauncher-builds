@@ -1,16 +1,16 @@
 diff --git a/core/libs/prx/libSceLibcInternal/InventoryExports.cpp b/core/libs/prx/libSceLibcInternal/InventoryExports.cpp
-index b46ebca..82435d6 100644
+index d64702d..ea8161c 100644
 --- a/core/libs/prx/libSceLibcInternal/InventoryExports.cpp
 +++ b/core/libs/prx/libSceLibcInternal/InventoryExports.cpp
-@@ -3,6 +3,7 @@
- #include "prx/libSceLibcInternal/include/InventoryExports.hpp"
+@@ -8,6 +8,7 @@
  #include "prx/libc/include/Api.hpp"
+ #include "prx/libc/include/CodecvtUtf.hpp"
  #include "prx/libc/include/General.hpp"
 +#include "prx/libc/include/GuestHeap.hpp"
- 
- extern "C" {
- 
-@@ -1260,10 +1261,10 @@ int APS5_VABI libSceLibcInternalInventory_271_nid_no_patch() {
+ #include "prx/libSceLibcInternal/include/InventoryExports6.hpp"
+ #include "prx/libSceLibcInternal/include/TimeGetFields.hpp"
+ #include <mutex>
+@@ -983,10 +984,10 @@ int APS5_VABI libSceLibcInternalInventory_271_nid_no_patch() {
  }
  APS5_EXPORT("20cUk0qX9zo", libSceLibcInternalInventory_271_nid_no_patch);
  
@@ -25,10 +25,10 @@ index b46ebca..82435d6 100644
  int APS5_VABI libSceLibcInternalInventory_273_nid_no_patch() {
      NotImplemented_nid_no_patch(__func__);
 diff --git a/core/libs/prx/libSceLibcInternal/include/InventoryExports.hpp b/core/libs/prx/libSceLibcInternal/include/InventoryExports.hpp
-index e3dafc3..e6df6f0 100644
+index 7895c49..b6cd221 100644
 --- a/core/libs/prx/libSceLibcInternal/include/InventoryExports.hpp
 +++ b/core/libs/prx/libSceLibcInternal/include/InventoryExports.hpp
-@@ -261,7 +261,7 @@ void APS5_VABI libSceLibcInternalInventory_268_nid_no_patch(void);
+@@ -197,7 +197,7 @@ void APS5_VABI libSceLibcInternalInventory_268_nid_no_patch(void);
  std::uint64_t APS5_VABI libSceLibcInternalInventory_269_nid_no_patch(void);
  int APS5_VABI libSceLibcInternalInventory_270_nid_no_patch();
  int APS5_VABI libSceLibcInternalInventory_271_nid_no_patch();
@@ -36,9 +36,9 @@ index e3dafc3..e6df6f0 100644
 +int APS5_VABI _malloc_init_nid_no_patch();
  int APS5_VABI libSceLibcInternalInventory_273_nid_no_patch();
  int APS5_VABI libSceLibcInternalInventory_274_nid_no_patch();
- int APS5_VABI libSceLibcInternalInventory_275_nid_no_patch();
+ int APS5_VABI libSceLibcInternalInventory_275_nid_no_patch(const void* table);
 diff --git a/core/libs/prx/libc/include/General.hpp b/core/libs/prx/libc/include/General.hpp
-index 01f896f..352c50b 100644
+index f1a532b..4126af9 100644
 --- a/core/libs/prx/libc/include/General.hpp
 +++ b/core/libs/prx/libc/include/General.hpp
 @@ -16,6 +16,7 @@ extern "C" [[noreturn]] void NotImplemented_nid_no_patch(const char* funcName);
@@ -46,14 +46,14 @@ index 01f896f..352c50b 100644
  #define NotImplemented_nid_no_patch(name) NotImplementedAt_nid_no_patch(name, __FILE__, __LINE__)
  extern "C" std::uint64_t NotImplementedCalls_nid_no_patch();
 +extern "C" [[noreturn]] void APS5_VABI UnresolvedImport_nid_no_patch(const char* name, const char* library);
- extern "C" void CxaFinalize_nid_no_patch(void* dsoHandle);
- extern "C" bool StopAtPrefixLetter_nid_no_patch(const char* str, char** endptr, int base);
- extern "C" const char* NanSubjectEnd_nid_no_patch(const char* text);
+ extern "C" [[noreturn]] void GuestFault_nid_no_patch(const char* funcName);
+ extern "C" [[noreturn]] void GuestFaultAt_nid_no_patch(const char* funcName, const char* file, int line);
+ #define GuestFault_nid_no_patch(name) GuestFaultAt_nid_no_patch(name, __FILE__, __LINE__)
 diff --git a/core/libs/prx/libc/include/GuestHeap.hpp b/core/libs/prx/libc/include/GuestHeap.hpp
-index 2b0f8ce..634d444 100644
+index 3ddcb5b..ee28868 100644
 --- a/core/libs/prx/libc/include/GuestHeap.hpp
 +++ b/core/libs/prx/libc/include/GuestHeap.hpp
-@@ -15,6 +15,7 @@ void* GuestHeapAlign_nid_postfix(std::size_t alignment, std::size_t bytes);
+@@ -16,6 +16,7 @@ void* GuestHeapAlign_nid_postfix(std::size_t alignment, std::size_t bytes);
  void* GuestHeapRealign_nid_postfix(void* pointer, std::size_t bytes, std::size_t alignment);
  void* GuestHeapAlignForGpu_nid_postfix(std::size_t alignment, std::size_t bytes);
  int GuestHeapStatsFast_nid_postfix(void* stats);
@@ -62,11 +62,11 @@ index 2b0f8ce..634d444 100644
  }
  
 diff --git a/core/libs/prx/libc/src/General.cpp b/core/libs/prx/libc/src/General.cpp
-index 5909545..f7eb896 100644
+index 629f0e5..5b49794 100644
 --- a/core/libs/prx/libc/src/General.cpp
 +++ b/core/libs/prx/libc/src/General.cpp
-@@ -1051,6 +1051,16 @@ extern "C" [[noreturn]] void NotImplementedAt_nid_no_patch(const char* funcName,
-     throw std::runtime_error(std::string(funcName) + " not implemented");
+@@ -1458,6 +1458,16 @@ extern "C" [[noreturn]] void GuestFaultAt_nid_no_patch(const char* funcName, con
+     throw std::runtime_error(message);
  }
  
 +extern "C" [[noreturn]] void APS5_VABI UnresolvedImport_nid_no_patch(const char* name, const char* library) {
@@ -83,10 +83,10 @@ index 5909545..f7eb896 100644
      return notImplementedCalls.load(std::memory_order_relaxed);
  }
 diff --git a/core/libs/prx/libc/src/GuestHeap.cpp b/core/libs/prx/libc/src/GuestHeap.cpp
-index b50b7b4..fec9321 100644
+index e3e6426..ccd6be6 100644
 --- a/core/libs/prx/libc/src/GuestHeap.cpp
 +++ b/core/libs/prx/libc/src/GuestHeap.cpp
-@@ -424,4 +424,15 @@ int GuestHeapStatsFast_nid_postfix(void* stats) {
+@@ -431,4 +431,15 @@ int GuestHeapStatsFast_nid_postfix(void* stats) {
      return 0;
  }
  
@@ -103,10 +103,10 @@ index b50b7b4..fec9321 100644
 +
  }
 diff --git a/core/libs/prx/libc/src/LocaleSupport.cpp b/core/libs/prx/libc/src/LocaleSupport.cpp
-index 2fd608e..92a5a13 100644
+index 9f0c778..8283b09 100644
 --- a/core/libs/prx/libc/src/LocaleSupport.cpp
 +++ b/core/libs/prx/libc/src/LocaleSupport.cpp
-@@ -866,6 +866,8 @@ void CheckSceV2LocaleName(const char* localeName) {
+@@ -2124,6 +2124,8 @@ void CheckSceV2LocaleName(const char* localeName) {
  
  std::uint64_t _ZNSt8__sce_v25ctypeIcE2idE_nid_postfix = 0;
  std::uint64_t _ZNSt8__sce_v25ctypeIwE2idE_nid_postfix = 0;

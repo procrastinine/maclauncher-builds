@@ -3,13 +3,16 @@ struct ProvokingRewrite {
     Pm4::DrawParameters draw;
     std::shared_ptr<Buffer> indices;
     std::uint32_t highest = 0;
+    std::uint32_t lowest = 0;
 };
 
 #ifdef __APPLE__
 std::optional<ProvokingRewrite> rewriteLastProvokingVertex(const Context& context, const State& state, const Pm4::DrawParameters& draw, std::span<const CompiledShader> shaders) {
     if (state.provokingVertexMode != VK_PROVOKING_VERTEX_MODE_LAST_VERTEX_EXT || context.provokingVertexLast || draw.indirect) return std::nullopt;
     if (state.topology == VK_PRIMITIVE_TOPOLOGY_POINT_LIST || state.rectList || state.stages.path != ShaderPath::Vertex || state.stages.mesh || state.stages.tessellation) return std::nullopt;
-    if (!ReadsProvokingVertex(shaders) || draw.indexCount == 0 || draw.instanceCount == 0) return std::nullopt;
+    // Barycentric patches already take the last vertex of each triangle.
+    if (BarycentricPatches(state, shaders)) return std::nullopt;
+    if (!ObservesProvokingVertex(shaders) || draw.indexCount == 0 || draw.instanceCount == 0) return std::nullopt;
     std::vector<std::uint32_t> source(draw.indexCount);
     std::optional<std::uint32_t> restart;
     if (draw.indexed) {
@@ -43,10 +46,16 @@ std::optional<ProvokingRewrite> rewriteLastProvokingVertex(const Context& contex
     rewrite.draw.indexCount = static_cast<std::uint32_t>(list.size());
     rewrite.draw.flags = 0;
     if (list.empty()) return rewrite;
-    rewrite.highest = *std::max_element(list.begin(), list.end());
+    const auto [lowest, highest] = std::minmax_element(list.begin(), list.end());
+    rewrite.lowest = *lowest;
+    rewrite.highest = *highest;
     if (const auto zeroFrom = ZeroFetchVertex(shaders.front().program->vertexAttributes)) {
         const auto limit = *zeroFrom > draw.firstVertex ? *zeroFrom - draw.firstVertex : 0u;
-        if (rewrite.highest > limit) rewrite.highest = ClampDrawIndices(std::as_writable_bytes(std::span(list)), 4, false, limit).value_or(0u);
+        if (rewrite.highest > limit) {
+            const auto bounds = ClampDrawIndices(std::as_writable_bytes(std::span(list)), 4, false, limit);
+            rewrite.lowest = bounds ? bounds->lowest : 0u;
+            rewrite.highest = bounds ? bounds->highest : 0u;
+        }
     }
     rewrite.indices = std::make_shared<Buffer>(context, list.size() * sizeof(std::uint32_t), VK_BUFFER_USAGE_INDEX_BUFFER_BIT);
     std::memcpy(rewrite.indices->Bytes().data(), list.data(), list.size() * sizeof(std::uint32_t));

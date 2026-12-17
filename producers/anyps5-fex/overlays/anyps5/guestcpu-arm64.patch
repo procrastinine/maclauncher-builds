@@ -1,7 +1,7 @@
 diff --git a/core/libs/prx/libc/include/GuestCpu.hpp b/core/libs/prx/libc/include/GuestCpu.hpp
 --- a/core/libs/prx/libc/include/GuestCpu.hpp
 +++ b/core/libs/prx/libc/include/GuestCpu.hpp
-@@ -81,8 +81,10 @@ inline void RaiseInvalidForSignalingNan(const float value) {
+@@ -88,8 +88,10 @@ inline void RaiseInvalidForSignalingNan(const float value) {
  
  }
  

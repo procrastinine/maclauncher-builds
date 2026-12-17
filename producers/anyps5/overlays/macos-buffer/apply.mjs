@@ -17,14 +17,6 @@ export async function applyBufferOverlay(root) {
 #else
             const HostImport* entry = region.direct != nullptr && state.epoch == importsEpoch ? region.direct : nullptr;
 #endif`);
-  source = replace(source, 'const char* createHostPointerImport(const Context& context, HostImport& entry, VkResult& failure) {\n    void* const host', `const char* createHostPointerImport(const Context& context, HostImport& entry, VkResult& failure) {
-#ifdef __APPLE__
-    if (context.hostImportAlignment == 0) {
-        failure = VK_ERROR_EXTENSION_NOT_PRESENT;
-        return "host memory import support";
-    }
-#endif
-    void* const host`);
   source = replace(source, '    VkMemoryHostPointerPropertiesEXT pointer{VK_STRUCTURE_TYPE_MEMORY_HOST_POINTER_PROPERTIES_EXT};', `#ifdef __APPLE__
     if (entry.bytes == 0 || reinterpret_cast<std::uintptr_t>(host) % context.hostImportAlignment != 0 || entry.bytes % context.hostImportAlignment != 0) {
         failure = VK_ERROR_INVALID_EXTERNAL_HANDLE;

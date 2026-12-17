@@ -5,8 +5,8 @@
 // from the guest's too. This overlay selects those in-process paths on arm64 in the non-Windows branches:
 // - RequiresGuestFormatting is true for every format, so printf-family exports format through
 //   LibcDetail::FormatWindows over the guest list;
-// - ScansInProcess and ScansWideInProcess are true for every format, so scanf-family exports scan field by field,
-//   taking each target pointer from the guest list.
+// - HasGuestWideScan is true for every format, so fscanf and vfscanf scan field by field, taking each target pointer
+//   from the guest list. The string scanf-family exports already scan in process on every host.
 // The x86-64 builds are unchanged.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,9 +20,7 @@ export function applyGuestVaListOverlay(root) {
     };
     replace('bool RequiresGuestFormatting(const char* format) {\n    if (format == nullptr) return false;\n',
         'bool RequiresGuestFormatting(const char* format) {\n    if (format == nullptr) return false;\n#if defined(__aarch64__)\n    return true;\n#endif\n');
-    replace('bool ScansWideInProcess(const char* format) {\n',
-        'bool ScansWideInProcess(const char* format) {\n#if defined(__aarch64__)\n    if (format != nullptr) return true;\n#endif\n');
-    replace('bool ScansInProcess(const char* format) {\n',
-        'bool ScansInProcess(const char* format) {\n#if defined(__aarch64__)\n    if (format != nullptr) return true;\n#endif\n');
+    replace('bool HasGuestWideScan(const char* format) {\n    if (format == nullptr) return false;\n',
+        'bool HasGuestWideScan(const char* format) {\n    if (format == nullptr) return false;\n#if defined(__aarch64__)\n    return true;\n#endif\n');
     fs.writeFileSync(file, source);
 }

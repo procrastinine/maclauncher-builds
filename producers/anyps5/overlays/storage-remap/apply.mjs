@@ -13,13 +13,15 @@ function replace(source, before, after) {
 export async function applyStorageRemapOverlay(root) {
   const allocationHeader = path.join(root, 'core/libs/prx/libc/include/GuestAllocations.hpp');
   let allocation = await fs.readFile(allocationHeader, 'utf8');
-  allocation = replace(allocation, '    std::uint64_t backingSerial = 0;\n',
-    '    std::uint64_t backingSerial = 0;\n    // Stable across protection changes and backing renewal; new registrations get a new identity.\n    std::uint64_t allocationSerial = backingSerial;\n');
+  allocation = replace(allocation, '    std::uint64_t mappingSerial = backingSerial;\n',
+    '    std::uint64_t mappingSerial = backingSerial;\n    // Stable across protection changes and backing renewal; new registrations get a new identity.\n    std::uint64_t allocationSerial = backingSerial;\n');
   await fs.writeFile(allocationHeader, allocation);
   const allocationSource = path.join(root, 'core/libs/prx/libc/src/GuestAllocations.cpp');
   let registry = await fs.readFile(allocationSource, 'utf8');
-  registry = replace(registry, 'range.releasable, gpuMapped, backing}',
-    'range.releasable, gpuMapped, backing, range.allocationSerial}');
+  for (const owner of ['range.', 'range->']) {
+    const ending = owner + 'mappingSerial}';
+    registry = replace(registry, ending, owner + 'mappingSerial, ' + owner + 'allocationSerial}');
+  }
   await fs.writeFile(allocationSource, registry);
   const base = path.join(root, 'core/libs/prx/libSceAgcDriver/Graphics');
   const headerFile = path.join(base, 'include/Texture.hpp');

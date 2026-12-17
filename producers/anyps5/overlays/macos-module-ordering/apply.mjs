@@ -24,14 +24,20 @@ export function applyModuleOrderingOverlay(root) {
     std::vector<std::pair<std::size_t, std::size_t>> guestWins;
 #endif`],
     [`            if (declaresHost(symbol.Library)) {`, `            if (declaresHost(symbol.Library, symbol.Name)) {`],
-    [`            if (provider != nullptr) {`, `#ifdef __APPLE__
+    // An import that names a host library binds to the only guest export of its name, unless that export is a
+    // placeholder; upstream's lookup scope for imports without a library is kept.
+    [`            }
+            if (provider != nullptr) {
+`, `            }
+#ifdef __APPLE__
             bool guestOverride = false;
-            if (provider == nullptr && macos && found != exports.end() && found->second.size() == 1 && !placeholderExports.contains(symbol.Name)) {
+            if (provider == nullptr && macos && !scopedImport && found != exports.end() && found->second.size() == 1 && !placeholderExports.contains(symbol.Name)) {
                 provider = &found->second.front();
                 guestOverride = true;
             }
 #endif
-            if (provider != nullptr) {`],
+            if (provider != nullptr) {
+`],
     [`                if (provider->Provider != index && referencedSymbols.contains(symbolIndex)) dependencies[index].insert(provider->Provider);`, `                if (provider->Provider != index && referencedSymbols.contains(symbolIndex)) {
 #ifdef __APPLE__
                     if (guestOverride) guestWins.emplace_back(index, provider->Provider);

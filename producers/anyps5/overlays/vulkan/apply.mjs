@@ -16,13 +16,42 @@ function replaceOnce(text, before, after, file) {
 export function adaptVulkanSources(sourceRoot) {
     let device = fs.readFileSync(path.join(sourceRoot, driver), 'utf8');
     device = include + device;
+    // The device and the resident driver instance load the library selected for the process.
     device = replaceOnce(device, `#ifdef _WIN32
-    state->library = SDL_LoadObject("vulkan-1.dll");
+constexpr const char* VulkanLoaderName = "vulkan-1.dll";
 #elif defined(__APPLE__)
-    state->library = SDL_LoadObject("libvulkan.1.dylib");
+constexpr const char* VulkanLoaderName = "libvulkan.1.dylib";
 #else
-    state->library = SDL_LoadObject("libvulkan.so.1");
-#endif`, '    state->library = SDL_LoadObject(AnyPS5VulkanLibraryPath());', driver);
+constexpr const char* VulkanLoaderName = "libvulkan.so.1";
+#endif
+
+`, '', driver);
+    device = replaceOnce(device, '    void* const library = SDL_LoadObject(VulkanLoaderName);',
+        '    void* const library = SDL_LoadObject(AnyPS5VulkanLibraryPath());', driver);
+    device = replaceOnce(device, '    state->library = SDL_LoadObject(VulkanLoaderName);',
+        '    state->library = SDL_LoadObject(AnyPS5VulkanLibraryPath());', driver);
+    // The resident instance requests portability enumeration only when the selected library reports it.
+    device = replaceOnce(device, `#ifdef __APPLE__
+    const char* const portability = VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME;
+    create.flags |= VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR;
+    create.enabledExtensionCount = 1;
+    create.ppEnabledExtensionNames = &portability;
+#endif
+`, `    const char* const portability = VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME;
+    const auto enumerateResidentExtensions = instanceProc == nullptr ? nullptr : reinterpret_cast<PFN_vkEnumerateInstanceExtensionProperties>(instanceProc(VK_NULL_HANDLE, "vkEnumerateInstanceExtensionProperties"));
+    std::uint32_t residentExtensionCount = 0;
+    std::vector<VkExtensionProperties> residentExtensions;
+    if (enumerateResidentExtensions != nullptr && enumerateResidentExtensions(nullptr, &residentExtensionCount, nullptr) == VK_SUCCESS) {
+        residentExtensions.resize(residentExtensionCount);
+        if (enumerateResidentExtensions(nullptr, &residentExtensionCount, residentExtensions.data()) != VK_SUCCESS) residentExtensionCount = 0;
+        residentExtensions.resize(residentExtensionCount);
+    }
+    if (std::any_of(residentExtensions.begin(), residentExtensions.end(), [&](const auto& item) { return std::strcmp(item.extensionName, portability) == 0; })) {
+        create.flags |= VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR;
+        create.enabledExtensionCount = 1;
+        create.ppEnabledExtensionNames = &portability;
+    }
+`, driver);
     const enumeration = `        std::uint32_t availableCount = 0;
         const auto enumerateExtensions = state->InstanceFunction<PFN_vkEnumerateInstanceExtensionProperties>("vkEnumerateInstanceExtensionProperties");
         check(enumerateExtensions(nullptr, &availableCount, nullptr), "vkEnumerateInstanceExtensionProperties");

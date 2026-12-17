@@ -7,16 +7,16 @@ import {applyArmPatches} from '../arm-patches.mjs';
 
 export function applyArmRuntimeOverlay(root) {
     applyArmPatches(root, import.meta.dirname, ['20e564c7', 'fcd2c91e', 'b2556b1e', '1347453a']);
-    // 763900e97be59a0cb975902faadba7a50a657198, adapted over the existing
-    // Darwin environ declaration without changing other environment handling.
+    // 763900e97be59a0cb975902faadba7a50a657198, in the form AnyPS5-ARM carries at
+    // 552397e9da1ffd066edbf018df885cf2c9f22e7d: the environment scan reads the Darwin
+    // process environment through _NSGetEnviron.
     const file = path.join(root, 'core/libs/prx/libSceAgcDriver/Execution/src/VulkanDevice.cpp');
     let source = fs.readFileSync(file, 'utf8');
     const replace = (before, after) => {
         if (source.indexOf(before) < 0 || source.indexOf(before) !== source.lastIndexOf(before)) throw Error('ARM environment boundary changed.');
         source = source.replace(before, after);
     };
-    replace('#include <unistd.h>\nextern char** environ;\n#endif', '#include <unistd.h>\n#endif\n#ifdef __APPLE__\n#include <crt_externs.h>\n#endif');
-    replace('#ifndef _WIN32\nextern char** environ;\n#endif', '#if !defined(_WIN32) && !defined(__APPLE__)\nextern char** environ;\n#endif');
+    replace('#include <unistd.h>\nextern char** environ;\n#endif\n', '#include <unistd.h>\nextern char** environ;\n#endif\n#ifdef __APPLE__\n#include <crt_externs.h>\n#endif\n');
     replace('char** entries = _environ;\n#else', 'char** entries = _environ;\n#elif defined(__APPLE__)\n                        char** entries = *_NSGetEnviron();\n#else');
     fs.writeFileSync(file, source);
 }

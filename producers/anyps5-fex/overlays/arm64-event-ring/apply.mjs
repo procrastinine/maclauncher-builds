@@ -53,7 +53,8 @@ export function applyEventRing(root) {
     replace(read, read + apple('    if (n > 0) ' + note('read', 'buf', 'n', 'Open.sceKernelRead', 'd')));
   });
   const pread = (fd, length, source) => {
-    const operation = 'static_cast<std::int64_t>(::pread(' + fd + ', buf, ' + length + ', static_cast<off_t>(offset)))';
+    // A large read moves in parts (File::TransferInParts); either result is the bytes read.
+    const operation = 'parts == -2 ? static_cast<std::int64_t>(::pread(' + fd + ', buf, ' + length + ', static_cast<off_t>(offset))) : parts';
     return [
       '    return ' + operation + ';\n',
       '    const auto result = ' + operation + ';\n' +
@@ -64,7 +65,7 @@ export function applyEventRing(root) {
     declare(replace);
     replace(...pread('descriptor', 'nbytes', 'Stdio.NativePread'));
     for (const [call, args] of [['readv', ''], ['preadv', ', static_cast<off_t>(offset)']]) {
-      const read = '    const auto result = static_cast<std::int64_t>(::' + call + '(d, NativeIovecs(iov), iovcnt' + args + '));\n';
+      const read = '    const auto result = parts == -2 ? static_cast<std::int64_t>(::' + call + '(d, NativeIovecs(iov), iovcnt' + args + ')) : parts;\n';
       const observed = '    for (int i = 0; i < iovcnt && remaining > 0; ++i) {\n' +
         '        const auto written = std::min<std::uint64_t>(remaining, iov[i].length);\n' +
         '        ' + note('read', 'iov[i].base', 'written', 'Stdio.' + call, 'd') +
@@ -78,10 +79,15 @@ export function applyEventRing(root) {
   });
   edit(ringFiles[5], replace => {
     declare(replace);
-    const padding = '    if (read != command.size) std::memset(reinterpret_cast<char*>(command.destination) + read, 0, static_cast<std::size_t>(command.size - read));\n';
-    replace(padding,
-      apple('    MclEventRingNote("read", command.destination, read, "Apr.read", command.offset);\n') + padding +
-      apple('    if (read != command.size) MclEventRingNote("fill", command.destination + read, command.size - read, "Apr.pad", 0);\n'));
+    // The archive and the host file read paths each zero-fill a short read, then complete the command.
+    const fill = 'std::memset(reinterpret_cast<char*>(command.destination) + read, 0, static_cast<std::size_t>(command.size - read));\n';
+    for (const indent of ['        ', '    ']) {
+      const completion = indent + '    ' + fill + indent + '}\n' + indent + 'return 0;\n';
+      replace(completion, indent + '    ' + fill + indent + '}\n' +
+        apple(indent + 'MclEventRingNote("read", command.destination, read, "Apr.read", command.offset);\n' +
+          indent + 'if (read != command.size) MclEventRingNote("fill", command.destination + read, command.size - read, "Apr.pad", 0);\n') +
+        indent + 'return 0;\n');
+    }
   });
   edit(ringFiles[6], replace => {
     declare(replace);
@@ -116,10 +122,11 @@ export function applyEventRing(root) {
       'std::uint64_t MarkPossiblyWritten(std::uint64_t address, std::size_t bytes) {\n' + note('observe', 'gpu-possibly-written', 'address, bytes'));
     replace('std::uint64_t MarkPossiblyWritten(std::uint64_t address, std::size_t bytes, std::uint64_t& order) {\n',
       'std::uint64_t MarkPossiblyWritten(std::uint64_t address, std::size_t bytes, std::uint64_t& order) {\n' + note('observe', 'gpu-possibly-written', 'address, bytes'));
-    replace('const std::function<std::pair<std::uint64_t, std::uint64_t>(std::span<std::byte>)>& store, bool complete = true) {\n    if (bytes == 0) return 0;\n',
-      'const std::function<std::pair<std::uint64_t, std::uint64_t>(std::span<std::byte>)>& store, bool complete = true) {\n    if (bytes == 0) return 0;\n' + note('observe', 'driver-store-own', 'address, bytes'));
-    replace('[[maybe_unused]] std::uint32_t byteStoreLimit, bool keepGuest) {\n    require(current.size() == original.size(), "write-back snapshot sizes differ");\n',
-      '[[maybe_unused]] std::uint32_t byteStoreLimit, bool keepGuest) {\n    require(current.size() == original.size(), "write-back snapshot sizes differ");\n' + note('observe', 'driver-write-changed', 'address, current.size()'));
+    replace('const std::function<OwnStoreRanges(std::span<std::byte>)>& store, bool complete = true) {\n    if (bytes == 0) return 0;\n',
+      'const std::function<OwnStoreRanges(std::span<std::byte>)>& store, bool complete = true) {\n    if (bytes == 0) return 0;\n' + note('observe', 'driver-store-own', 'address, bytes'));
+    const changed = '[[maybe_unused]] std::uint32_t byteStoreLimit, bool keepGuest, std::vector<std::pair<std::uint64_t, std::uint64_t>>* stored) {\n' +
+      '    require(current.size() == original.size(), "write-back snapshot sizes differ");\n';
+    replace(changed, changed + note('observe', 'driver-write-changed', 'address, current.size()'));
     replace('std::size_t WriteChangedIfHeld(std::uint64_t address, std::span<const std::byte> current, std::span<const std::byte> original, std::uint64_t unchangedSince) {\n',
       'std::size_t WriteChangedIfHeld(std::uint64_t address, std::span<const std::byte> current, std::span<const std::byte> original, std::uint64_t unchangedSince) {\n' + note('observe', 'driver-write-if-held', 'address, current.size()'));
     replace('void Write(std::uint64_t address, std::span<const std::byte> source, std::size_t alignment) {\n    if (source.empty()) return;\n',

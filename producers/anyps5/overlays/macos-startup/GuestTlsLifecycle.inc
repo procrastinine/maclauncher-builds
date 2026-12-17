@@ -29,10 +29,9 @@ auto& TlsMutex() { static auto* mutex = new std::mutex; return *mutex; }
 void Release(void* threadPointer);
 
 void ValidateDescriptor(const GuestTlsDescriptor* descriptor) {
-    if (!descriptor || descriptor->version != 1 || !std::has_single_bit(descriptor->alignment) ||
-        descriptor->blockSize % descriptor->alignment != 0 || descriptor->templateSize > descriptor->blockSize ||
-        (descriptor->templateSize && !descriptor->templateAddress) ||
-        descriptor->blockSize > std::numeric_limits<std::size_t>::max() - ThreadControlBlockBytes)
+    if (!descriptor || descriptor->version != 1 ||
+        !Aps5GuestTlsComputeLayout_nid_no_patch(descriptor->templateAddress, descriptor->templateSize, descriptor->blockSize,
+            descriptor->alignment, nullptr, nullptr, nullptr, nullptr))
         Fail("invalid TLS descriptor layout");
 }
 

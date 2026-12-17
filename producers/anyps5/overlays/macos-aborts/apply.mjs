@@ -39,14 +39,28 @@ export function applyAbortsOverlay(root) {
             else
 #endif
             wait.interests.push_back({static_cast<int>(e.event.ident), e.event.filter == EVFILT_WRITE});`],
-    [`    if (size > 1 && !isPipe) {`, `#ifndef __APPLE__
-    if (size > 1 && !isPipe) {`],
+    [`    if (size > 1 && isFile) {`, `#ifndef __APPLE__
+    if (size > 1 && isFile) {`],
     [`    if (!isSocket && !isPipe && !isFile) {`, `    #endif
     if (!isSocket && !isPipe && !isFile) {`],
-    [`    return EqueueAddEvent_nid_postfix(eq, EqueueDescriptorEvent(fd, filter, EV_ADD, udata));`, `    auto event = EqueueDescriptorEvent(fd, filter, EV_ADD, udata);
+    [`    if (isSocket && size > 1 && GuestSockets::Type(fd) != 1) {`, `#ifndef __APPLE__
+    if (isSocket && size > 1 && GuestSockets::Type(fd) != 1) {`],
+    [`    if (isFile) {
+        return EqueueAddEvent_nid_postfix(eq, FileEvent(fd, filter, EV_ADD, udata));`, `#endif
+    if (isFile) {
+        return EqueueAddEvent_nid_postfix(eq, FileEvent(fd, filter, EV_ADD, udata));`],
+    [`    auto event = EqueueDescriptorEvent(fd, filter, EV_ADD, udata);
+    if (isSocket) {
+        event.lowWater = size > 1 ? static_cast<std::int64_t>(size) : 0;
+    }
+    return EqueueAddEvent_nid_postfix(eq, event);`, `    auto event = EqueueDescriptorEvent(fd, filter, EV_ADD, udata);
 #ifdef __APPLE__
     if (size > static_cast<std::size_t>(std::numeric_limits<std::int64_t>::max())) return SCE_KERNEL_ERROR_EINVAL;
     event.lowWater = static_cast<std::int64_t>(size);
+#else
+    if (isSocket) {
+        event.lowWater = size > 1 ? static_cast<std::int64_t>(size) : 0;
+    }
 #endif
     return EqueueAddEvent_nid_postfix(eq, event);`],
     [`KernelEqueueEvent EqueueDescriptorEvent(int descriptor, int16_t filter, uint16_t flags, void* udata) {`, `KernelEqueueEvent EqueueDescriptorEvent(int descriptor, int16_t filter, uint16_t flags, void* udata) {
@@ -63,9 +77,6 @@ export function applyAbortsOverlay(root) {
     if ((change.fflags & NOTE_LOWAT) == 0 || !GuestSockets::IsOpen(static_cast<int>(change.ident))) {
         return 0;
     }
-    if (change.data < 1 && change.filter == EVFILT_WRITE) {
-        NotImplemented_nid_no_patch("kevent: EVFILT_WRITE with NOTE_LOWAT below 1 on a socket");
-    }
     if (change.data > 1 && GuestSockets::Type(static_cast<int>(change.ident)) != 1) {
         NotImplemented_nid_no_patch("kevent: NOTE_LOWAT above 1 on a socket that is not a stream");
     }
@@ -79,9 +90,6 @@ std::int64_t DescriptorLowWater(const KernelEvent& change) {
 std::int64_t DescriptorLowWater(const KernelEvent& change) {
     if ((change.fflags & NOTE_LOWAT) == 0 || !GuestSockets::IsOpen(static_cast<int>(change.ident))) {
         return 0;
-    }
-    if (change.data < 1 && change.filter == EVFILT_WRITE) {
-        NotImplemented_nid_no_patch("kevent: EVFILT_WRITE with NOTE_LOWAT below 1 on a socket");
     }
     if (change.data > 1 && GuestSockets::Type(static_cast<int>(change.ident)) != 1) {
         NotImplemented_nid_no_patch("kevent: NOTE_LOWAT above 1 on a socket that is not a stream");
@@ -199,10 +207,10 @@ int CreateBacking(std::size_t bytes, int* descriptor, std::shared_ptr<JitObject>
     return fcntl(descriptor, F_DUPFD_CLOEXEC, 0);`, `#endif
 int DuplicateDescriptor(int descriptor) {
     return fcntl(descriptor, F_DUPFD_CLOEXEC, 0);`],
-    [`    if (const int result = DoMapShared(&address, object.Bytes(), prot, object.Host(fd))) return result;`, `#ifdef __APPLE__
-    if (const int result = MapView(&address, object, prot)) return result;
+    [`        if (const int result = DoMapShared(&address, object.Bytes(), prot, object.Host(fd))) return result;`, `#ifdef __APPLE__
+        if (const int result = MapView(&address, object, prot)) return result;
 #else
-    if (const int result = DoMapShared(&address, object.Bytes(), prot, object.Host(fd))) return result;
+        if (const int result = DoMapShared(&address, object.Bytes(), prot, object.Host(fd))) return result;
 #endif`]
   ]);
   edit(root, `core/libs/prx/libScePad/Export.cpp`, [
@@ -277,15 +285,13 @@ int APS5_VABI scePadVrControllerRead(std::int32_t handle, PadVrControllerData* d
 #include <vector>
 #endif`]
   ]);
-  return ["core/libs/prx/libkernel/Equeue/Equeue.cpp","core/libs/prx/libkernel/Equeue/src/Kqueue.cpp","core/libs/prx/libSceSysmodule/Export.cpp","core/libs/prx/libkernel/DirectMemory/Jit.cpp","core/libs/prx/libScePad/Export.cpp"];
+  return ["core/libs/prx/libkernel/Equeue/Equeue.cpp","core/libs/prx/libkernel/Equeue/src/Kqueue.cpp","core/libs/prx/libkernel/DirectMemory/Jit.cpp","core/libs/prx/libScePad/Export.cpp"];
 }
 
 /*
  * Portions adapted from AnyPS5-ARM (GPL-2.0-only).
  * file/device readiness and low-water repoll:
  * https://github.com/AnyTogether/AnyPS5-ARM/commit/08f55bff3ed9cfe03a74bf4de239ba102affa336
- * Sysmodule unwind delegation:
- * https://github.com/AnyTogether/AnyPS5-ARM/commit/de9ccf921a1ff124310bd15fc68021d8f9d5b63e
  * shared Mach JIT mappings:
  * https://github.com/AnyTogether/AnyPS5-ARM/commit/5151ee2320b01cecd2bd5559d58ea0d93a36cb6e
  * standard extended-pad open and absent-device results:

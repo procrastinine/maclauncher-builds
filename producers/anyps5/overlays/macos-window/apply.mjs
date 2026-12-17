@@ -30,16 +30,12 @@ export function applyWindowOverlay(projectionRoot) {
   const target=path.join(projectionRoot,relative),before=fs.readFileSync(target,'utf8'),after=adapt(before,relative);
   if(before!==after){fs.writeFileSync(target,after);changes.push(relative);}
  };
- edit('core/libs/prx/libkernel/Pthread/src/Thread.cpp',(text,file)=>{
-  text='#ifdef __APPLE__\nextern "C" bool Aps5IsGuestMainThread_nid_no_patch();\n#endif\n'+text;
-  return replaceOnce(text,'#else\n    return std::this_thread::get_id() == initialThreadId;',
-   '#elif defined(__APPLE__)\n    return Aps5IsGuestMainThread_nid_no_patch();\n#else\n    return std::this_thread::get_id() == initialThreadId;',file);
- });
  edit('core/libs/prx/libSceVideoOut/src/DisplayWindow.cpp',(text,file)=>{
   text='#include "prx/libSceVideoOut/include/MainThread.hpp"\n#ifdef __APPLE__\n#include "prx/libkernel/System/include/DarwinApplicationName.hpp"\n#endif\n'+text;
-  text=replaceOnce(text,'namespace {','namespace {\nconst char* HostAppTitle(const AppTitle& title) {\n#ifdef __APPLE__\n    const auto& bundle = DarwinApplicationName::BundleTitle();\n    if (!bundle.empty()) return bundle.c_str();\n#endif\n    return title.value;\n}\n',file);
-  text=text.replaceAll('SDL_CreateWindow(title.value,','SDL_CreateWindow(HostAppTitle(title),').replace('title.value, currentFps,','HostAppTitle(title), currentFps,');
-  for(const signature of ['void DisplayWindow::Ensure(', 'void DisplayWindow::Destroy()', 'void DisplayWindow::ToggleFullscreen()', 'void DisplayWindow::DrawableSize(', 'void DisplayWindow::UpdateTitle()'])text=wrap(text,signature,file);
+  text=replaceOnce(text,'namespace {\n\nvoid require(bool condition, const char* reason) {','namespace {\nconst char* HostAppTitle(const AppTitle& title) {\n#ifdef __APPLE__\n    const auto& bundle = DarwinApplicationName::BundleTitle();\n    if (!bundle.empty()) return bundle.c_str();\n#endif\n    return title.value;\n}\n\nvoid require(bool condition, const char* reason) {',file);
+  text=replaceOnce(text,'SDL_CreateWindow(title.value,','SDL_CreateWindow(HostAppTitle(title),',file);
+  text=replaceOnce(text,'title.value, currentFps,','HostAppTitle(title), currentFps,',file);
+  for(const signature of ['void DisplayWindow::Ensure(', 'void DisplayWindow::Destroy()', 'void DisplayWindow::ToggleFullscreen()', 'void DisplayWindow::ToggleBorderless()', 'void DisplayWindow::DrawableSize(', 'void DisplayWindow::UpdateTitle()'])text=wrap(text,signature,file);
   return text;
  });
  edit('core/libs/prx/libSceVideoOut/src/PadInput.cpp',(text,file)=>{

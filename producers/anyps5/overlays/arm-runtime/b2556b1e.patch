@@ -1,8 +1,8 @@
 diff --git a/core/libs/prx/libc/src/Process.cpp b/core/libs/prx/libc/src/Process.cpp
-index d326b01a9b..09522511cd 100644
+index 0f233adfd6..d3add3c4b5 100644
 --- a/core/libs/prx/libc/src/Process.cpp
 +++ b/core/libs/prx/libc/src/Process.cpp
-@@ -271,6 +271,21 @@ void APS5_VABI exit_nid_postfix(int code) {
+@@ -292,6 +292,21 @@ void APS5_VABI exit_nid_postfix(int code) {
      std::abort();
  }
  

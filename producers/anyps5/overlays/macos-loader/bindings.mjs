@@ -21,7 +21,7 @@ export async function applyBindingsOverlay(root) {
   });
   await edit('core/relinker/relinker/src/guest/GuestModuleBuilder.cpp',source=>{
     source=replace(source,'    std::vector<std::set<std::size_t>> dependencies(images.size());','    std::vector<std::set<std::size_t>> dependencies(images.size());\n    std::vector<std::map<std::size_t, std::size_t>> importProviders(images.size());');
-    source=replace(source,'            if (provider != nullptr) {\n                if ((symbol.Info', '            if (provider != nullptr) {\n                if (macos) importProviders[index].emplace(symbolIndex, provider->Provider);\n                if ((symbol.Info');
+    source=replace(source,'            if (provider != nullptr) {\n                if (macos && scopedImport) rejectSharedImport(', '            if (provider != nullptr) {\n                if (macos) importProviders[index].emplace(symbolIndex, provider->Provider);\n                if (macos && scopedImport) rejectSharedImport(');
     source=replace(source,'            std::vector<std::string> needed;\n            for (const auto dependency : dependencies[index]) {','            std::vector<std::string> needed;\n            std::map<std::size_t, std::int32_t> providerOrdinals;\n            for (const auto dependency : dependencies[index]) {\n                providerOrdinals.emplace(dependency, static_cast<std::int32_t>(needed.size() + 2));');
     source=replace(source,'            output = macos ?',`            std::map<std::size_t, std::int32_t> bindOrdinals;
             if (macos) {

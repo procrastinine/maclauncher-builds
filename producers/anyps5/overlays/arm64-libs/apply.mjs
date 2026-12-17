@@ -110,12 +110,7 @@ export function applyArm64LibrariesOverlay(root) {
         '#if defined(__aarch64__)\n' +
         '    return __atomic_compare_exchange_n(target, &expected, desired, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);\n' +
         '#else', file);
-        source = replace(source, '    return exchanged;\n}', '    return exchanged;\n#endif\n}', file);
-        source = replace(source, 'Uint128 ReadHalves(const Uint128* target) {',
-            'Uint128 ReadHalves(const Uint128* target) {\n#if defined(__aarch64__)\n' +
-            '    return __atomic_load_n(target, __ATOMIC_SEQ_CST);\n#else', file);
-        return replace(source, '    return (static_cast<Uint128>(high) << 64) | low;\n}',
-            '    return (static_cast<Uint128>(high) << 64) | low;\n#endif\n}', file);
+        return replace(source, '    return exchanged;\n}', '    return exchanged;\n#endif\n}', file);
     });
     edit('core/libs/prx/libc/src/Bessel.cpp', (source, file) => {
         source = replace(source, '#include <immintrin.h>',

@@ -24,11 +24,12 @@ export async function applyStartupOverlay(root) {
   source=replace(source,'    void* base = nullptr;',`    const auto key = RegisterTlsKey(const_cast<GuestTlsDescriptor*>(descriptor));
     if (auto* existing = pthread_getspecific(key)) return existing;
     void* base = nullptr;`);
-  source=replace(source,'    if (pthread_setspecific(static_cast<pthread_key_t>(descriptor->key), threadPointer) != 0) Fail("cannot store the thread pointer");','    RecordTlsAllocation(descriptor,threadPointer);\n    if (pthread_setspecific(key, threadPointer) != 0) { ReleaseBlock(threadPointer); Fail("cannot store the thread pointer"); }');
-  source=replace(source,'    const auto* descriptor = index->module;','    if (!index) Fail("null TLS index");\n    const auto* descriptor = index->module;\n    ValidateDescriptor(descriptor);\n    if (index->offset > descriptor->blockSize) Fail("TLS offset exceeds its block");');
+  source=replace(source,'    if (pthread_setspecific(static_cast<pthread_key_t>(descriptor->key), threadPointer) != 0) {\n        std::free(base);\n        Fail("cannot store the thread pointer");\n    }','    RecordTlsAllocation(descriptor,threadPointer);\n    if (pthread_setspecific(key, threadPointer) != 0) { ReleaseBlock(threadPointer); Fail("cannot store the thread pointer"); }');
+  source=replace(source,'    if (index == nullptr || index->module == nullptr) Fail("invalid TLS index");\n    const auto* descriptor = index->module;','    if (index == nullptr || index->module == nullptr) Fail("invalid TLS index");\n    const auto* descriptor = index->module;\n    ValidateDescriptor(descriptor);\n    if (index->offset > descriptor->blockSize) Fail("TLS offset exceeds its block");');
   const assembly=source.indexOf('\nasm(R"('),finish=source.indexOf('\n)");',assembly);
   if(assembly<0||finish<assembly)throw Error('Darwin TLS call-state boundary changed');
-  return source.slice(0,assembly)+source.slice(finish+5);
+  source=source.slice(0,assembly)+source.slice(finish+5);
+  return source.endsWith('\n')?source:source+'\n';
  });
  await edit('core/libs/prx/libkernel/Pthread/src/MainThreadMacOs.cpp',source=>{
   source=replace(source,'#include <cstdlib>','#include <cstdlib>\n#include <cstring>\n#include <exception>\n#include <stdexcept>\n#include <vector>\n#include <mach-o/dyld.h>\n#include <mach-o/getsect.h>\n#include <mach-o/loader.h>');
@@ -40,6 +41,6 @@ export async function applyStartupOverlay(root) {
  });
  await edit('core/libs/prx/libkernel/Module/src/Tls.cpp',source=>{
   source=replace(source,'extern "C" {','extern "C" {\n#ifdef __APPLE__\nvoid* Aps5GuestTlsGetAddr_nid_no_patch(const KernelTlsIndex*);\n#endif');
-  return replace(source,'#elif defined(__linux__)\n    KernelTlsIndex host = *index;','#elif defined(__APPLE__)\n    return Aps5GuestTlsGetAddr_nid_no_patch(index);\n#elif defined(__linux__)\n    KernelTlsIndex host = *index;');
+  return replace(source,'#elif defined(__linux__)\n    return __tls_get_addr(&host);','#elif defined(__APPLE__)\n    return Aps5GuestTlsGetAddr_nid_no_patch(&host);\n#elif defined(__linux__)\n    return __tls_get_addr(&host);');
  });
 }

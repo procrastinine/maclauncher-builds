@@ -35,9 +35,9 @@ export function applyArm64FloatStringsOverlay(root) {
     edit(base + 'src/Strings.cpp', replace => {
         replace('#include "prx/libc/include/General.hpp"', '#include "prx/libc/include/General.hpp"\n#if defined(__aarch64__)\n' +
             '#include "prx/libc/include/GuestCpu.hpp"\n#include "prx/libc/include/GuestFloat80.hpp"\n#endif');
-        replace('template<typename TFloat>\nTFloat ParseFloat(const char* text, char** end, TFloat (*parse)(const char*, char**)) {',
+        replace('template<typename TFloat>\nTFloat ParseFloatHost(const char* text, char** end, TFloat (*parse)(const char*, char**)) {',
             '#if defined(__aarch64__)\n#include "StringsArm64.inc"\n#endif\n\n' +
-            'template<typename TFloat>\nTFloat ParseFloat(const char* text, char** end, TFloat (*parse)(const char*, char**)) {');
+            'template<typename TFloat>\nTFloat ParseFloatHost(const char* text, char** end, TFloat (*parse)(const char*, char**)) {');
         const oldFloatCheck = '            const long double exact = std::strtold(text, nullptr);\n' +
             '            const bool roundedUp = magnitude == std::numeric_limits<float>::denorm_min() && (exact < 0 ? -exact : exact) < magnitude;\n' +
             '            errno = hexadecimal ? (roundedUp ? ERANGE : saved) : (static_cast<long double>(value) != exact ? ERANGE : saved);';
@@ -53,11 +53,12 @@ export function applyArm64FloatStringsOverlay(root) {
         replace(oldNarrow, '#if defined(__aarch64__)\n' +
             'GuestFloat::X87 APS5_VABI strtold_nid_postfix(const char* str, char** endptr) {\n' +
             '    static_assert(sizeof(GuestFloat::X87) == 16 && sizeof(GuestFloat::X87::significand) * CHAR_BIT == 64);\n' +
-            '    return ParseGuestExtended(str, endptr);\n}\n#else\n' + oldNarrow + '\n#endif');
+            '    char* parsedEnd = nullptr;\n    const auto value = ParseGuestExtended(str, &parsedEnd);\n' +
+            '    SonyStoreEnd(endptr, parsedEnd);\n    return value;\n}\n#else\n' + oldNarrow + '\n#endif');
         const oldWide = 'long double APS5_VABI wcstold_nid_postfix(const char16_t* str, char16_t** endptr) {\n' +
             '#ifndef __EMSCRIPTEN__\n    static_assert(sizeof(long double) == 16);\n' +
             '    static_assert(std::numeric_limits<long double>::digits == 64);\n#endif\n' +
-            '    return ParseAsciiPrefix(str, endptr, [](const char* text, char** end) { return ParseFloat<long double>(text, end, std::strtold); });\n}';
+            '    return ParseAsciiPrefix(str, endptr, [](const char* text, char** end) { return SonyStrtoldHost_nid_no_patch(text, end); });\n}';
         replace(oldWide, '#if defined(__aarch64__)\n' +
             'GuestFloat::X87 APS5_VABI wcstold_nid_postfix(const char16_t* str, char16_t** endptr) {\n' +
             '    static_assert(sizeof(GuestFloat::X87) == 16 && sizeof(GuestFloat::X87::significand) * CHAR_BIT == 64);\n' +

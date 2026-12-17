@@ -39,6 +39,8 @@ export async function applyHostGraphicsOverlay(root) {
   });
   await edit('Graphics/src/ResidentMirror.cpp', source => {
     source = include + source;
+    // The Linux /proc mapping walker is not used by the Darwin branches below.
+    source = replace(source, '#ifndef _WIN32\n#include "prx/libc/include/specifics/linux/HostMapping.hpp"\n', '#ifndef _WIN32\n#ifndef __APPLE__\n#include "prx/libc/include/specifics/linux/HostMapping.hpp"\n#endif\n');
     source = replace(source, 'struct Mapping {\n    std::uint64_t begin = 0;\n    std::uint64_t end = 0;\n    bool readable = false;\n    bool privateAnonymous = false;\n};', '#ifdef __APPLE__\nusing Mapping = DarwinAgcMemory::Mapping;\n#else\nstruct Mapping {\n    std::uint64_t begin = 0;\n    std::uint64_t end = 0;\n    bool readable = false;\n    bool privateAnonymous = false;\n};\n#endif');
     source = wrapFunction(source, 'std::vector<Mapping> mappings(std::uint64_t begin, std::uint64_t end)', '    return DarwinAgcMemory::Mappings(begin, end);');
     return wrapFunction(source, 'void populatedPages(std::vector<Candidate>& maybe, const Mapping& mapping)', `    DarwinAgcMemory::PopulatedPages(mapping, [&](std::uint64_t from, std::uint64_t to) {
@@ -49,11 +51,6 @@ export async function applyHostGraphicsOverlay(root) {
   await edit('Graphics/src/GuestBufferMemory.cpp', source => replace(include + source,
     '#else\n        static const bool trace = std::getenv("APS5_TRACE_HOST_IMPORT") != nullptr;\n        if (std::FILE* maps = trace ? std::fopen("/proc/self/maps", "r") : nullptr)',
     '#elif defined(__APPLE__)\n        if (std::getenv("APS5_TRACE_HOST_IMPORT") != nullptr) DarwinAgcMemory::TraceMappings(base, bytes);\n#else\n        static const bool trace = std::getenv("APS5_TRACE_HOST_IMPORT") != nullptr;\n        if (std::FILE* maps = trace ? std::fopen("/proc/self/maps", "r") : nullptr)'));
-  const optimizerFile = path.join(root, 'core/shader/recompiler/SpirvBackend/src/SpirvOptimizer.cpp');
-  let optimizer = await fs.readFile(optimizerFile, 'utf8');
-  optimizer = replace(optimizer, '            pthread_attr_t attributes;', '#ifdef __APPLE__\n            high = reinterpret_cast<std::uintptr_t>(pthread_get_stackaddr_np(pthread_self()));\n            const auto size = pthread_get_stacksize_np(pthread_self());\n            if (size <= high) low = high - size;\n#else\n            pthread_attr_t attributes;');
-  optimizer = replace(optimizer, '            pthread_attr_destroy(&attributes);', '            pthread_attr_destroy(&attributes);\n#endif');
-  await fs.writeFile(optimizerFile, optimizer);
 }
 
 /*

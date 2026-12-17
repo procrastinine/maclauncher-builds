@@ -8,7 +8,7 @@ function replaceOnce(text, before, after, file) {
 }
 
 export function applyScancodeAliases(text, file = 'InputMapping.cpp') {
-  text = replaceOnce(text, 'Pad::InputBinding parseBinding(const InputAction& action, std::string_view source) {', `SDL_Scancode inputScancode(const std::string& name) {
+  text = replaceOnce(text, 'Pad::InputBinding parseSource(const InputAction& action, std::string_view source) {', `SDL_Scancode inputScancode(const std::string& name) {
     const auto native = SDL_GetScancodeFromName(name.c_str());
     if (native != SDL_SCANCODE_UNKNOWN) return native;
     // SDL's video backends rename these entries after initialization. Stored
@@ -27,7 +27,7 @@ export function applyScancodeAliases(text, file = 'InputMapping.cpp') {
     return SDL_SCANCODE_UNKNOWN;
 }
 
-Pad::InputBinding parseBinding(const InputAction& action, std::string_view source) {`, file);
+Pad::InputBinding parseSource(const InputAction& action, std::string_view source) {`, file);
   return replaceOnce(text, 'const auto key = SDL_GetScancodeFromName(keyName.c_str());',
     'const auto key = inputScancode(keyName);', file);
 }
@@ -65,15 +65,22 @@ export function applyMouseRoutingOverlay(projectionRoot) {
   edit('core/libs/prx/libSceVideoOut/src/KeyboardMouse.cpp', (text, file) => {
     text = replaceOnce(text,
       'void Pad::KeyboardMouse::SetTitleReadsMouse(bool reads) {\n    titleReadsMouse = reads;\n}',
-      'bool Pad::KeyboardMouse::NativeMouseEnabled() const {\n    return UsesNativeMouse(configuration.settings, titleReadsMouse);\n}\n\nbool Pad::KeyboardMouse::ConsumesNativeMouseEvent(const SDL_Event& event) const {\n    if (configuration.settings.mouseRouting != MouseRouting::Native ||\n        (event.type != SDL_MOUSEBUTTONDOWN && event.type != SDL_MOUSEBUTTONUP)) return false;\n    return std::any_of(configuration.bindings.begin(), configuration.bindings.end(), [&](const InputBinding& binding) {\n        return binding.control == InputControl::ToggleMouse && binding.mouseButton != MouseButton::None &&\n            binding.mouseButton == static_cast<MouseButton>(event.button.button);\n    });\n}\n\nvoid Pad::KeyboardMouse::SetTitleReadsMouse(bool reads) {\n    const bool wasNative = NativeMouseEnabled();\n    titleReadsMouse = reads;\n    if (wasNative == NativeMouseEnabled()) return;\n    for (std::size_t index = 0; index < configuration.bindings.size(); ++index) {\n        const auto& binding = configuration.bindings[index];\n        if (binding.mouseButton == MouseButton::None && binding.wheelDirection == 0) continue;\n        pressed[index] = false;\n        wheelReleaseTimes[index] = {};\n    }\n    mouse.Reset();\n    if (NativeMouseEnabled()) mouseMode = false;\n}', file);
+      'bool Pad::KeyboardMouse::NativeMouseEnabled() const {\n    return UsesNativeMouse(configuration.settings, titleReadsMouse);\n}\n\nbool Pad::KeyboardMouse::ConsumesNativeMouseEvent(const SDL_Event& event) const {\n    if (configuration.settings.mouseRouting != MouseRouting::Native ||\n        (event.type != SDL_MOUSEBUTTONDOWN && event.type != SDL_MOUSEBUTTONUP)) return false;\n    return std::any_of(configuration.bindings.begin(), configuration.bindings.end(), [&](const InputBinding& binding) {\n        return binding.control == InputControl::ToggleMouse && binding.mouseButton != MouseButton::None &&\n            binding.mouseButton == static_cast<MouseButton>(event.button.button);\n    });\n}\n\nvoid Pad::KeyboardMouse::SetTitleReadsMouse(bool reads) {\n    const bool wasNative = NativeMouseEnabled();\n    titleReadsMouse = reads;\n    if (wasNative == NativeMouseEnabled()) return;\n    for (std::size_t index = 0; index < configuration.bindings.size(); ++index) {\n        const auto& binding = configuration.bindings[index];\n        if (binding.mouseButton == MouseButton::None && binding.wheelDirection == 0 && binding.wheelTilt == 0) continue;\n        pressed[index] = false;\n        wheelReleaseTimes[index] = {};\n    }\n    mouse.Reset();\n    if (NativeMouseEnabled()) mouseMode = false;\n}', file);
     text = replaceOnce(text,
       '        if (event.window.event != SDL_WINDOWEVENT_FOCUS_LOST && event.window.event != SDL_WINDOWEVENT_CLOSE) return requests;\n        Release();',
       '        if (event.window.event == SDL_WINDOWEVENT_FOCUS_GAINED) { focused = true; return requests; }\n        if (event.window.event != SDL_WINDOWEVENT_FOCUS_LOST && event.window.event != SDL_WINDOWEVENT_CLOSE) return requests;\n        focused = false;\n        Release();', file);
-    text = replaceOnce(text, '    if (event.type == SDL_MOUSEMOTION) {\n        if (mouseMode && !titleReadsMouse)',
-      '    if (!focused) return requests;\n    if (event.type == SDL_MOUSEMOTION) {\n        if (mouseMode && !NativeMouseEnabled())', file);
-    text = replaceOnce(text, '        if (titleReadsMouse) return requests;',
+    // Mouse motion, wheel and buttons reach the controller only on the controller route.
+    text = replaceOnce(text, '    if (event.type == SDL_MOUSEMOTION) {\n        if (mouseTouch) mouseTouch = touchAt(event.motion.x, event.motion.y);',
+      '    if (!focused) return requests;\n    if (event.type == SDL_MOUSEMOTION) {\n        if (mouseTouch) mouseTouch = touchAt(event.motion.x, event.motion.y);', file);
+    text = replaceOnce(text, '        if (mouseGyro && mouseMode) {\n            gyroCountsX += event.motion.xrel;',
+      '        if (mouseGyro && mouseMode && !NativeMouseEnabled()) {\n            gyroCountsX += event.motion.xrel;', file);
+    text = replaceOnce(text, '        if (mouseMode) mouse.Move(event.motion.xrel, event.motion.yrel);',
+      '        if (mouseMode && !NativeMouseEnabled()) mouse.Move(event.motion.xrel, event.motion.yrel);', file);
+    text = replaceOnce(text, '        if (titleReadsMouse && !mouseMode) return requests;',
       '        if (NativeMouseEnabled()) return requests;', file);
-    text = replaceOnce(text, '    if (event.type == SDL_MOUSEBUTTONDOWN && titleReadsMouse) return requests;\n', '', file);
+    text = replaceOnce(text, '    if (event.type == SDL_MOUSEBUTTONDOWN && titleReadsMouse && !mouseMode) return requests;\n', '', file);
+    text = replaceOnce(text, 'event.button.button == SDL_BUTTON_LEFT && mouseTouchpad && !mouseMode) mouseTouch',
+      'event.button.button == SDL_BUTTON_LEFT && mouseTouchpad && !mouseMode && !NativeMouseEnabled()) mouseTouch', file);
     return replaceOnce(text, '        if (!matches) continue;',
       '        if (!matches) continue;\n        if (mouseButton && NativeMouseEnabled() &&\n            (configuration.settings.mouseRouting != MouseRouting::Native || binding.control != InputControl::ToggleMouse)) continue;', file);
   });
@@ -83,6 +90,9 @@ export function applyMouseRoutingOverlay(projectionRoot) {
   edit('core/libs/prx/libSceVideoOut/src/PadInput.cpp', (text, file) => {
     text = replaceOnce(text, 'void PadInput::setMouseMode(bool enabled) {',
       'bool PadInput::NativeMouseEnabled() const {\n    return Pad::UsesNativeMouse(keyboardMouse.Configuration().settings, MouseIsOpen_nid_no_patch());\n}\n\nvoid PadInput::setMouseMode(bool enabled) {', file);
+    // A mouse-button shortcut reaches the toggle unless automatic routing hands the buttons to the title.
+    text = replaceOnce(text, '    const auto* shortcut = keyboardMouse.MouseModeShortcut(MouseIsOpen_nid_no_patch());',
+      '    const auto* shortcut = keyboardMouse.MouseModeShortcut(NativeMouseEnabled() &&\n        keyboardMouse.Configuration().settings.mouseRouting != Pad::MouseRouting::Native);', file);
     text = replaceOnce(text, '        if (titleReadsMouse) {\n            guestMouseCaptureAllowed',
       '        if (NativeMouseEnabled()) {\n            guestMouseCaptureAllowed', file);
     return replaceOnce(text, 'void PadInput::Update(const DisplayWindow& window) {',

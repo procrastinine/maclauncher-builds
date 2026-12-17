@@ -49,9 +49,9 @@ export async function applyCoverageLeasesOverlay(root) {
   const file = path.join(base, 'GuestAllocations.cpp');
   let source = await fs.readFile(file, 'utf8');
   source = '#ifdef __APPLE__\n#include "prx/libc/include/general/AtomicSharedPtr.hpp"\n#endif\n' + source;
-  source = replace(source, '    std::shared_ptr<const Lease::Ranges> readableLease;',
-    '#ifdef __APPLE__\n    AtomicSharedPtr<const Lease::Ranges> readableLease;\n#else\n    std::shared_ptr<const Lease::Ranges> readableLease;\n#endif');
-  source = replace(source, 'std::uint64_t freshBacking() {', `std::shared_ptr<const Lease::Ranges> heldReadableLease() {
+  source = replace(source, '    std::shared_ptr<const RangeList> readableLease;',
+    '#ifdef __APPLE__\n    AtomicSharedPtr<const RangeList> readableLease;\n#else\n    std::shared_ptr<const RangeList> readableLease;\n#endif');
+  source = replace(source, 'std::uint64_t freshBacking() {', `std::shared_ptr<const RangeList> heldReadableLease() {
 #ifdef __APPLE__
     return registry().readableLease.load(std::memory_order_acquire);
 #else
@@ -59,7 +59,7 @@ export async function applyCoverageLeasesOverlay(root) {
 #endif
 }
 
-void setReadableLease(std::shared_ptr<const Lease::Ranges> lease) {
+void setReadableLease(std::shared_ptr<const RangeList> lease) {
 #ifdef __APPLE__
     registry().readableLease.store(std::move(lease), std::memory_order_release);
 #else

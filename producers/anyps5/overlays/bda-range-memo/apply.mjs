@@ -25,8 +25,8 @@ export async function applyBdaRangeMemoOverlay(root) {
   let source = await fs.readFile(target, 'utf8');
   source = replace(source, '#include "SpirvBackend/SpirvBda.hpp"\n', '#include "SpirvBackend/SpirvBda.hpp"\n#include "SpirvBackend/BdaRangeMemo.hpp"\n');
   source = replace(source,
-    'namespace {\n\n// (u64 address, u32 bytes, u32 instruction)',
-    'namespace {\n\n' +
+    '\n// (u64 address, u32 bytes, u32 instruction) -> u64 device address of the range holding all the bytes,\nstd::uint32_t DefineBdaLookup(',
+    '\n' +
     '// BdaRangeMemo operations emitted as SPIR-V.\n' +
     'struct SpirvMemoOps {\n' +
     '    SpirvEmitterState& state;\n' +
@@ -67,7 +67,7 @@ export async function applyBdaRangeMemoOverlay(root) {
     '    const auto zero = BdaConstant(state, 0u);\n' +
     '    return {PrivateVariable(state, u64, zero, name + "_begin"), PrivateVariable(state, u64, zero, name + "_bound"), PrivateVariable(state, u64, zero, name + "_base")};\n' +
     '}\n\n' +
-    '// (u64 address, u32 bytes, u32 instruction)');
+    '// (u64 address, u32 bytes, u32 instruction) -> u64 device address of the range holding all the bytes,\nstd::uint32_t DefineBdaLookup(');
   source = replace(source,
     'std::uint32_t DefineBdaLookup(SpirvEmitterState& state, const char* name, bool recordFaults, std::uint32_t permission = BdaAbi::Read, bool rangeResult = false) {\n',
     'std::uint32_t DefineBdaLookup(SpirvEmitterState& state, const char* name, bool recordFaults, std::uint32_t permission = BdaAbi::Read, bool rangeResult = false, const BdaMemoVariables* memo = nullptr) {\n');
@@ -106,6 +106,19 @@ export async function applyBdaRangeMemoOverlay(root) {
     '        }\n' +
     '        leave(result);\n' +
     '    }\n');
+  // A range whose accesses go through store pages (Spill, or Masked for writes) is redirected per access,
+  // so the memo is left unusable (bound 0) after such a range; any other range is remembered as above.
+  source = replace(source,
+    '        fail(binary(spv::OpLogicalOr, boolean, binary(spv::OpIEqual, boolean, pointer, BdaConstant(state, 0u)), unpaged), BdaAbi::FaultReason::StorePages);\n        leave(pointer);\n',
+    '        fail(binary(spv::OpLogicalOr, boolean, binary(spv::OpIEqual, boolean, pointer, BdaConstant(state, 0u)), unpaged), BdaAbi::FaultReason::StorePages);\n' +
+    '        if (memo != nullptr) {\n' +
+    '            const auto last = binary(spv::OpUGreaterThanEqual, boolean, index, count);\n' +
+    '            const auto next = BdaLoadAddress(state, binary(spv::OpIAdd, u32, constant(4), binary(spv::OpIMul, u32, Select(state, u32, last, binary(spv::OpISub, u32, index, constant(1)), index), constant(8))));\n' +
+    '            state.module.AddFunction(spv::OpStore, memo->begin, begin);\n' +
+    '            state.module.AddFunction(spv::OpStore, memo->base, base);\n' +
+    '            state.module.AddFunction(spv::OpStore, memo->bound, Select(state, u64, paged, BdaConstant(state, 0u), BdaRangeMemo::Bound(ops, begin, finish, base, next, last)));\n' +
+    '        }\n' +
+    '        leave(pointer);\n');
   // note_bda_write: the repeat check comes before the probe loop's first atomic.
   source = replace(source,
     '    state.module.AddFunction(spv::OpStore, done, ConstantBool(state, false));\n    state.module.AddFunction(spv::OpStore, counter, constant(0u));\n',

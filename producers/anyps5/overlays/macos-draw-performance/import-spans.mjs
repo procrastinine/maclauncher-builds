@@ -63,16 +63,22 @@ const HostImport* findImport(HostImports& state, std::uint64_t begin, std::uint6
         {
             CopyBuffer(context, commands, copySource, copyOffset, region->buffer->Handle(), 0, bytes);
         }`);
-  source = replace(source, '            if (whole < wholeEnd) CopyBuffer(context, commands, region.buffer->Handle(), whole - region.begin, region.copySource, whole - region.copySourceBase, wholeEnd - whole);', `#ifdef __APPLE__
-            if (whole < wholeEnd && !region.copySpans.empty()) {
-                for (const auto& span : region.copySpans) {
-                    const auto first = std::max(whole, span.begin);
-                    const auto last = std::min(wholeEnd, span.end);
-                    if (first < last) CopyBuffer(context, commands, region.buffer->Handle(), first - region.begin, span.buffer, first - span.base, last - first);
-                }
-            } else
+  // Copy-backs go through recordStagedCopyBack; a region copied from adjacent imports carries its spans there.
+  // Pass shadows require a single copy source, so only the region call site carries spans.
+  source = replace(source, '    std::uint64_t begin;\n    std::uint64_t end;\n};\n\nvoid recordStagedCopyBack(',
+    '    std::uint64_t begin;\n    std::uint64_t end;\n#ifdef __APPLE__\n    const std::vector<GuestCopySpan>* copySpans = nullptr;\n#endif\n};\n\nvoid recordStagedCopyBack(');
+  source = replace(source, '    if (whole < wholeEnd) CopyBuffer(context, commands, staged.buffer->Handle(), whole - staged.begin, staged.copySource, whole - staged.copySourceBase, wholeEnd - whole);', `#ifdef __APPLE__
+    if (whole < wholeEnd && staged.copySpans != nullptr && !staged.copySpans->empty()) {
+        for (const auto& span : *staged.copySpans) {
+            const auto first = std::max(whole, span.begin);
+            const auto last = std::min(wholeEnd, span.end);
+            if (first < last) CopyBuffer(context, commands, staged.buffer->Handle(), first - staged.begin, span.buffer, first - span.base, last - first);
+        }
+    } else
 #endif
-            if (whole < wholeEnd) CopyBuffer(context, commands, region.buffer->Handle(), whole - region.begin, region.copySource, whole - region.copySourceBase, wholeEnd - whole);`);
+    if (whole < wholeEnd) CopyBuffer(context, commands, staged.buffer->Handle(), whole - staged.begin, staged.copySource, whole - staged.copySourceBase, wholeEnd - whole);`);
+  source = replace(source, 'StagedCopyBack{region.buffer, region.shadowCopy, region.copySource, region.copySourceBase, region.copySourceAddress, region.begin, region.end}, from, to);',
+    'StagedCopyBack{region.buffer, region.shadowCopy, region.copySource, region.copySourceBase, region.copySourceAddress, region.begin, region.end\n#ifdef __APPLE__\n                , &region.copySpans\n#endif\n            }, from, to);');
   await fs.writeFile(file, source);
 }
 

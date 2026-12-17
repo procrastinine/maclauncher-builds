@@ -31,7 +31,7 @@ void Driver::startQueueWatchdog() {
     // no driver mutex (the caller may hold GpuMutex, which other paths take inside the driver mutex);
     // queue 0's bounded idle wait covers a notify that races its predicate check.
     Graphics::Recorder::SetCompletionWake([] { Get().changed.notify_all(); });
-    queueWatchdog = std::jthread([this](std::stop_token stop) { watchQueueZero(stop); });
+    queueWatchdog = Libc::StartHostJThread([this](std::stop_token stop) { watchQueueZero(stop); });
 }
 
 void Driver::stopQueueWatchdog() {
@@ -227,7 +227,7 @@ export async function applyCompletionWakeOverlay(root) {
       '    // GpuMutex, so it must take neither GpuMutex nor a lock held around GpuMutex; nullptr clears it;\n' +
       '    static void SetCompletionWake(void (*wake)());\n');
     return replace(source,
-      '    struct Batch {\n        VkCommandBuffer commands = VK_NULL_HANDLE;\n',
+      '    struct Batch {\n        std::uint64_t sampleBatch = 0;\n',
       '    // Counts every Batch alive for LiveBatches.\n' +
       '    struct LiveBatch {\n' +
       '        LiveBatch();\n' +
@@ -235,7 +235,7 @@ export async function applyCompletionWakeOverlay(root) {
       '        LiveBatch& operator=(const LiveBatch&) { return *this; }\n' +
       '        ~LiveBatch();\n' +
       '    };\n' +
-      '    struct Batch {\n        LiveBatch live;\n        VkCommandBuffer commands = VK_NULL_HANDLE;\n');
+      '    struct Batch {\n        LiveBatch live;\n        std::uint64_t sampleBatch = 0;\n');
   });
 
   await edit(root, driverRoot + '/Graphics/src/Recorder.cpp', source => {
@@ -248,8 +248,8 @@ export async function applyCompletionWakeOverlay(root) {
       '    if (auto* wake = completionWake.load(std::memory_order_acquire); wake != nullptr) wake();\n' +
       '}\n');
     source = replace(source,
-      'std::uint64_t Recorder::PendingWriteBackCompletions() {\n    return writeBackCompletions.load(std::memory_order_acquire);\n}\n',
-      'std::uint64_t Recorder::PendingWriteBackCompletions() {\n    return writeBackCompletions.load(std::memory_order_acquire);\n}\n\n' +
+      'std::uint64_t Recorder::PendingWriteBackCompletions() {\n    return writeBackCompletions.load(std::memory_order_acquire) + validationCompletions.load(std::memory_order_acquire);\n}\n',
+      'std::uint64_t Recorder::PendingWriteBackCompletions() {\n    return writeBackCompletions.load(std::memory_order_acquire) + validationCompletions.load(std::memory_order_acquire);\n}\n\n' +
       'std::uint64_t Recorder::CompletionLabelsCountedLate() {\n    return completionLabelsCountedLate.load(std::memory_order_relaxed);\n}\n\n' +
       'Recorder::LiveBatch::LiveBatch() {\n    liveBatches.fetch_add(1, std::memory_order_relaxed);\n}\n\n' +
       'Recorder::LiveBatch::LiveBatch(const LiveBatch&) {\n    liveBatches.fetch_add(1, std::memory_order_relaxed);\n}\n\n' +
@@ -311,13 +311,13 @@ export async function applyCompletionWakeOverlay(root) {
       '                if (id == 0) {\n                    queue0WaitState.store(QueueWaitActive, std::memory_order_relaxed);\n                    queue0Submissions.fetch_add(1, std::memory_order_relaxed);\n                }\n');
     if (!source.endsWith('\n}\n')) throw Error('AnyPS5 completion wake source changed: QueueWorker.cpp ending');
     source = replace(source, '#include <algorithm>\n',
-      '#include "prx/libSceAgcDriver/Execution/include/Driver/Queues/QueueStallWatch.hpp"\n#include <algorithm>\n#include <cstdio>\n#include <iterator>\n#include <string>\n#ifndef _WIN32\n#include <dlfcn.h>\n#endif\n');
+      '#include "prx/libSceAgcDriver/Execution/include/Driver/Queues/QueueStallWatch.hpp"\n#include "prx/libc/include/HostThread.hpp"\n#include <algorithm>\n#include <cstdio>\n#include <iterator>\n#include <string>\n#ifndef _WIN32\n#include <dlfcn.h>\n#endif\n');
     return source + watchdogSource;
   });
 
   await edit(root, execution + '/src/Driver/Queues/Submission.cpp', source => replace(source,
-    '    if (!worker.thread.joinable()) worker.thread = std::thread([this, queue] {\n',
-    '    if (queue == 0 && !queueWatchdog.joinable()) startQueueWatchdog();\n    if (!worker.thread.joinable()) worker.thread = std::thread([this, queue] {\n'));
+    '    if (!worker.thread.joinable()) worker.thread = Libc::StartHostThread([this, queue] {\n',
+    '    if (queue == 0 && !queueWatchdog.joinable()) startQueueWatchdog();\n    if (!worker.thread.joinable()) worker.thread = Libc::StartHostThread([this, queue] {\n'));
 
   await edit(root, execution + '/src/Driver/Lifecycle.cpp', source => replace(source,
     '    changed.notify_all();\n    for (auto& [queue, worker] : workers) {\n        if (worker.thread.joinable()) worker.thread.join();\n    }\n',

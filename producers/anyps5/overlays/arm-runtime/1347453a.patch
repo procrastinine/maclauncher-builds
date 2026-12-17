@@ -1,27 +1,10 @@
-diff --git a/core/libs/prx/libSceNpTrophy/Export.cpp b/core/libs/prx/libSceNpTrophy/Export.cpp
-index 11208f8175..ee3a9d06ef 100644
---- a/core/libs/prx/libSceNpTrophy/Export.cpp
-+++ b/core/libs/prx/libSceNpTrophy/Export.cpp
-@@ -117,8 +117,11 @@ std::set<int> LoadState(const Context& context) {
-     const bool exists = std::filesystem::exists(context.state, error);
-     if (error) throw std::filesystem::filesystem_error("sceNpTrophy: cannot check the unlock state", context.state, error);
-     if (!exists) return {};
-+    // libc++ (macOS) opens a directory and then reads it as an empty file, where libstdc++ reports
-+    // the read error and Windows refuses the open: a state record that is not a file is unreadable.
-+    const bool directory = std::filesystem::is_directory(context.state, error);
-     std::ifstream file(context.state);
--    if (!file) throw std::runtime_error("sceNpTrophy: cannot read the unlock state " + context.state.string());
-+    if (directory || !file) throw std::runtime_error("sceNpTrophy: cannot read the unlock state " + context.state.string());
-     std::set<int> unlocked;
-     for (;;) {
-         file >> std::ws;
 diff --git a/core/libs/prx/libc/src/Formatting.cpp b/core/libs/prx/libc/src/Formatting.cpp
-index 6b7c06f01e..ab77435904 100644
+index d89c52b14d..8d850de4ac 100644
 --- a/core/libs/prx/libc/src/Formatting.cpp
 +++ b/core/libs/prx/libc/src/Formatting.cpp
-@@ -318,6 +318,77 @@ public:
+@@ -445,6 +445,77 @@ public:
      int Scan(const char* directive, bool suppress, void* target, int* count) const {
-         return suppress ? HostFscanf(file, directive, count) : HostFscanf(file, directive, target, count);
+         return ReadHost([&] { return suppress ? HostFscanf(file, directive, count) : HostFscanf(file, directive, target, count); });
      }
 +
 +#ifdef __APPLE__
@@ -33,7 +16,7 @@ index 6b7c06f01e..ab77435904 100644
 +        std::string field;
 +        const unsigned long limit = width == 0 ? ULONG_MAX : width;
 +        while (field.size() < limit) {
-+            const int next = std::fgetc(file);
++            const int next = ReadHost([this] { return std::fgetc(file); });
 +            if (next == EOF) break;
 +            field.push_back(static_cast<char>(next));
 +            if (FloatField(field).prefix) continue;
@@ -96,13 +79,13 @@ index 6b7c06f01e..ab77435904 100644
 +#endif
  };
  
- template <typename TSource, typename NextPointer, typename NextCapacity>
-@@ -514,7 +585,12 @@ int ScanSource(TSource source, const char* format, bool secure, NextPointer next
+ constexpr std::uint64_t ConsoleScanSizeLimit = std::uint64_t{1} << 61;
+@@ -701,7 +772,12 @@ int ScanSource(TSource source, const char* format, bool secure, NextPointer next
+                 scanned = true;
+             }
          }
-         const int savedError = errno;
-         int consumed = -1;
--        const int matched = source.Scan(directive.c_str(), suppress, narrowInteger ? &wideInteger : target, &consumed);
-+        const int matched = [&] {
+-        if (!scanned) matched = source.Scan(directive.c_str(), suppress, narrowInteger ? &wideInteger : target, &consumed);
++        if (!scanned) matched = [&] {
 +#ifdef __APPLE__
 +            if constexpr (!TSource::Contiguous) if (floating) return source.ScanFloat(directive.c_str(), suppress, target, &consumed, width);
 +#endif
@@ -112,27 +95,27 @@ index 6b7c06f01e..ab77435904 100644
              const bool outOfRange = consumed > 0 && DecimalOutOfRange(std::string(source.Remaining(), static_cast<std::size_t>(consumed)));
              errno = outOfRange ? ERANGE : savedError;
 diff --git a/core/libs/prx/libkernel_sys/AdditionalExports.cpp b/core/libs/prx/libkernel_sys/AdditionalExports.cpp
-index 5f32d99d78..33d3d8a8c9 100644
+index 8de7e49741..141509003c 100644
 --- a/core/libs/prx/libkernel_sys/AdditionalExports.cpp
 +++ b/core/libs/prx/libkernel_sys/AdditionalExports.cpp
-@@ -296,6 +296,20 @@ static int GuestExecve_nid_no_patch(const char* path, char* const* argv, char* c
-     std::error_code statusError;
-     const auto status = std::filesystem::status(native, statusError);
-     if (status.type() == std::filesystem::file_type::not_found) return fail(NotFoundError_nid_no_patch(native));
+@@ -339,6 +339,20 @@ int GuestExecve_nid_no_patch(const char* path, char* const* argv, char* const* e
+     if (statusError) return fail(FilesystemError(statusError));
+     const auto status = std::filesystem::status(verbatim, statusError);
+     if (status.type() == std::filesystem::file_type::not_found) return fail(NotFoundError_nid_no_patch(verbatim));
 +#ifdef __APPLE__
 +    // macOS limits a whole host path to 1024 bytes (PATH_MAX), so a guest path within the guest's
 +    // 1024 can be too long once the working directory is put in front of it. A component that is
 +    // missing before the host limit still makes the path missing, as the guest kernel's lookup finds.
 +    if (statusError == std::errc::filename_too_long) {
 +        std::filesystem::path prefix;
-+        for (const auto& component : native) {
++        for (const auto& component : verbatim) {
 +            prefix /= component;
 +            std::error_code prefixError;
-+            if (std::filesystem::status(prefix, prefixError).type() == std::filesystem::file_type::not_found) return fail(NotFoundError_nid_no_patch(native));
++            if (std::filesystem::status(prefix, prefixError).type() == std::filesystem::file_type::not_found) return fail(NotFoundError_nid_no_patch(verbatim));
 +            if (prefixError) break;
 +        }
 +    }
 +#endif
      if (statusError) return fail(FilesystemError(statusError));
+     if (trailingSlash && !std::filesystem::is_directory(status)) return fail(GuestEnotdir);
  #ifdef _WIN32
-     const bool executable = std::filesystem::is_regular_file(status);

@@ -1,5 +1,5 @@
 diff --git a/core/relinker/elfpatcher/include/elfpatcher/macos/MacOsImage.hpp b/core/relinker/elfpatcher/include/elfpatcher/macos/MacOsImage.hpp
-index bb59a75..ac3061f 100644
+index e880c7d..43aae36 100644
 --- a/core/relinker/elfpatcher/include/elfpatcher/macos/MacOsImage.hpp
 +++ b/core/relinker/elfpatcher/include/elfpatcher/macos/MacOsImage.hpp
 @@ -50,6 +50,12 @@ struct MacOsTraceImport {
@@ -15,7 +15,7 @@ index bb59a75..ac3061f 100644
  struct MacOsImageInput {
      bool Executable = true;
      bool FunctionSymbolRoots = false;
-@@ -73,6 +79,7 @@ struct MacOsImageInput {
+@@ -74,6 +80,7 @@ struct MacOsImageInput {
      const std::vector<Codegen::TrampolineSite>* Trampolines = nullptr;
      bool TraceImports = false;
      std::vector<MacOsTraceImport> Traced;
@@ -24,13 +24,13 @@ index bb59a75..ac3061f 100644
  };
  
 diff --git a/core/relinker/elfpatcher/src/macos/MacOsGuestModuleWriter.cpp b/core/relinker/elfpatcher/src/macos/MacOsGuestModuleWriter.cpp
-index a43274c..70783f7 100644
+index a08c166..8f9810d 100644
 --- a/core/relinker/elfpatcher/src/macos/MacOsGuestModuleWriter.cpp
 +++ b/core/relinker/elfpatcher/src/macos/MacOsGuestModuleWriter.cpp
-@@ -77,7 +77,10 @@ std::vector<std::uint8_t> GuestModuleWriter::WriteMacOs(const Relinker::GuestIma
+@@ -79,7 +79,10 @@ std::vector<std::uint8_t> GuestModuleWriter::WriteMacOs(const Relinker::GuestIma
                  } else {
                      image.WritePointer(target, 0);
-                     const auto name = guest.UsePlatformTlsResolver && symbol.Name == "vNe1w4diLCs" ? std::string("Aps5GuestTlsGetAddr_nid_no_patch") : DynamicName(guest, symbolIndex);
+                     const auto name = guest.PlatformTlsResolverImports.contains(symbolIndex) ? std::string("Aps5GuestTlsGetAddr_nid_no_patch") : DynamicName(guest, symbolIndex);
 -                    input.Binds.push_back({"_" + name, rva, static_cast<std::int64_t>(addend), (symbol.Info >> 4) == 2, importOrdinal(symbolIndex)});
 +                    const bool weak = (symbol.Info >> 4) == 2;
 +                    const bool fallback = !weak && (type == 7 || (type == 6 && (symbol.Info & 15) == 2)) && addend == 0 && !name.empty();
@@ -39,8 +39,8 @@ index a43274c..70783f7 100644
                  }
              } else throw Domain::RelinkerException("Unsupported macOS guest relocation " + std::to_string(type), target);
          }
-@@ -97,7 +100,10 @@ std::vector<std::uint8_t> GuestModuleWriter::WriteMacOs(const Relinker::GuestIma
-         input.Exports.push_back({name, image.GetRva(symbol.Value, guest.FunctionSymbolRoots && (symbol.Info & 15) == 2 ? 1 : std::max<std::uint64_t>(symbol.Size, 1)), flags});
+@@ -106,7 +109,10 @@ std::vector<std::uint8_t> GuestModuleWriter::WriteMacOs(const Relinker::GuestIma
+         else input.Exports.push_back({"_" + alias, image.GetRva(symbol.Value, guest.FunctionSymbolRoots && (symbol.Info & 15) == 2 ? 1 : std::max<std::uint64_t>(symbol.Size, 1)), flags});
      }
  
 -    for (const auto& dependency : dependencies) input.Dylibs.push_back(MachODependency(dependency, "@loader_path"));
@@ -52,10 +52,10 @@ index a43274c..70783f7 100644
          input.Dylibs.push_back("@rpath/libkernel.prx");
      input.RunPaths = MachORunPaths(runPath, "@loader_path");
 diff --git a/core/relinker/elfpatcher/src/macos/MacOsImage.cpp b/core/relinker/elfpatcher/src/macos/MacOsImage.cpp
-index 56512fc..d453ac0 100644
+index 883085b..a2e094b 100644
 --- a/core/relinker/elfpatcher/src/macos/MacOsImage.cpp
 +++ b/core/relinker/elfpatcher/src/macos/MacOsImage.cpp
-@@ -195,6 +195,57 @@ void PadTo(std::vector<std::uint8_t>& out, const std::size_t alignment) {
+@@ -202,6 +202,57 @@ void PadTo(std::vector<std::uint8_t>& out, const std::size_t alignment) {
      while (out.size() % alignment != 0) out.push_back(0);
  }
  
@@ -113,7 +113,7 @@ index 56512fc..d453ac0 100644
  void FitDyldSegmentLimit(std::vector<Windows::PeSection>& sections, const std::size_t limit) {
      while (sections.size() > limit) {
          auto best = sections.end();
-@@ -210,7 +261,10 @@ void FitDyldSegmentLimit(std::vector<Windows::PeSection>& sections, const std::s
+@@ -217,7 +268,10 @@ void FitDyldSegmentLimit(std::vector<Windows::PeSection>& sections, const std::s
                  bestGap = gap;
              }
          }
@@ -125,7 +125,7 @@ index 56512fc..d453ac0 100644
          const auto next = std::next(best);
          const auto memorySize = next->Rva + next->MemorySize() - best->Rva;
          if (!next->Data.empty()) {
-@@ -569,6 +623,12 @@ std::vector<std::uint8_t> WriteMacOsImage(MacOsImageInput& input) {
+@@ -722,6 +776,12 @@ std::vector<std::uint8_t> WriteMacOsImage(MacOsImageInput& input) {
          input.Binds.push_back({"___aps5_get_pending_module_args_nid_no_patch", metaRva + static_cast<std::uint32_t>(moduleArgsSlot), 0, false, libraryOrdinal("@rpath/libkernel.prx")});
          input.Binds.push_back({"___aps5_set_module_init_result_nid_no_patch", metaRva + static_cast<std::uint32_t>(moduleResultSlot), 0, false, libraryOrdinal("@rpath/libkernel.prx")});
      }
@@ -138,7 +138,7 @@ index 56512fc..d453ac0 100644
      const auto lifecycle = AlignUp(metaEnd, 8);
      metaEnd = lifecycle + 24;
      meta.resize(metaEnd, 0);
-@@ -695,11 +755,45 @@ std::vector<std::uint8_t> WriteMacOsImage(MacOsImageInput& input) {
+@@ -860,11 +920,45 @@ std::vector<std::uint8_t> WriteMacOsImage(MacOsImageInput& input) {
          input.Binds.push_back({"___cxa_atexit", metaRva + static_cast<std::uint32_t>(MetaCxaAtexitSlot), 0, false, 1});
      }
  
@@ -186,10 +186,10 @@ index 56512fc..d453ac0 100644
              code.Rip({0x48, 0x8d, 0x3d}, descriptor);
              code.Rip({0xff, 0x15}, metaRva + static_cast<std::uint32_t>(MetaRegisterSlot));
 diff --git a/core/relinker/elfpatcher/src/macos/MacOsMachOPatcher.cpp b/core/relinker/elfpatcher/src/macos/MacOsMachOPatcher.cpp
-index 6b586d1..017961f 100644
+index 3878d44..e211b80 100644
 --- a/core/relinker/elfpatcher/src/macos/MacOsMachOPatcher.cpp
 +++ b/core/relinker/elfpatcher/src/macos/MacOsMachOPatcher.cpp
-@@ -3,6 +3,7 @@
+@@ -4,6 +4,7 @@
  #include <elfpatcher/general/ElfConstants.hpp>
  #include <elfpatcher/windows/WindowsLoadImage.hpp>
  #include <elfpatcher/windows/WindowsRelocationBuilder.hpp>
@@ -197,7 +197,7 @@ index 6b586d1..017961f 100644
  #include <io/BufferUtils.hpp>
  #include <algorithm>
  #include <set>
-@@ -40,6 +41,7 @@ std::vector<std::string> ReadNeededLibraries(const Domain::SysVDynamicSection& d
+@@ -41,6 +42,7 @@ std::vector<std::string> ReadNeededLibraries(const Domain::SysVDynamicSection& d
          if (nameOffset >= dynamicSection.DynStrData.size()) throw Domain::RelinkerException("DT_NEEDED string offset is out of bounds", nameOffset);
          auto name = Windows::ReadString(dynamicSection.DynStrData, static_cast<std::size_t>(nameOffset));
          if (name.empty()) throw Domain::RelinkerException("Invalid DT_NEEDED library: " + name);
@@ -205,31 +205,22 @@ index 6b586d1..017961f 100644
          if (unique.insert(name).second) result.push_back(std::move(name));
      }
      return result;
-@@ -48,7 +50,7 @@ std::vector<std::string> ReadNeededLibraries(const Domain::SysVDynamicSection& d
- std::string MachODependency(const std::string& name, const std::string& origin) {
-     if (name.starts_with("$ORIGIN")) return MachOLoadPath(name, origin);
-     if (name.find('/') != std::string::npos) throw Domain::RelinkerException("Unsupported dependency path: " + name);
--    return "@rpath/" + name;
-+    return "@rpath/" + Domain::NeededLibraryName(name);
- }
- 
- MacOsMachOPatcher::MacOsMachOPatcher(const std::optional<std::uint64_t> fixedBase, std::function<void(std::string_view)> message, const bool traceImports, const bool functionSymbolRoots) : fixedBase(fixedBase), message(std::move(message)), traceImports(traceImports), functionSymbolRoots(functionSymbolRoots) {
-@@ -100,7 +102,9 @@ std::vector<std::uint8_t> MacOsMachOPatcher::Patch(std::vector<std::uint8_t> sou
-     }
-     input.Rebases = relocations.BaseRelocations;
+@@ -99,7 +101,9 @@ std::vector<std::uint8_t> MacOsMachOPatcher::Patch(std::vector<std::uint8_t> sou
+     input.TlsModuleSlots = relocations.TlsModuleRelocations;
      for (const auto& import : relocations.Imports) {
--        input.Binds.push_back({"_" + import.Name, import.TargetRva, static_cast<std::int64_t>(import.Addend), import.Weak});
-+        const bool fallback = import.Function && !import.Weak && import.Addend == 0 && !import.Name.empty();
-+        input.Binds.push_back({"_" + import.Name, import.TargetRva, static_cast<std::int64_t>(import.Addend), import.Weak || fallback});
-+        if (fallback) input.Fallbacks.push_back({import.TargetRva, import.Name, import.Library});
-         if (traceImports && import.Function && !import.Weak && import.Addend == 0 && !import.Name.empty())
+         const auto name = import.Name == "vNe1w4diLCs" ? std::string("Aps5GuestTlsGetAddr_nid_no_patch") : import.Name;
+-        input.Binds.push_back({"_" + name, import.TargetRva, static_cast<std::int64_t>(import.Addend), import.Weak});
++        const bool fallback = import.Function && !import.Weak && import.Addend == 0 && !name.empty();
++        input.Binds.push_back({"_" + name, import.TargetRva, static_cast<std::int64_t>(import.Addend), import.Weak || fallback});
++        if (fallback) input.Fallbacks.push_back({import.TargetRva, name, import.Library});
+         if (traceImports && import.Function && import.Addend == 0 && !import.Name.empty())
              input.Traced.push_back({import.TargetRva, import.Name, import.Library});
      }
 diff --git a/core/relinker/relinker/src/guest/GuestModuleBuilder.cpp b/core/relinker/relinker/src/guest/GuestModuleBuilder.cpp
-index ddaa22f..ec33a36 100644
+index 8a858ad..a4df898 100644
 --- a/core/relinker/relinker/src/guest/GuestModuleBuilder.cpp
 +++ b/core/relinker/relinker/src/guest/GuestModuleBuilder.cpp
-@@ -415,7 +415,7 @@ std::vector<GuestArtifact> GuestModuleBuilder::Build(const std::filesystem::path
+@@ -580,7 +580,7 @@ std::vector<GuestArtifact> GuestModuleBuilder::Build(const std::filesystem::path
      std::vector<std::string> hostLibraries;
      std::vector<std::vector<std::string>> moduleHostLibraries(images.size());
      std::set<std::string> uniqueHosts;
@@ -237,4 +228,4 @@ index ddaa22f..ec33a36 100644
 +    const auto hostLibrary = [&](const std::string& name) { return windows ? name : Domain::NeededLibraryName(name); };
      std::vector<std::filesystem::path> runDirectories;
      bool runDirectoriesExist = !windows && !macos;
-     for (std::size_t begin = 0; runDirectoriesExist && begin <= runPath.size();) {
+     for (std::size_t begin = 0; !windows && !macos && begin <= runPath.size();) {

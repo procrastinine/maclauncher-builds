@@ -18,7 +18,7 @@ export async function applyWorkSubmissionOverlay(root) {
     const graphics = 'core/libs/prx/libSceAgcDriver/Graphics/';
     const driver = 'core/libs/prx/libSceAgcDriver/Execution/src/Driver/';
     await edit(graphics + 'include/Context.hpp', source => {
-        source = replace(source, '#include <optional>', '#include <optional>\n#include <set>');
+        source = replace(source, '#include <optional>\n#include <shared_mutex>', '#include <optional>\n#include <set>\n#include <shared_mutex>');
         return replace(source, 'inline void Require(bool condition, const std::string& reason) {', `#ifdef __APPLE__
 struct UnrenderableDraw : std::runtime_error {
     using std::runtime_error::runtime_error;
@@ -48,7 +48,7 @@ struct SpirvTarget {`);
         for (const [condition, reason] of [
             ['descriptor.Type() == 0u', 'buffer descriptor uses an unsupported type'],
             ['byteSize <= context.limits.maxStorageBufferRange', 'shader buffer exceeds descriptor range limit'],
-            ['target == nullptr || !overlap(address, size, target->MemoryAddress(), target->bytes)', 'shader buffer aliases the render target'],
+            ['target == nullptr || !overlap(address, declaredSize, target->MemoryAddress(), target->bytes)', 'shader buffer aliases the render target'],
         ]) {
             const before = '    Require(' + condition + ', "' + reason + '");';
             source = replace(source, before, apple(before, '    if (!(' + condition + ')) throw UnrenderableDraw("AGC graphics: ' + reason + '");'));
@@ -56,17 +56,13 @@ struct SpirvTarget {`);
         return source;
     });
     await edit(graphics + 'src/GuestSamplerResource.cpp', source => {
-        const signature = 'GuestSamplerResource DecodeSamplerResource(std::span<const std::uint32_t> words, bool unnormalizedProven, bool forceDegammaPaired, bool integerBorder) {';
-        source = replace(source, signature, signature + '\n#ifdef __APPLE__\n    try {\n#endif');
-        return replace(source, '    return result;\n}\n\nbool HoldsLodAtZero', `    return result;
-#ifdef __APPLE__
-    } catch (const std::runtime_error& error) {
-        throw UnrenderableDraw(error.what());
-    }
-#endif
-}
-
-bool HoldsLodAtZero`);
+        // The decoder's wrapper appends the S# words to every failure; on macOS the failure refuses only the affected work.
+        const signature = 'GuestSamplerResource DecodeSamplerResource(std::span<const std::uint32_t> words, bool unnormalizedProven, bool forceDegammaPaired, bool integerBorder, const BorderColor* tableColor) {\n    try {';
+        source = replace(source, signature, signature);
+        const size = '        if (words.size() != 4) throw;';
+        source = replace(source, size, apple(size, '        if (words.size() != 4) throw UnrenderableDraw(error.what());'));
+        const rethrow = '        throw std::runtime_error(error.what() + std::string(suffix));';
+        return replace(source, rethrow, apple(rethrow, '        throw UnrenderableDraw(error.what() + std::string(suffix));'));
     });
     await edit(graphics + 'src/Sampler.cpp', source => {
         const first = source.indexOf('    void Sampler::Validate(');
@@ -83,8 +79,9 @@ bool HoldsLodAtZero`);
 #endif
 `);
         validation = validation.replaceAll('        Require(', '        refuse(').replaceAll('            Require(', '            refuse(');
-        const bias = '        refuse(ShaderAppliesLodBias(descriptor) || (descriptor.lodBias >= -context.limits.maxSamplerLodBias && descriptor.lodBias <= context.limits.maxSamplerLodBias), "guest sampler descriptor requests a LOD bias beyond the device limit");';
-        validation = replace(validation, bias, '#ifndef __APPLE__\n' + bias + '\n#endif');
+        // macOS clamps the bias to the device limit when the sampler is created; a NaN bias is still refused.
+        const bias = '        refuse(!std::isnan(descriptor.lodBias) && (ShaderAppliesLodBias(descriptor) || (descriptor.lodBias >= -context.limits.maxSamplerLodBias && descriptor.lodBias <= context.limits.maxSamplerLodBias)), "guest sampler descriptor requests a LOD bias beyond the device limit");';
+        validation = replace(validation, bias, '#ifndef __APPLE__\n' + bias + '\n#else\n        refuse(!std::isnan(descriptor.lodBias), "guest sampler descriptor requests a LOD bias beyond the device limit");\n#endif');
         source = source.slice(0, first) + validation + source.slice(last);
         const before = '        info.mipLodBias = ShaderAppliesLodBias(descriptor) ? 0.0f : descriptor.lodBias;';
         return replace(source, before, apple(before, '        info.mipLodBias = ShaderAppliesLodBias(descriptor) ? 0.0f : std::clamp(descriptor.lodBias, -context.limits.maxSamplerLodBias, context.limits.maxSamplerLodBias);'));
@@ -108,7 +105,9 @@ bool HoldsLodAtZero`);
         const before = '    static const bool skip = std::getenv("APS5_SKIP_REFUSED_DRAWS") != nullptr;\n    return skip;';
         source = replace(source, before, apple(before, '    return true;'));
         const log = '    std::fprintf(stderr, "[gpu] APS5_SKIP_REFUSED_DRAWS: skipping the draws that use shader 0x%llx: %.*s\\n", static_cast<unsigned long long>(refused.address), static_cast<int>(line.size()), line.data());';
-        return replace(source, log, apple(log, log.replace('APS5_SKIP_REFUSED_DRAWS: ', '')));
+        source = replace(source, log, apple(log, log.replace('APS5_SKIP_REFUSED_DRAWS: ', '')));
+        const rejected = '    std::fprintf(stderr, "[gpu] APS5_SKIP_REFUSED_DRAWS: skipping the draws rejected with: %.*s\\n", static_cast<int>(line.size()), line.data());';
+        return replace(source, rejected, apple(rejected, rejected.replace('APS5_SKIP_REFUSED_DRAWS: ', '')));
     });
     await edit(driver + 'Packets/PacketExecution.cpp', source => {
         const dispatch = '            if (opcode == 0x15) timed(&WorkerProfile::dispatchMs, [&] { dispatch(queue, packet, submission); });\n            else timed(&WorkerProfile::dispatchMs, [&] { dispatchIndirect(queue, packet, submission); });';
@@ -120,8 +119,8 @@ bool HoldsLodAtZero`);
                 Graphics::ReportSkippedWork("dispatch", error.what());
             }
 #endif`);
-        const rejected = '                        throw std::runtime_error(rejected);';
-        source = replace(source, rejected, apple(rejected, '                        throw Graphics::UnrenderableDraw(rejected);'));
+        // A prechecked rejection is reported and skipped by the upstream SkipRefusedDraws path, which is always on for macOS.
+        replace(source, '                        if (!SkipRefusedDraws()) throw std::runtime_error(rejected);\n                        ReportRejectedDraw(rejected);', '');
         const catchRefused = '                } catch (const RefusedDraw& refused) {';
         return replace(source, catchRefused, `#ifdef __APPLE__
                 } catch (const Graphics::UnrenderableDraw& error) {
@@ -136,8 +135,10 @@ bool HoldsLodAtZero`);
 ` + catchRefused);
     });
     await edit(driver + 'Dispatch/Dispatch.cpp', source => {
+        // Both compute compile failure sites (split table calls and the shader recompile) keep an unsupported binding typed.
         const before = '            throw std::runtime_error(where + reason);';
-        source = replace(source, before, `#ifdef __APPLE__
+        if (source.split(before).length !== 3) throw Error('AnyPS5 work submission boundary changed: ' + before);
+        source = source.replaceAll(before, `#ifdef __APPLE__
             if (dynamic_cast<const ShaderRecompiler::UnsupportedResourceBinding*>(&error)) throw ShaderRecompiler::UnsupportedResourceBinding(where + reason);
 #endif
 ` + before);

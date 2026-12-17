@@ -30,13 +30,12 @@ PFN_vkVoidFunction VKAPI_CALL mockProc(VkDevice, const char* name) {`);
     '        {"vkCmdBindPipeline", reinterpret_cast<PFN_vkVoidFunction>(mockCmdBindPipeline)},\n        {"vkCmdSetBlendConstants", reinterpret_cast<PFN_vkVoidFunction>(mockSetBlendConstants)},');
   source = replace(source, '        {"vkCmdSetScissor", reinterpret_cast<PFN_vkVoidFunction>(sampleLocationSetScissor)}',
     '        {"vkCmdSetScissor", reinterpret_cast<PFN_vkVoidFunction>(sampleLocationSetScissor)},\n        {"vkCmdSetBlendConstants", reinterpret_cast<PFN_vkVoidFunction>(mockSetBlendConstants)}');
-  source = replace(source, '            pipeline.Begin(makeHandle<VkCommandBuffer>(), *framebuffer, {64, 64}, state);',
-    `            const auto commands = makeHandle<VkCommandBuffer>();
-            state.blendConstants = {0.125f, 0.25f, 0.5f, 0.75f};
-            pipeline.Begin(commands, *framebuffer, {64, 64}, state);
+  source = replace(source, '            pipeline.Begin(recording, *framebuffer, {64, 64}, state);',
+    `            state.blendConstants = {0.125f, 0.25f, 0.5f, 0.75f};
+            pipeline.Begin(recording, *framebuffer, {64, 64}, state);
             Require(!capturedBlendConstants.empty() && capturedBlendConstants.back() == state.blendConstants, "begin did not set the current blend constants");
             state.blendConstants = {0.75f, 0.5f, 0.25f, 0.125f};
-            pipeline.Continue(commands, state);
+            pipeline.Continue(recording, state);
             Require(capturedBlendConstants.back() == state.blendConstants, "continuation retained another draw's blend constants");`);
   source = replace(source, '    Require(again == first && mock.pipelineCreateCount == created, "creating the buffer pool dropped a cached pipeline of the live device");',
     `    Require(again == first && mock.pipelineCreateCount == created, "creating the buffer pool dropped a cached pipeline of the live device");

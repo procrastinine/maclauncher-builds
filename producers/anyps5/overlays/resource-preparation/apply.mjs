@@ -19,16 +19,16 @@ std::uint64_t TextureCacheBudget(const VkPhysicalDeviceMemoryProperties& memory)
 #ifdef __APPLE__
     if (sharesSystemMemory(memory)) return std::max<std::uint64_t>(1024ull << 20u, memory.memoryHeaps[0].size / 8u);
 #endif`);
- source=replace(source,'    return std::max<std::uint64_t>(2048ull << 20u, budget > reserved ? budget - reserved : 0u);',`    const auto sampled = std::max<std::uint64_t>(2048ull << 20u, budget > reserved ? budget - reserved : 0u);
+ source=replace(source,'    return std::max<std::uint64_t>(SampledBudgetFloor, budget > reserved ? budget - reserved : 0u);',`    const auto sampled = std::max<std::uint64_t>(SampledBudgetFloor, budget > reserved ? budget - reserved : 0u);
 #ifdef __APPLE__
     if (sharesSystemMemory(memory)) return std::min(sampled, TextureCacheBudget(memory));
 #endif
     return sampled;`);
- source=replace(source,'    return std::max<std::uint64_t>(512ull << 20u, std::min<std::uint64_t>(memory.memoryHeaps[*heap].size / 2u, reported->heapBudget[*heap] / 2u));',`    const auto ceiling = std::max<std::uint64_t>(512ull << 20u, std::min<std::uint64_t>(memory.memoryHeaps[*heap].size / 2u, reported->heapBudget[*heap] / 2u));
+ // The storage-image ceiling is the budget snapshot's ceiling; its selected budget is limited by it.
+ source=replace(source,'    snapshot.ceiling = std::max<std::uint64_t>(512ull << 20u, std::min<std::uint64_t>(memory.memoryHeaps[*heap].size / 2u, heapBudget / 2u));',`    snapshot.ceiling = std::max<std::uint64_t>(512ull << 20u, std::min<std::uint64_t>(memory.memoryHeaps[*heap].size / 2u, heapBudget / 2u));
 #ifdef __APPLE__
-    if (sharesSystemMemory(memory)) return std::min(ceiling, TextureCacheBudget(memory));
-#endif
-    return ceiling;`);
+    if (sharesSystemMemory(memory)) snapshot.ceiling = std::min(snapshot.ceiling, TextureCacheBudget(memory));
+#endif`);
  await fs.writeFile(file,source);
 }
 

@@ -1,4 +1,4 @@
-    if (segment.FileOffset + segment.FileSize != binary.size() || oldOffset < segment.FileOffset)
+    if (segment.FileOffset > binary.size() || segment.FileSize != binary.size() - segment.FileOffset || oldOffset < segment.FileOffset)
         throw std::runtime_error("linkedit data must belong to the final __LINKEDIT segment");
     const std::uint64_t boundary = std::uint64_t{oldOffset} + oldSize;
     const std::uint64_t growth = (trie.size() - oldSize + 7u) & ~std::uint64_t{7};

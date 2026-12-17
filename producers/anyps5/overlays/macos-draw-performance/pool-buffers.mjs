@@ -32,10 +32,10 @@ export async function applyPooledBuffersOverlay(root) {
             const auto wanted = classSized && capacity <= allocationBytes ? capacity : size;`);
     source = replace(source, '                buffer = BindExactBuffer(context, size, this->usage, memory, offset, allocationBytes);',
       '                buffer = BindExactBuffer(context, wanted, this->usage, memory, offset, allocationBytes);\n                bufferBytes = wanted;');
-    source = replace(source, '    try {\n        VkBufferCreateInfo info{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};\n        info.size = size;\n        info.usage = this->usage;\n        info.sharingMode = VK_SHARING_MODE_EXCLUSIVE;\n        Check(context.Function<PFN_vkCreateBuffer>("vkCreateBuffer")(context.device, &info, nullptr, &buffer), "vkCreateBuffer");',
-      '    try {\n        VkBufferCreateInfo info{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};\n        bufferBytes = classSized ? capacity : size;\n        info.size = bufferBytes;\n        info.usage = this->usage;\n        info.sharingMode = VK_SHARING_MODE_EXCLUSIVE;\n        Check(context.Function<PFN_vkCreateBuffer>("vkCreateBuffer")(context.device, &info, nullptr, &buffer), "vkCreateBuffer");');
-    return replace(source, '        cache->Put({buffer, memory, mapping, deviceAddress, allocationBytes, capacity, usage, properties, offset, slab, size});',
-      '        cache->Put({buffer, memory, mapping, deviceAddress, allocationBytes, capacity, usage, properties, offset, slab, bufferBytes});');
+    source = replace(source, '    try {\n        VkBufferCreateInfo info{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};\n        info.size = size;\n        info.usage = this->usage;\n        info.sharingMode = VK_SHARING_MODE_EXCLUSIVE;\n        Check(context.Resolved(&DeviceFunctions::createBuffer, "vkCreateBuffer")(context.device, &info, nullptr, &buffer), "vkCreateBuffer");',
+      '    try {\n        VkBufferCreateInfo info{VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO};\n        bufferBytes = classSized ? capacity : size;\n        info.size = bufferBytes;\n        info.usage = this->usage;\n        info.sharingMode = VK_SHARING_MODE_EXCLUSIVE;\n        Check(context.Resolved(&DeviceFunctions::createBuffer, "vkCreateBuffer")(context.device, &info, nullptr, &buffer), "vkCreateBuffer");');
+    return replace(source, '        cache->Put({buffer, memory, mapping, deviceAddress, allocationBytes, capacity, usage, properties, offset, slab, size, memoryType});',
+      '        cache->Put({buffer, memory, mapping, deviceAddress, allocationBytes, capacity, usage, properties, offset, slab, bufferBytes, memoryType});');
   });
   await edit('Graphics/src/ShaderResources.cpp', source => {
     source = replace(source, 'std::make_unique<Buffer>(context, size, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT);',
