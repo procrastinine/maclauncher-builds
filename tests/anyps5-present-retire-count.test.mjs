@@ -44,8 +44,8 @@ test('batches whose stamps were not ready at their finish are timed at the prese
  await applyCompletionWakeOverlay(root);
  await applyPresentRetireCountOverlay(root);
  const recorder=fs.readFileSync(path.join(root,files.recorder),'utf8');
- assert.match(body(recorder,'void Recorder::readGpuTiming(Batch& batch) {'),/if \(result == VK_NOT_READY && !GpuTimingEnabled\(\) && batch\.batchTiming == 0\) batch\.stampsLate = true;/);
- const finish=body(recorder,'void Recorder::finish(std::unique_ptr<Batch> batch, bool wait, int source, bool releaseNow) {');
+ assert.match(body(recorder,'void Recorder::readGpuTiming(Batch& batch) {'),/if \(result == VK_NOT_READY && !GpuTimingEnabled\(\) && batch\.batchTiming == 0 && first == 0\) batch\.stampsLate = true;/);
+ const finish=body(recorder,'void Recorder::finish(std::unique_ptr<Batch> batch, bool wait, int source, bool releaseNow, bool publishActions) {');
  assert.ok(finish.indexOf('readGpuTiming(*batch);')<finish.indexOf('entry.lateStamps = batch->stampsLate ? std::exchange(batch->queries, VK_NULL_HANDLE) : VK_NULL_HANDLE;'));
  const completed=body(recorder,'std::vector<Recorder::Completed> Recorder::CompletedBatches(');
  assert.ok(completed.indexOf('std::lock_guard lock(completedMutex);')<completed.indexOf('resolveLateStamps(entry);'),'late stamps are read under the ring mutex');

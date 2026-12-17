@@ -36,7 +36,7 @@ test('the overlay records pending allocation ownership and drops before unsaved-
  const pending=body(source,'void StorageTexture::markLayersPending(std::uint32_t first, std::uint32_t count) {');
  assert.match(pending,/if \(!layerPending\[layer\]\) pendingBacking\[layer\] = UnitBacking/);
  assert.ok(pending.indexOf('pendingBacking[layer] = UnitBacking')<pending.indexOf('layerPending.SetRange(first, count, true);'));
- const writeBack=body(source,'void StorageTexture::writeBackLayers(const std::vector<bool>& layers) {');
+ const writeBack=body(source,'void StorageTexture::storeLayers(const std::vector<bool>& layers) {');
  const dropped=writeBack.indexOf('memory re-registered under another allocation');
  const failures=[...writeBack.matchAll(/Require\(!unsavedOutsideWatch, unsavedCause\);/g)].map(match=>match.index);
  assert.equal(failures.length,2);
@@ -46,7 +46,7 @@ test('the overlay records pending allocation ownership and drops before unsaved-
 test('unrecognized write-back and allocation lifecycle anchors are refused',{skip},async t=>{
  for(const [file,anchor,changed] of [
   [files[1],'    if (lastStored <= firstStored) return;\n','    if (lastStored <= firstStored) { return; }\n'],
-  [files[3],'range.releasable, gpuMapped, backing}','range.releasable, gpuMapped, backing + 0}'],
+  [files[3],'range.mappingSerial}','range.mappingSerial + 0}'],
  ]){
   const root=projection(t,(source,current)=>current===file?source.replace(anchor,changed):source);
   await assert.rejects(applyStorageRemapOverlay(root),/storage image write-back source changed/);
@@ -59,7 +59,7 @@ test('real registry transitions preserve same-allocation results and drop only r
  const source=fs.readFileSync(path.join(root,files[1]),'utf8');
  const helper=source.slice(source.indexOf('using AllocationSpans ='),source.indexOf('\n}\n\nvoid StorageTexture::markLayersPending'));
  const pending=source.slice(source.indexOf('        {\n            const auto lease = GuestAllocations::GuestAllocationsAcquireAll_nid_postfix();'),source.indexOf('        layerPending.SetRange(first, count, true);'));
- const writeBack=body(source,'void StorageTexture::writeBackLayers(const std::vector<bool>& layers) {');
+ const writeBack=body(source,'void StorageTexture::storeLayers(const std::vector<bool>& layers) {');
  const drop=writeBack.slice(writeBack.indexOf('    {\n        static const bool unregisteredDrop'),writeBack.indexOf('    struct ReleaseReadTrap {'));
  const program=path.join(root,'allocation-lifecycle.cpp'),executable=path.join(root,'allocation-lifecycle');
  fs.writeFileSync(program,`#include "prx/libc/include/GuestAllocations.hpp"
