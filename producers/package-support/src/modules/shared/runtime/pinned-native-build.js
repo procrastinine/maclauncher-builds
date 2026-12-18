@@ -116,9 +116,12 @@ function stagePinnedFiles(sourceDir, files, destination) {
 }
 
 // A build lists its declared Homebrew formula prefixes in CMAKE_PREFIX_PATH.
+// The declared formulae (the CMAKE_PREFIX_PATH prefixes), then the directory that links the declared wheel and archive
+// commands (MACLAUNCHER_DECLARED_TOOLS, from tools/runtime-build-environment.mjs).
 function declaredToolDirectories(env = process.env) {
-  return String(env.CMAKE_PREFIX_PATH || "").split(path.delimiter).filter(Boolean)
-    .flatMap(prefix => [path.join(prefix, "bin"), path.join(prefix, "sbin")]).filter(directory => fs.existsSync(directory));
+  return [...String(env.CMAKE_PREFIX_PATH || "").split(path.delimiter).filter(Boolean)
+    .flatMap(prefix => [path.join(prefix, "bin"), path.join(prefix, "sbin")]), env.MACLAUNCHER_DECLARED_TOOLS]
+    .filter(directory => directory && path.isAbsolute(directory) && fs.existsSync(directory));
 }
 
 // Declared formulae come before PATH, where the Xcode compiler directory also carries older flex and bison.

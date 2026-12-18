@@ -74,6 +74,9 @@ export function runtimeBuildEnvironment(build,{environment=process.env,platform=
   env.CMAKE_PREFIX_PATH=prefixes.join(path.delimiter);
   // Package managers read the declared locks' caches, filled by build-runtime --prepare, with no network access.
   Object.assign(env,lockedEnvironment(build));
+  // Producers that rebuild PATH from the declared tools (declaredToolDirectories) add this directory: it links the
+  // declared wheel and archive commands, such as pkgconf on Intel, which no formula prefix holds.
+  env.MACLAUNCHER_DECLARED_TOOLS=aliases;
   return {env,formulae:[...names],dispose:()=>fs.rmSync(aliases,{recursive:true,force:true})};
  }catch(error){fs.rmSync(aliases,{recursive:true,force:true});throw error;}
 }
