@@ -505,10 +505,14 @@
       {
         "version": "0.3.15",
         "label": "MacLauncher graphics 0.3.15"
+      },
+      {
+        "version": "0.3.16",
+        "label": "MacLauncher graphics 0.3.16"
       }
     ],
     "build": {
-      "version": "0.3.15",
+      "version": "0.3.16",
       "command": "tools/build-graphics.mjs",
       "architectures": [
         "universal",
