@@ -6,6 +6,46 @@
     {
       "schemaVersion": 2,
       "id": "vkd3d-proton",
+      "version": "3.2-MCLv3",
+      "arch": "universal",
+      "launcherArchitectures": [
+        "arm64",
+        "x64"
+      ],
+      "minimumMacOS": "13.0",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "92bf8188eafc25e5bba538a6810306f9f25e7d9d843e1aa8b99d86f74098d3cc",
+      "sourceSha256": "7c4b8bcd23b94a276762e54fb7c147bb70a60b4aa20ef131b1959f4c05c83e49",
+      "updatePolicy": "manual",
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "c8d8332cc6e6eaff8345e34f6e5164e168a297ad"
+      },
+      "asset": {
+        "filename": "vkd3d-proton-3.2-MCLv3-universal.tar.gz",
+        "sha256": "015ccced8585f370f05e53c04ae2a392e6b995856ae6713e8b8e64b8b9536761",
+        "bytes": 4945408,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/vkd3d-proton%2Fv3.2-MCLv3%2Funiversal/vkd3d-proton-3.2-MCLv3-universal.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "c8d8332cc6e6eaff8345e34f6e5164e168a297ad",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50288045847",
+        "runAttempt": "1",
+        "definitionDigest": "bb37849f8c2b732adcfd6d946b743e122dfbd74d1b89ec3b1a6fd2d2b5fa4b9e"
+      },
+      "tag": "vkd3d-proton/v3.2-MCLv3/universal"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "vkd3d-proton",
       "version": "3.1-MCLv2",
       "arch": "universal",
       "launcherArchitectures": [
