@@ -10,7 +10,7 @@ Applications that the driver configuration marks as using the depth bounds test 
 
 The fragment shader key includes the input attachment color map, so pipelines that differ only in their dynamic rendering input attachment mapping no longer share a fragment shader. A geometry shader whose outputs total more than 124 scalars draws through the compute geometry path, because Metal mesh pipelines accept no more. Default-mode lines are drawn one sub-pixel step lower only in mesh pipelines; a vertex-pipeline line on a pixel row boundary keeps the row above it. HDR10 (PQ) and HLG swapchains present with extended dynamic range in 10-bit as well as float formats, and HLG swapchains take the system's HLG tone mapping.
 
-A typed buffer read or write whose format is known only at run time, as with descriptor-heap texel buffers, reads the texel's residency once, moves its bytes once per access unit and selects the format conversion by binary search. Shaders with many such accesses no longer grow to sizes on which Apple's Metal compiler runs out of memory.
+A typed buffer read or write whose format is known only at run time, as with descriptor-heap texel buffers, reads the texel's residency once, moves its bytes once per access unit and selects the format conversion by binary search. Shaders with many such accesses no longer grow to sizes on which Apple's Metal compiler runs out of memory. The default performance mode no longer reports descriptor heaps (`VK_EXT_descriptor_heap`), so vkd3d-proton 3.2 binds descriptors conventionally and its typed buffers need no run-time format conversion; conformance mode and `KK_EMULATION=performance,+descriptor_heap` report them.
 
 ## 27.0.0-devel-MCLv15
 
