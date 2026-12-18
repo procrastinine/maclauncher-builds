@@ -1,15 +1,19 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Per-signature thunk proof: x86-64 guest code (guest-abi.c) runs under FEXCore and calls four arm64 exports through
-// slots holding thunk stubs. The exports cover the signature classes a generic register shim gets wrong: a struct over
+// Per-signature thunk proof: x86-64 guest code (guest-abi.c) runs under FEXCore and calls arm64 exports through slots
+// holding thunk stubs. The first five cover the signature classes a generic register shim gets wrong: a struct over
 // 16 bytes returned through a hidden pointer in rdi with 10 integer arguments (5 on the guest stack), long double in and
 // out, 10 double arguments (2 on the guest stack), a 16-byte INTEGER+SSE struct return, and a guest function pointer
 // that the export calls back twice. Each result the guest stores must equal the result of calling the export directly
 // (with the callback computed on the host).
+// The sixth is AnyPS5 libc's snprintf as the start host binds it: its va_list counterpart vsnprintf through the
+// variadic thunk, with integer and string arguments in registers and on the guest stack and a double in xmm0. The text
+// must equal the host's snprintf of the same values. The generic shim has no variadic form, so both runs bind it so.
 //
 // Usage: anyps5-fex-abi <guest-abi.bin> <entry offset> <callback offset> thunks|generic
 //   thunks:  SysVThunk<Export> per export.
 //   generic: the generic shim (GenericBridge.S); expected to fail.
 #include "SysVThunk.h"
+#include "prx/libc/include/Api.hpp"
 
 #include <array>
 #include <cinttypes>
@@ -58,7 +62,7 @@ int HostCallback(int a, int b) {
 
 // The guest structures with their x86-64 layout (long double is 16 bytes, 16-byte aligned).
 struct GuestSlots {
-  std::uint64_t MakeBig, Scale, Weigh, Pair, Apply;
+  std::uint64_t MakeBig, Scale, Weigh, Pair, Apply, Format;
 };
 struct GuestInputs {
   long long i[10];
@@ -68,18 +72,26 @@ struct GuestInputs {
   long long tag;
   double value;
   std::uint64_t callback;
+  std::uint64_t format;
+  std::uint64_t word;
 };
 static_assert(offsetof(GuestInputs, x) == 160 && offsetof(GuestInputs, n) == 176 && offsetof(GuestInputs, tag) == 184 &&
-              offsetof(GuestInputs, value) == 192 && offsetof(GuestInputs, callback) == 200 && sizeof(GuestInputs) == 208);
+              offsetof(GuestInputs, value) == 192 && offsetof(GuestInputs, callback) == 200 && offsetof(GuestInputs, format) == 208 &&
+              offsetof(GuestInputs, word) == 216 && sizeof(GuestInputs) == 224);
 struct GuestResults {
   Big big;
   alignas(16) std::uint8_t scaled[16];
   double weighed;
   Pair pair;
   int applied;
+  char text[64];
+  int formatted;
 };
 static_assert(offsetof(GuestResults, scaled) == 32 && offsetof(GuestResults, weighed) == 48 && offsetof(GuestResults, pair) == 56 &&
-              offsetof(GuestResults, applied) == 72 && sizeof(GuestResults) == 80);
+              offsetof(GuestResults, applied) == 72 && offsetof(GuestResults, text) == 76 && offsetof(GuestResults, formatted) == 140 &&
+              sizeof(GuestResults) == 144);
+constexpr char AbiFormat[] = "%d %s %.2f %lld %lld %lld";
+constexpr char AbiWord[] = "guest";
 
 struct BridgeRegisters {
   std::uint64_t X[8];
@@ -114,10 +126,13 @@ SysV::After GenericThunk(FexGuest::CPUState& State) {
 }
 
 namespace {
-constexpr std::array<FexGuest::Thunk, 5> PerSignature {SysV::ThunkFor<&AbiMakeBig>(), SysV::ThunkFor<&AbiScale>(), SysV::ThunkFor<&AbiWeigh>(),
-                                                       SysV::ThunkFor<&AbiPair>(), SysV::ThunkFor<&AbiApply>()};
-constexpr std::array<FexGuest::Thunk, 5> Generic {GenericThunk<&AbiMakeBig>, GenericThunk<&AbiScale>, GenericThunk<&AbiWeigh>,
-                                                  GenericThunk<&AbiPair>, GenericThunk<&AbiApply>};
+constexpr std::array<FexGuest::Thunk, 6> PerSignature {SysV::ThunkFor<&AbiMakeBig>(), SysV::ThunkFor<&AbiScale>(), SysV::ThunkFor<&AbiWeigh>(),
+                                                       SysV::ThunkFor<&AbiPair>(), SysV::ThunkFor<&AbiApply>(),
+                                                       SysV::VariadicThunkFor<&::vsnprintf_nid_postfix>()};
+constexpr std::array<FexGuest::Thunk, 6> Generic {GenericThunk<&AbiMakeBig>, GenericThunk<&AbiScale>, GenericThunk<&AbiWeigh>,
+                                                  GenericThunk<&AbiPair>, GenericThunk<&AbiApply>,
+                                                  SysV::VariadicThunkFor<&::vsnprintf_nid_postfix>()};
+static_assert(PerSignature[5] != nullptr);
 
 std::vector<std::uint8_t> ReadFile(const char* Path) {
   std::vector<std::uint8_t> Data;
@@ -170,6 +185,8 @@ int main(int argc, char** argv) {
   Inputs->tag = 42;
   Inputs->value = 2.5;
   Inputs->callback = reinterpret_cast<std::uint64_t>(CodePage) + std::strtoull(argv[3], nullptr, 0);
+  Inputs->format = reinterpret_cast<std::uint64_t>(AbiFormat);
+  Inputs->word = reinterpret_cast<std::uint64_t>(AbiWord);
 
   FexGuest::CPUState Initial {};
   Initial.rip = reinterpret_cast<std::uint64_t>(CodePage) + std::strtoull(argv[2], nullptr, 0);
@@ -186,12 +203,15 @@ int main(int argc, char** argv) {
   const Pair WantPair = AbiPair(42, 2.5);
   const int WantApplied = AbiApply(HostCallback, 3, 4);
   const double GotScaled = SysV::X87ToDouble(Results->scaled);
+  char WantText[sizeof Results->text];
+  const int WantFormatted = std::snprintf(WantText, sizeof WantText, AbiFormat, 3, AbiWord, 2.5, 42LL, 1LL, 2LL);
 
   const bool BigOk = std::memcmp(&Results->big, &WantBig, sizeof(Big)) == 0;
   const bool ScaledOk = GotScaled == WantScaled;
   const bool WeighedOk = Results->weighed == WantWeighed;
   const bool PairOk = Results->pair.tag == WantPair.tag && Results->pair.value == WantPair.value;
   const bool AppliedOk = Results->applied == WantApplied;
+  const bool FormatOk = Results->formatted == WantFormatted && std::memcmp(Results->text, WantText, WantFormatted + 1) == 0;
   std::printf("%s thunks, %" PRIu64 " calls\n", PerSignatureThunks ? "per-signature" : "generic", ThunkCalls);
   std::printf("struct over 16 bytes, 10 integer arguments: got {%lld, %lld, %lld, %lld}, want {%lld, %lld, %lld, %lld} %s\n",
               Results->big.a, Results->big.b, Results->big.c, Results->big.d, WantBig.a, WantBig.b, WantBig.c, WantBig.d,
@@ -201,7 +221,9 @@ int main(int argc, char** argv) {
   std::printf("INTEGER+SSE struct return: got {%lld, %.17g}, want {%lld, %.17g} %s\n", Results->pair.tag, Results->pair.value, WantPair.tag,
               WantPair.value, PairOk ? "ok" : "WRONG");
   std::printf("guest callback called twice by the export: got %d, want %d %s\n", Results->applied, WantApplied, AppliedOk ? "ok" : "WRONG");
-  const bool Pass = ThunkCalls == 5 && BigOk && ScaledOk && WeighedOk && PairOk && AppliedOk;
+  std::printf("libc snprintf through vsnprintf, 2 variadic arguments on the guest stack: got \"%.*s\" (%d), want \"%s\" (%d) %s\n",
+              static_cast<int>(sizeof Results->text), Results->text, Results->formatted, WantText, WantFormatted, FormatOk ? "ok" : "WRONG");
+  const bool Pass = ThunkCalls == 6 && BigOk && ScaledOk && WeighedOk && PairOk && AppliedOk && FormatOk;
   std::printf("%s\n", Pass ? "PASS" : "FAIL");
   return Pass ? 0 : 1;
 }

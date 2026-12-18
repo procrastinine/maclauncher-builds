@@ -11,9 +11,13 @@ struct Slots {
   double (*weigh)(double, double, double, double, double, double, double, double, double, double);
   Pair (*pair)(long long, double);
   int (*apply)(int (*)(int, int), int, int);
+  int (*format)(char*, unsigned long, const char*, ...);
 };
-struct Inputs { long long i[10]; double d[10]; long double x; int n; long long tag; double value; int (*callback)(int, int); };
-struct Results { Big big; long double scaled; double weighed; Pair pair; int applied; };
+struct Inputs {
+  long long i[10]; double d[10]; long double x; int n; long long tag; double value; int (*callback)(int, int);
+  const char* format; const char* word;
+};
+struct Results { Big big; long double scaled; double weighed; Pair pair; int applied; char text[64]; int formatted; };
 
 // Called back by the host through the function pointer in Inputs.
 int guest_callback(int a, int b) {
@@ -26,6 +30,8 @@ void guest_abi(const struct Slots* s, const struct Inputs* in, struct Results* o
   out->weighed = s->weigh(in->d[0], in->d[1], in->d[2], in->d[3], in->d[4], in->d[5], in->d[6], in->d[7], in->d[8], in->d[9]);
   out->pair = s->pair(in->tag, in->value);
   out->applied = s->apply(in->callback, 3, 4);
+  // Three fixed arguments, then variadic ones: three integers in rcx, r8 and r9, a double in xmm0, two on the stack.
+  out->formatted = s->format(out->text, sizeof out->text, in->format, in->n, in->word, in->value, in->tag, in->i[0], in->i[1]);
 }
 
 // The exception check (AnyPS5FexException.cpp): long chains of dependent integer operations between backward branches,
