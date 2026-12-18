@@ -6,6 +6,54 @@
     {
       "schemaVersion": 2,
       "id": "winevulkan-scene",
+      "version": "12.0-rc1-MCLv4",
+      "arch": "arm64",
+      "launcherArchitectures": [
+        "arm64"
+      ],
+      "minimumMacOS": "15.0",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "68b6d8bfceefddf046111c68df6c331b09f62c95a02d8f3c5403d7c0399ce0ef",
+      "sourceSha256": "5bac2a6dea04aa822e6df698933142a5ae17003c696826d7be586758d1cea42f",
+      "updatePolicy": "manual",
+      "capabilities": {
+        "runtimeProfile": {
+          "id": "metalsharp-wine12.0-scene-v1",
+          "product": "MetalSharp Wine",
+          "wineVersion": "12.0"
+        },
+        "graphicsLibraryAPI": 1,
+        "openglLibraryAPI": 1
+      },
+      "asset": {
+        "filename": "winevulkan-scene-12.0-rc1-MCLv4-arm64.tar.gz",
+        "sha256": "6983f909479a7918ca26613224b24768526df2bf8f7c6f02948f011a555420ec",
+        "bytes": 577305,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/winevulkan-scene%2Fv12.0-rc1-MCLv4%2Farm64/winevulkan-scene-12.0-rc1-MCLv4-arm64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "5daa0a7bab7b98805f914574a7d93fc7ded77015",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50282397265",
+        "runAttempt": "1",
+        "definitionDigest": "d3fe939b3ff007038dfcdfbed1107fd63fe753ae47edf08345e84b20a0cd001f"
+      },
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "5daa0a7bab7b98805f914574a7d93fc7ded77015"
+      },
+      "tag": "winevulkan-scene/v12.0-rc1-MCLv4/arm64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "winevulkan-scene",
       "version": "11.20-MCLv3",
       "arch": "arm64",
       "launcherArchitectures": [

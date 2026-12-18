@@ -1,0 +1,124 @@
+{
+  "id": "winevulkan-scene",
+  "version": "12.0-rc1-MCLv4",
+  "arch": "arm64",
+  "launcherArchitectures": [
+    "arm64"
+  ],
+  "minimumMacOS": "15.0",
+  "sourceRelative": null,
+  "sourceSha256": "5bac2a6dea04aa822e6df698933142a5ae17003c696826d7be586758d1cea42f",
+  "directoryRelative": "winevulkan-scene/12.0-rc1-MCLv4/arm64",
+  "manifestRelative": "manifest.json",
+  "manifestSha256": "68b6d8bfceefddf046111c68df6c331b09f62c95a02d8f3c5403d7c0399ce0ef",
+  "files": [
+    {
+      "path": "aarch64-unix/maclauncher-opengl32.so",
+      "size": 34848,
+      "mode": 493,
+      "sha256": "fe4f11d3fd38ff678a44b4e7ff1e5233887eb40846246d07781533c23fb7e7c4",
+      "format": "mach-o",
+      "architectures": [
+        "arm64"
+      ]
+    },
+    {
+      "path": "aarch64-unix/winevulkan.so",
+      "size": 835664,
+      "mode": 493,
+      "sha256": "e4d468289bd15d23e4e8925e959fbc64d8997732e48b54807a25f057ab934c42",
+      "format": "mach-o",
+      "architectures": [
+        "arm64"
+      ]
+    },
+    {
+      "path": "aarch64-windows/maclauncher-opengl32.dll",
+      "size": 589824,
+      "mode": 493,
+      "sha256": "b56bc29bc68530d6266064fbd464dd2c574ddb5a6036f4ed9c892e8cf04b0c04",
+      "format": "pe",
+      "architectures": [
+        "arm64"
+      ]
+    },
+    {
+      "path": "aarch64-windows/winevulkan.dll",
+      "size": 1245184,
+      "mode": 493,
+      "sha256": "1803668f5bc9279aabe977178cd9d2d7ba24754bd4f1d0bbc22032e649b13a02",
+      "format": "pe",
+      "architectures": [
+        "arm64"
+      ]
+    },
+    {
+      "path": "i386-windows/maclauncher-opengl32.dll",
+      "size": 40960,
+      "mode": 493,
+      "sha256": "2ea570f99972a5f48d111ef2f24c3a66e5eba15040b12f0667fc726474b927d3",
+      "format": "pe",
+      "architectures": [
+        "x86"
+      ]
+    },
+    {
+      "path": "i386-windows/winevulkan.dll",
+      "size": 364544,
+      "mode": 493,
+      "sha256": "bf1147c82229fd8ed5ba936043040a96f98586c3be2b1af548df2c22e4b8c7b5",
+      "format": "pe",
+      "architectures": [
+        "x86"
+      ]
+    },
+    {
+      "path": "licenses/components.txt",
+      "size": 152,
+      "mode": 420,
+      "sha256": "e54cde9c329ef737992272aeec71f20dc2d83e4a3274724a52ff2fc35664d253"
+    },
+    {
+      "path": "licenses/Khronos-Vulkan-2.txt",
+      "size": 485,
+      "mode": 420,
+      "sha256": "7067771bb5f4df137e487409f1d9241619aa819ad47ad30f7ce75188d01ad9de"
+    },
+    {
+      "path": "licenses/Khronos-Vulkan.txt",
+      "size": 1084,
+      "mode": 420,
+      "sha256": "1ca3502222d967f3be5751c55f6b7ee735b5383909c3b501495f54b216dbf227"
+    },
+    {
+      "path": "licenses/Wine-2.txt",
+      "size": 824,
+      "mode": 420,
+      "sha256": "ae025f125a5d639f0f7abe5146efa1e3d7453cc10b744b2910806fa3f46626ef"
+    },
+    {
+      "path": "licenses/Wine-3.txt",
+      "size": 68547,
+      "mode": 420,
+      "sha256": "34daa7567c4b9baa61a01c9a2fd523c30568aeba7e3ad0db562634347d2254f7"
+    },
+    {
+      "path": "licenses/Wine-authors.txt",
+      "size": 31900,
+      "mode": 420,
+      "sha256": "dc7151f1dd278d277fa47d1fd5612febe107732fe6a45d933ab142ccb29f430a"
+    },
+    {
+      "path": "licenses/Wine.txt",
+      "size": 26434,
+      "mode": 420,
+      "sha256": "e237fa56668030e928551ddd60f05df5fe957f75eab874bbd017e085ed722e7c"
+    },
+    {
+      "path": "manifest.json",
+      "size": 7336,
+      "mode": 420,
+      "sha256": "68b6d8bfceefddf046111c68df6c331b09f62c95a02d8f3c5403d7c0399ce0ef"
+    }
+  ]
+}
