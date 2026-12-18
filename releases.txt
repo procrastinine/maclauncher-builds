@@ -74,3 +74,4 @@ winevulkan-scene=12.0-rc1-MCLv4
 dxmt=0.81-MCLv2
 vkd3d-proton=3.2-MCLv3
 anyps5-fex=MCLv16
+reshade=0.3.16
