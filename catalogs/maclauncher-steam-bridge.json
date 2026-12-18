@@ -6,6 +6,46 @@
     {
       "schemaVersion": 2,
       "id": "maclauncher-steam-bridge",
+      "version": "1.0.6",
+      "arch": "universal",
+      "launcherArchitectures": [
+        "arm64",
+        "x64"
+      ],
+      "minimumMacOS": "13.0",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "3576fb4df25eb92f8bc8213a8ff5ff0a2667e4aa3c27bb41d23a4955cb3508a1",
+      "sourceSha256": "09adfb0f2274ae9c69d928430be5323ffc03e591fe057033dcf22d99cf72bbf0",
+      "updatePolicy": "manual",
+      "asset": {
+        "filename": "maclauncher-steam-bridge-1.0.6-universal.tar.gz",
+        "sha256": "a5bc8f54d38bd8f1f1d9494c1893d3b2ceb39fe532305e269289ec7ac416f54c",
+        "bytes": 10445976,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/maclauncher-steam-bridge%2Fv1.0.6%2Funiversal/maclauncher-steam-bridge-1.0.6-universal.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "ea4ca6aa1ed1cdb1bf2a0a681c37f4d1f8209b99",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50197423840",
+        "runAttempt": "1",
+        "definitionDigest": "4b78910d7d8002f3d06191d596be54d6b7c9d319e2f558d37adae4a61b7e400b"
+      },
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "ea4ca6aa1ed1cdb1bf2a0a681c37f4d1f8209b99"
+      },
+      "tag": "maclauncher-steam-bridge/v1.0.6/universal"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "maclauncher-steam-bridge",
       "version": "1.0.5",
       "arch": "universal",
       "launcherArchitectures": [
