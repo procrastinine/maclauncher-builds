@@ -329,9 +329,14 @@ struct SysV::SysVEightbytes<std::lldiv_t> {
 };
 
 namespace {
+// The guest's TLS blocks are the loader's static TLS (Ps5Module.h): the module word of a guest tls_index is the DTV
+// index the loader gave the module, which only the host's resolver reads. AnyPS5's own __tls_get_addr reads that word as
+// the TLS descriptor address of a macOS relinker image, so the host's resolver is bound ahead of the generated thunks.
+const std::pair<const char*, FexGuest::Thunk> TlsFunctions[] = {
+  {"__tls_get_addr", SysV::Thunk<&Kernel::TlsGetAddr>},
+};
 const std::pair<const char*, FexGuest::Thunk> HostFunctions[] = {
   {"__error", SysV::Thunk<&Kernel::Error>},
-  {"__tls_get_addr", SysV::Thunk<&Kernel::TlsGetAddr>},
   {"sceKernelGetProcParam", SysV::Thunk<&Kernel::GetProcParam>},
   {"sceKernelMapNamedFlexibleMemory", SysV::Thunk<&Kernel::MapNamedFlexibleMemory>},
   {"_sceKernelRtldSetApplicationHeapAPI", SysV::Thunk<&Kernel::Zero>},
@@ -380,11 +385,11 @@ const std::pair<const char*, const char*> SameFunctions[] = {
   {"_open", "open"},
 };
 
-// The host functions by NID: the thread layer, then the generated thunks, then the stand-ins (the first one wins), with
-// where each came from (0 generated, 1 stand-in). An import takes a stub slot in Table only when it binds, so the stub
-// page holds the imports, not every function the host has. Table, TableNids and StubLogged are reserved for the whole
-// stub page before the first guest instruction: modules loaded at run time add slots while other guest threads read
-// the table.
+// The host functions by NID: the thread layer and the TLS resolver, then the generated thunks, then the stand-ins (the
+// first one wins), with where each came from (0 generated, 1 stand-in). An import takes a stub slot in Table only when
+// it binds, so the stub page holds the imports, not every function the host has. Table, TableNids and StubLogged are
+// reserved for the whole stub page before the first guest instruction: modules loaded at run time add slots while other
+// guest threads read the table.
 std::unordered_map<std::string, std::pair<FexGuest::Thunk, int>> Available;
 std::vector<FexGuest::Thunk> Table;
 std::vector<std::string> TableNids;
@@ -1271,6 +1276,12 @@ int RunGame(int argc, char** argv) {
   // The host's thread layer first: its exports' objects are host records that AnyPS5's own thread code cannot read.
   for (std::size_t i = 0; i < GuestThreads::FunctionCount; ++i) {
     const auto& [Name, Thunk] = GuestThreads::Functions[i];
+    const auto Nid = Nid::ComputeNid(Name, "");
+    if (Available.try_emplace(Nid, Thunk, 1).second) {
+      NameByNid.emplace(Nid, Name);
+    }
+  }
+  for (const auto& [Name, Thunk] : TlsFunctions) {
     const auto Nid = Nid::ComputeNid(Name, "");
     if (Available.try_emplace(Nid, Thunk, 1).second) {
       NameByNid.emplace(Nid, Name);
