@@ -6,6 +6,45 @@
     {
       "schemaVersion": 2,
       "id": "vulkan-kosmickrisp-gles32",
+      "version": "27.0.0-devel-MCLv10",
+      "arch": "arm64",
+      "launcherArchitectures": [
+        "arm64"
+      ],
+      "minimumMacOS": "26.0",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "ab6969d238bbd5d222b16ace035390bb50025e160c973418edf4a0a9a658b539",
+      "sourceSha256": "ab6969d238bbd5d222b16ace035390bb50025e160c973418edf4a0a9a658b539",
+      "updatePolicy": "manual",
+      "asset": {
+        "filename": "vulkan-kosmickrisp-gles32-27.0.0-devel-MCLv10-arm64.tar.gz",
+        "sha256": "9c245cee36dbb9d9206fde27e1bff2f4bedc36d83c09d01133f5d5b17dbb34fa",
+        "bytes": 3306020,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/vulkan-kosmickrisp-gles32%2Fv27.0.0-devel-MCLv10%2Farm64/vulkan-kosmickrisp-gles32-27.0.0-devel-MCLv10-arm64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "50ec36405110a9e8b64826f83114c8f27365fe12",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50218693406",
+        "runAttempt": "1",
+        "definitionDigest": "746ec687532e8ed7aa43322307906d595978f17a7a1d45aa5b44bc648f54d491"
+      },
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "50ec36405110a9e8b64826f83114c8f27365fe12"
+      },
+      "tag": "vulkan-kosmickrisp-gles32/v27.0.0-devel-MCLv10/arm64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "vulkan-kosmickrisp-gles32",
       "version": "27.0.0-devel-MCLv9",
       "arch": "arm64",
       "launcherArchitectures": [
