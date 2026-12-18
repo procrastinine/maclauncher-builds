@@ -7,6 +7,46 @@
       "schemaVersion": 2,
       "id": "dxmt",
       "version": "0.81-MCLv2",
+      "arch": "x64",
+      "launcherArchitectures": [
+        "arm64",
+        "x64"
+      ],
+      "minimumMacOS": "14.0",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "b85867dc41dc6d049c4b5a967ee461e87af71a14ee301a70cd95e8c3f8d822eb",
+      "sourceSha256": "95c844f4784e5addea4241ef95fa386bca0a6f44f67241f3a81b24a3ead58920",
+      "updatePolicy": "manual",
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "95d0da6a8096f60538a5b14a681f5e30f4a871b5"
+      },
+      "asset": {
+        "filename": "dxmt-0.81-MCLv2-x64.tar.gz",
+        "sha256": "004caafa56a36422a1dfafcb17eb9201510a6735c599f9fb32f5d3ce4d550f91",
+        "bytes": 14905196,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/dxmt%2Fv0.81-MCLv2%2Fx64/dxmt-0.81-MCLv2-x64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "95d0da6a8096f60538a5b14a681f5e30f4a871b5",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50283057162",
+        "runAttempt": "1",
+        "definitionDigest": "9d6ffe10cf7c6ae1686a3e6c9a009d0809516fd2b01daa269cd769a94f6683dd"
+      },
+      "tag": "dxmt/v0.81-MCLv2/x64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "dxmt",
+      "version": "0.81-MCLv2",
       "arch": "arm64",
       "launcherArchitectures": [
         "arm64"
