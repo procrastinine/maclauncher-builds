@@ -1,0 +1,44 @@
+{
+  "id": "xsys35-decompiler",
+  "version": "1.14.0-MCLv8",
+  "arch": "arm64",
+  "launcherArchitectures": [
+    "arm64"
+  ],
+  "minimumMacOS": "13.0",
+  "directoryRelative": "xsys35-decompiler/1.14.0-MCLv8/arm64",
+  "manifestRelative": "manifest.json",
+  "manifestSha256": "4d987b7dcfcfba1ffe18f812c6e2b11b47bc4cf0d774c2273219463cc7374263",
+  "sourceSha256": "4d987b7dcfcfba1ffe18f812c6e2b11b47bc4cf0d774c2273219463cc7374263",
+  "sourceRelative": "manifest.json",
+  "files": [
+    {
+      "path": "files/bin/xsys35dc",
+      "size": 140544,
+      "sha256": "247af670b20e6087596961fde9fa97a46e3fcaa3b4711e82f9c50efea101115d",
+      "mode": 493,
+      "architectures": [
+        "arm64"
+      ]
+    },
+    {
+      "path": "files/licenses/components.txt",
+      "size": 21,
+      "sha256": "1071d5463b4852f552398fef8c724669abaf0ff703f000a58af5badd02bcc931",
+      "mode": 420
+    },
+    {
+      "path": "files/licenses/xsys35c.txt",
+      "size": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "mode": 420
+    },
+    {
+      "path": "manifest.json",
+      "size": 2917,
+      "mode": 420,
+      "sha256": "4d987b7dcfcfba1ffe18f812c6e2b11b47bc4cf0d774c2273219463cc7374263"
+    }
+  ],
+  "redistribution": "bundle"
+}

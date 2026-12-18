@@ -7,6 +7,45 @@
       "schemaVersion": 2,
       "id": "xsys35-decompiler",
       "version": "1.14.0-MCLv8",
+      "arch": "arm64",
+      "launcherArchitectures": [
+        "arm64"
+      ],
+      "minimumMacOS": "13.0",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "4d987b7dcfcfba1ffe18f812c6e2b11b47bc4cf0d774c2273219463cc7374263",
+      "sourceSha256": "4d987b7dcfcfba1ffe18f812c6e2b11b47bc4cf0d774c2273219463cc7374263",
+      "updatePolicy": "manual",
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "ea4ca6aa1ed1cdb1bf2a0a681c37f4d1f8209b99"
+      },
+      "asset": {
+        "filename": "xsys35-decompiler-1.14.0-MCLv8-arm64.tar.gz",
+        "sha256": "0beaf0699737dcc6643904767f1cbf86abf5171411e87063bbd0fb6407101374",
+        "bytes": 62689,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/xsys35-decompiler%2Fv1.14.0-MCLv8%2Farm64/xsys35-decompiler-1.14.0-MCLv8-arm64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "ea4ca6aa1ed1cdb1bf2a0a681c37f4d1f8209b99",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50198717996",
+        "runAttempt": "1",
+        "definitionDigest": "f8ffbfc07162e7cf74e1f83ffbddbbb75c23e279f51dc4f88ca498792669b1db"
+      },
+      "tag": "xsys35-decompiler/v1.14.0-MCLv8/arm64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "xsys35-decompiler",
+      "version": "1.14.0-MCLv8",
       "arch": "x64",
       "launcherArchitectures": [
         "arm64",
