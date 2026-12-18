@@ -1,0 +1,127 @@
+{
+  "id": "dxmt",
+  "version": "0.81-MCLv2",
+  "arch": "arm64",
+  "minimumMacOS": "14.0",
+  "launcherArchitectures": [
+    "arm64"
+  ],
+  "sourceRelative": null,
+  "sourceSha256": "95c844f4784e5addea4241ef95fa386bca0a6f44f67241f3a81b24a3ead58920",
+  "directoryRelative": "dxmt/0.81-MCLv2/arm64",
+  "manifestRelative": "manifest.json",
+  "manifestSha256": "fe3e9860c1dfe56944141ae36173b741d204282fb8b1fac3a3b257ad7a998fd9",
+  "files": [
+    {
+      "path": "licenses/components.txt",
+      "size": 187,
+      "sha256": "1f4ebf55ff3e95a515e0e5ac11576646f90b221068ab0c83b11b98932e223382",
+      "mode": 420
+    },
+    {
+      "path": "licenses/DirectX-headers.txt",
+      "size": 5905,
+      "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1",
+      "mode": 420
+    },
+    {
+      "path": "licenses/DXMT-2.txt",
+      "size": 782,
+      "sha256": "b87c35aef7b2cf14de854118ca55ce5c4b284c85b5f002421fb8d46d868c2d17",
+      "mode": 420
+    },
+    {
+      "path": "licenses/DXMT-3.txt",
+      "size": 1272,
+      "sha256": "3422f02eb18f1e598731b586832afab8b322badd61d45a4b95674ceec4b6108d",
+      "mode": 420
+    },
+    {
+      "path": "licenses/DXMT.txt",
+      "size": 26434,
+      "sha256": "e237fa56668030e928551ddd60f05df5fe957f75eab874bbd017e085ed722e7c",
+      "mode": 420
+    },
+    {
+      "path": "licenses/LLVM.txt",
+      "size": 15141,
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "mode": 420
+    },
+    {
+      "path": "licenses/MinHook.txt",
+      "size": 4365,
+      "sha256": "d5c2224982b0b95a16b098a561335fa93f3eaf4d0aa964b7843edb986df78dc8",
+      "mode": 420
+    },
+    {
+      "path": "licenses/Streamline.txt",
+      "size": 1591,
+      "sha256": "7b6f23e7d6f3ad6292f9308d2b42cdc3d82ae4e9b2abb55f230279d83bedd43d",
+      "mode": 420
+    },
+    {
+      "path": "manifest.json",
+      "size": 3700,
+      "sha256": "fe3e9860c1dfe56944141ae36173b741d204282fb8b1fac3a3b257ad7a998fd9",
+      "mode": 420
+    },
+    {
+      "path": "wine/aarch64-unix/winemetal.so",
+      "size": 26937440,
+      "sha256": "04da213336a2ae5efbeb434df42f841cdb215efa90f977f32fbdedfb258bcff1",
+      "mode": 493,
+      "architectures": [
+        "arm64"
+      ]
+    },
+    {
+      "path": "wine/aarch64-windows/d3d10core.dll",
+      "size": 2367488,
+      "sha256": "e1abe6a2284773479e07bf0819ecdcc9072d62263edc51ad5781a6ae514b4f84",
+      "mode": 493
+    },
+    {
+      "path": "wine/aarch64-windows/d3d11.dll",
+      "size": 9150464,
+      "sha256": "d4e9d4f18d4918b36af6505f5b5432863b2c700325a30acc1ba9c4bc2b24415e",
+      "mode": 493
+    },
+    {
+      "path": "wine/aarch64-windows/d3d12.dll",
+      "size": 4624384,
+      "sha256": "41bbbc32f6b92fc548112d2aae7855f8eabbe29aebd15b5e1721a82b990434e9",
+      "mode": 493
+    },
+    {
+      "path": "wine/aarch64-windows/dxgi.dll",
+      "size": 2883584,
+      "sha256": "b317249502c9b0043667bb4fbfd908046956b7a3bad08298407e32309090897a",
+      "mode": 493
+    },
+    {
+      "path": "wine/aarch64-windows/nvapi64.dll",
+      "size": 2449408,
+      "sha256": "ffdb80ac42f38ca5e70c6d7c059f5532479aa6e260d84b47333b37713fca7e8d",
+      "mode": 493
+    },
+    {
+      "path": "wine/aarch64-windows/nvngx.dll",
+      "size": 2625536,
+      "sha256": "965bb75a523b62a7919d8c70e9d4e5b45dc70d8a0f0faa36101b267e37841d78",
+      "mode": 493
+    },
+    {
+      "path": "wine/aarch64-windows/winemetal.dll",
+      "size": 208896,
+      "sha256": "b514a2f0989b618e21c9ba233571a5daab8bf3907b04c91a3295cea1fbbe4334",
+      "mode": 493
+    },
+    {
+      "path": "wine/VERSION",
+      "size": 22,
+      "sha256": "ab5a9d7a5ee218d893ccaadb926a3a2da61f93af5e19ae07d2ae37f80768d6cd",
+      "mode": 420
+    }
+  ]
+}
