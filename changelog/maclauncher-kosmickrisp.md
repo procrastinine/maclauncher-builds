@@ -1,5 +1,11 @@
 # MacLauncher KosmicKrisp
 
+## 27.0.0-devel-MCLv17
+
+The driver is built from Mesa a3828c34b0b (December 7, 2026), whose KosmicKrisp barrier model replaces the driver's own. A command buffer collects the source and destination Metal stages of its pipeline barriers and applies them when the next Metal encoder starts. Pipeline barriers keep the Vulkan-to-Metal stage mapping of earlier builds, the driver's internal dispatches keep their own barriers, and each command buffer starts with a full barrier.
+
+Multisampled triangle-list and patch draws in Bresenham line mode, which DXVK selects for Direct3D 11 rasterizer states without multisampling, keep their multisample coverage. DOOM (2016) synchronizes consecutive render passes that share attachments through the `kk_sync_render_passes` driver configuration option. Geometry draws that the mesh-shader geometry path can draw stay in the current render pass, and such a draw whose render pass has to restart applies the graphics state again.
+
 ## 27.0.0-devel-MCLv16
 
 The driver is built from Mesa e93e5c6d7ad (November 28, 2026). Mesa now provides 4-byte index buffer alignment on macOS 26, Xcode capture control and command buffer labels through debug utils, input attachment views with base layer and level offsets, linear filtering of 32-bit float formats and BC formats where the GPU supports them, native image view minimum LOD and the additional texel buffer formats on M6, the constant address space for constant global loads, and the reworked workarounds 10, 14 and 19.

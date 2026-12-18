@@ -75,3 +75,5 @@ dxmt=0.81-MCLv2
 vkd3d-proton=3.2-MCLv3
 anyps5-fex=MCLv16
 reshade=0.3.16
+maclauncher-kosmickrisp=27.0.0-devel-MCLv17
+vulkan-kosmickrisp-gles32=27.0.0-devel-MCLv11
