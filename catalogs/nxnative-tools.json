@@ -6,6 +6,45 @@
     {
       "schemaVersion": 2,
       "id": "nxnative-tools",
+      "version": "MCLv10",
+      "arch": "arm64",
+      "launcherArchitectures": [
+        "arm64"
+      ],
+      "minimumMacOS": "26.6",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "3a21017962f9be0606b87c64531e651c16e3f68f39fbd59520de3d93c339d0df",
+      "sourceSha256": "5fc526b7b39a616ba9c1af7d99231938df36083c5d4ac53ae92463c57783fdac",
+      "updatePolicy": "manual",
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "3e0142736bfde6572939cfade24ba40bc1f882d5"
+      },
+      "asset": {
+        "filename": "nxnative-tools-MCLv10-arm64.tar.gz",
+        "sha256": "5310ad6084b46d5a2930a10b11284f9a6c4b31914ef355c0f3bde71a4dad25bd",
+        "bytes": 16043195,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/nxnative-tools%2FvMCLv10%2Farm64/nxnative-tools-MCLv10-arm64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "3e0142736bfde6572939cfade24ba40bc1f882d5",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50290593223",
+        "runAttempt": "1",
+        "definitionDigest": "569d3f6257be37fdb0b60ac1b2b67d054824e29087cca9d2e72f45618ca3f032"
+      },
+      "tag": "nxnative-tools/vMCLv10/arm64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "nxnative-tools",
       "version": "MCLv9",
       "arch": "arm64",
       "launcherArchitectures": [
