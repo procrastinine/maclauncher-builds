@@ -7,6 +7,46 @@
       "schemaVersion": 2,
       "id": "maclauncher-kosmickrisp",
       "version": "27.0.0-devel-MCLv16",
+      "arch": "x64",
+      "launcherArchitectures": [
+        "arm64",
+        "x64"
+      ],
+      "minimumMacOS": "26.0",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "c4ea2771cdc54b95c5308a4af694c33c76080ba97e49dd80614bfd31f33ec9e6",
+      "sourceSha256": "c4ea2771cdc54b95c5308a4af694c33c76080ba97e49dd80614bfd31f33ec9e6",
+      "updatePolicy": "manual",
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "50ec36405110a9e8b64826f83114c8f27365fe12"
+      },
+      "asset": {
+        "filename": "maclauncher-kosmickrisp-27.0.0-devel-MCLv16-x64.tar.gz",
+        "sha256": "cf2366231ffff767cb7e2898e320ae5cf6bab7826324524eb41c4f3764ad0c96",
+        "bytes": 4982818,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/maclauncher-kosmickrisp%2Fv27.0.0-devel-MCLv16%2Fx64/maclauncher-kosmickrisp-27.0.0-devel-MCLv16-x64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "50ec36405110a9e8b64826f83114c8f27365fe12",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50218690965",
+        "runAttempt": "1",
+        "definitionDigest": "f99721cbddb308dbdd32e8abce493bf27972d3928493c84882e35a722a2a54a2"
+      },
+      "tag": "maclauncher-kosmickrisp/v27.0.0-devel-MCLv16/x64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "maclauncher-kosmickrisp",
+      "version": "27.0.0-devel-MCLv16",
       "arch": "arm64",
       "launcherArchitectures": [
         "arm64"
