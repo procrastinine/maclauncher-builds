@@ -1,0 +1,4613 @@
+{
+  "id": "anyps5",
+  "version": "MCLv14",
+  "arch": "x64",
+  "launcherArchitectures": [
+    "x64"
+  ],
+  "minimumMacOS": "26.0",
+  "directoryRelative": "anyps5/MCLv14/x64",
+  "sourceRelative": "source.json",
+  "sourceSha256": "b448a8915aeff17ed27d7213feb00a18682955de84175352a46d4c54acb16552",
+  "manifestRelative": "runtime.json",
+  "manifestSha256": "e0a87ab6bdf28d86c71d67e63794c59770d7e17bad6c447ccebcb0b76735df16",
+  "files": [
+    {
+      "path": "libs/libAacs.prx",
+      "size": 95360,
+      "mode": 493,
+      "sha256": "71f9565c9704cfbdd18284ab2d35041cb3e242d60ea8ea3dc04c74fdb7282f06",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libc.prx",
+      "size": 3055152,
+      "mode": 493,
+      "sha256": "5f672e1b52b0c44fcb9d20f81657c4b08414d1f63f6e2e9777bb504657ce10e9",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libcairo.prx",
+      "size": 1594768,
+      "mode": 493,
+      "sha256": "13392ee07e07281a1840661863b177b9c377730fbea36feabb19e99f7965f9da",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libCprm.prx",
+      "size": 41312,
+      "mode": 493,
+      "sha256": "c060e7eb2380c7ab7c293d4c2160481ed478dea6309b2fb68743f7120b6e524b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libCss.prx",
+      "size": 46000,
+      "mode": 493,
+      "sha256": "196829ddc15f8ab3b86078fd3eb6cf475c832a89f35c8f52e37a33ad990020bf",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libcurl.prx",
+      "size": 1364624,
+      "mode": 493,
+      "sha256": "eb54f8ad7d75150a85f45f93ee0580371acbeddc626820956bc0bbfe1b208f25",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libfontconfig.prx",
+      "size": 194576,
+      "mode": 493,
+      "sha256": "1a9026992b1e0ba4b9076c09fa2236850e383642627b78f1f0fc04eb1e6c63a0",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libfreetype.prx",
+      "size": 197328,
+      "mode": 493,
+      "sha256": "ac339af55d2f917d69ac670ac7819534f47198e6e5db906d6692466f60ba4a14",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libharfbuzz.prx",
+      "size": 3301104,
+      "mode": 493,
+      "sha256": "799f828d0c0a99eac215b6b4ab9c0dac831743dc08c3cfcaade52ab9eef4a02c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libkernel_sys.prx",
+      "size": 334720,
+      "mode": 493,
+      "sha256": "e232497111160549e60ba5ed1cbae284183630656c7f17f284b0b86fb5ce784e",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libkernel_web.prx",
+      "size": 40672,
+      "mode": 493,
+      "sha256": "e3a836dae17d8939cca8f291107016612793e66d707838e2c333350a6f1d7547",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libkernel.prx",
+      "size": 1483792,
+      "mode": 493,
+      "sha256": "317e16d505e7e746f7c6854d1b74b80fc3a199c42dd21289c96df1a7ea2084e5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libmdbg_syscore.prx",
+      "size": 58080,
+      "mode": 493,
+      "sha256": "a2b7895b50e93336c801b306011ca0fab0cc34a39aab4e553bccc1324d0c28c5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libmimalloc.dylib",
+      "size": 276048,
+      "mode": 493,
+      "sha256": "04078193bc3167192c3046d1e7bdab8bea8932a54de938855a61e3fcff5b7de3",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libMozaSDK.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "a7b0944d5227aef4ccbf90edbe7672c2494effab567fc106ab1df69b5724777e",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libpng16.prx",
+      "size": 353744,
+      "mode": 493,
+      "sha256": "7dccebd254ee70457672a93563237d30bb4923181f84d1760d2eb41bdaf86c13",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libReactNative.Modules.Vsh.prx",
+      "size": 40944,
+      "mode": 493,
+      "sha256": "3bf39769e191036986e5bcf194dc47ac14ade919b08e05005bef2cd4e7c36115",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libReactNative.Modules.Vsh.WebAppLauncher.prx",
+      "size": 38560,
+      "mode": 493,
+      "sha256": "49edc13c34d1be55698c92c2842c41f241ade176da7957e716df9f5ebe68bfa5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAbstractLocal.prx",
+      "size": 47856,
+      "mode": 493,
+      "sha256": "6638c3b2374a004a846da80ab0cea1022a93c4a24ed4a91e25ac0374806d06cb",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAbstractStorage.prx",
+      "size": 60112,
+      "mode": 493,
+      "sha256": "d6ace7d7b21403800ccfdfbeb5aaffbe74492da71fdd12e37596b5e1ebf9c99c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAbstractTcs.prx",
+      "size": 42672,
+      "mode": 493,
+      "sha256": "42ded546b9df14668081594f870eed9631682809ee4b31bf7d7f61dc40a1d175",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAbstractTwitter.prx",
+      "size": 43472,
+      "mode": 493,
+      "sha256": "c47db90da1a917cd491a7b0564d4334acf1eca9629a816b563bd4aa7517f0f9e",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAbstractYoutube.prx",
+      "size": 53808,
+      "mode": 493,
+      "sha256": "f921da94c61296ef56fd688f2268b17429c01e8eadd47e00ac758ecdd3536bf4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAc3Enc.prx",
+      "size": 42432,
+      "mode": 493,
+      "sha256": "acf5fc561be2c38fb73ee8a567265976bcd6036d61e1b575a11c8eaf650e7713",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAcm.prx",
+      "size": 91056,
+      "mode": 493,
+      "sha256": "553ccc10627eed58c42e0802ed5f0bd7fd4c3d9c8bb991d12931bbbd90d909aa",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAddressSanitizer.prx",
+      "size": 66912,
+      "mode": 493,
+      "sha256": "e21ce16237d9a71a4f8085b14966fb1458643a98119792c8dc2a923e78c31ac3",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAgc.prx",
+      "size": 258784,
+      "mode": 493,
+      "sha256": "e84aa9245a2acdf0a2279d3fe847811b3bab4546b657e5c3f6edfea5ec075773",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAgcDriver.prx",
+      "size": 18885536,
+      "mode": 493,
+      "sha256": "20604c2eac7100514d5595c59e38197989603c30f64422c779bf17b28d219cd9",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAgcResourceRegistration.prx",
+      "size": 31008,
+      "mode": 493,
+      "sha256": "0360c7267258bf8103f561e094346e56613f65f7b2a90ab0095ac7592ca59fab",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAgcVsh.prx",
+      "size": 247488,
+      "mode": 493,
+      "sha256": "3f0b518222e12ec596e0f89cbcc35893b474e0ed446fb6f5ac63762b310d69f1",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAgcVshDebug.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "255e94ec8e2979f1f02f166daa93740ec528a622a41d80b8fb2942bb75bac034",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAjm.native.prx",
+      "size": 8119760,
+      "mode": 493,
+      "sha256": "7d13db5908c0320b9e5148b65fbd545d4afd4b9f1fedd261e2d5560cecf56714",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAjm.prx",
+      "size": 8119744,
+      "mode": 493,
+      "sha256": "701a180348238480b732491069ba50afc47c73c1da93756e2762ca27bb225f51",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAjmi.prx",
+      "size": 46032,
+      "mode": 493,
+      "sha256": "2ad746db2890ffa7b265600b17c6222893562313e3b6d246e293f752f6ef809a",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAmpr.prx",
+      "size": 83488,
+      "mode": 493,
+      "sha256": "cbc6c0a01e172bd9c0c1fe0aae98ac692e0108aeb39756c4ecb197644b403b50",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAppChecker.prx",
+      "size": 26800,
+      "mode": 493,
+      "sha256": "cc20f476771ab26e74269cebdaf361d4d4c825846460e92d42015656959e1dbe",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAppContent.prx",
+      "size": 105376,
+      "mode": 493,
+      "sha256": "6ecb6bdfd4905b4ddcea031a17ba56a802b90b8cf2cec8cca5fd18f2296e2a3a",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAppDbShellCoreClient.prx",
+      "size": 40512,
+      "mode": 493,
+      "sha256": "ef079685b099dc10e6f3ec77190b3ad7176fadc6d34247cf66df0b35f3d35a13",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAppDbShellCoreClientForSystemService.prx",
+      "size": 31024,
+      "mode": 493,
+      "sha256": "b0ee7cea6d6b391452affa740d463ff88306e253da4cedce39a7bc5559c3f15d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAppInstUtil.prx",
+      "size": 73120,
+      "mode": 493,
+      "sha256": "3f07f387f969d4bc5aee548ae27466b814d98f23d999016525dc5b5f6d9d53a5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAsyncStorageInternal.prx",
+      "size": 39504,
+      "mode": 493,
+      "sha256": "ecab3319cbd4429843cf59f9e554472a3dfb04ec69c8beed00a1ffc2326e8522",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAt9Enc.prx",
+      "size": 35856,
+      "mode": 493,
+      "sha256": "2b2b1604addfefbdf6587dbb10bc6f7b39fb666ee4757f3608155d16624aa442",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudio.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "8dac46112244e292a5f5aee96014d6042949e5810cc23fa6c8e9d2d13776bd24",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudio3d.prx",
+      "size": 84240,
+      "mode": 493,
+      "sha256": "53ec2865d78a80b6728b8c795f552fe7a5ccebde3eb569bb0664b4d86ba34762",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudiodec.native.prx",
+      "size": 7848720,
+      "mode": 493,
+      "sha256": "781380fd2cce3dc0fb49a8fbb21817a45b8d224ef116fb512c6b42408bf1b713",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudiodec.prx",
+      "size": 7815872,
+      "mode": 493,
+      "sha256": "c10cce6fad9108c5901705bbac844e6c0b1aa20a92b8fa190fa8f38e661e0d69",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudiodecCpu.prx",
+      "size": 44304,
+      "mode": 493,
+      "sha256": "8ca976126a1c943ac0d44952ea5d94a73a953d86334d15aada1a33f826ebe45c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudiodecCpuAlac.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "ed01af3443e5f386ce941b7dc785044cc020774178c8f1bf5e0e67a3385e6a7d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudiodecCpuDdp.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "1814a5a4443dda7db4ab0bb642a784f1010847741eb6f6fb0a7906e1c49ae32d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudiodecCpuDts.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "0c5ba9e28bdbf2881c493405193edc5a6f3b7aaf6e6cdc981d0d057f367059b6",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudiodecCpuDtsHdLbr.prx",
+      "size": 31008,
+      "mode": 493,
+      "sha256": "182b1a05acbaacf42cf5ea1678f029926944a2a3291f7795c266040cb3785197",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudiodecCpuDtsHdMa.prx",
+      "size": 31008,
+      "mode": 493,
+      "sha256": "1c4c10489f4b69fcf710f4d5dec7a820bd8970f61f2ed4754f2fcb0c4a9fae90",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudiodecCpuFlac.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "6b1c48a5e6d9a5726d1b5d6a42a377a94df248a8e225bdd2ce93115cdb8f8165",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudiodecCpuLpcm.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "4f343e1c4459967e7c5900fc1749402628c4f882c4397694ebf5fe002d14c01e",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudiodecCpuM4aac.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "fc1e92f6b842a0099fdc083dad0d29997b59fc07f3a4e5d2650ffbdd8faa3da6",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudiodecCpuTrhd.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "55430d9f0d9d002b157c8f69290b2860a25db4320cc3e53fe3570895596a3a3d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudiodReport.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "49e86d5e8b62efe55c3deef575f8ce78f2cdeefcd8bfb60692ad675f243415f6",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudioIn.prx",
+      "size": 77232,
+      "mode": 493,
+      "sha256": "f10e875a3dca00abf9e5ce10d7340b7a7ce141720397a47378bd775a77b6f368",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudioLatencyEstimation.prx",
+      "size": 31232,
+      "mode": 493,
+      "sha256": "4b39ca1d2514bf511e573d3e18a00a47200632254449285519c68c9d946c3e93",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudioOut.prx",
+      "size": 227568,
+      "mode": 493,
+      "sha256": "f2ebbfacc469b7f846b68023d5786002ac6cc81c0fd30087f5bb354fb042ff93",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudioPropagation.prx",
+      "size": 151696,
+      "mode": 493,
+      "sha256": "91c43a181a277517bcb607a07302f658d8775fc781fe3d05e6cba12fcf9f6089",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAudioSystem.prx",
+      "size": 45376,
+      "mode": 493,
+      "sha256": "427b790b7c8fff3c24efcee6eac0ab439dccb198f76a4534b387cd88f7a5b7c3",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAutoMounterClient.prx",
+      "size": 31856,
+      "mode": 493,
+      "sha256": "9678260ee28ffd9451071145b685460ae0066b10a3f31f26242d82b86672e260",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAvcap2.prx",
+      "size": 40720,
+      "mode": 493,
+      "sha256": "658c1b9c9e3b08df48f8b73f868158e06ca32f413475bcd38590253bdc936b7c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAvcap2mvr.prx",
+      "size": 34480,
+      "mode": 493,
+      "sha256": "a8ceafccf74b8e95c6ee9e25ea4b9a928401556fbee917ae1501187d5ea551c6",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAvPlayer.native.prx",
+      "size": 9479760,
+      "mode": 493,
+      "sha256": "7799aef3f30600a52bf6a4ae9dafca457486b5825c735a71091af6ff7ad1ab67",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAvPlayer.prx",
+      "size": 9475520,
+      "mode": 493,
+      "sha256": "3daf2b90eda4e39956ee48679fae67dcfa65b97324989250a5b69ae4a1c559a9",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAvPlayerStreaming.prx",
+      "size": 37600,
+      "mode": 493,
+      "sha256": "8922ba0a4685c8e407c7e038a286034c8eb08d1f2ef8c6930e9621931e17eb3c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceAvSetting.prx",
+      "size": 55552,
+      "mode": 493,
+      "sha256": "3f81ce1651919c8a462a376d1bad8a28b4b52f6c2b1ade240c85f7d096c390c7",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceBackupRestoreUtil.prx",
+      "size": 32544,
+      "mode": 493,
+      "sha256": "d087974352e60d9c6a6cbfe3d3fd81b36346f7ecf5824d3809d8347145a3ae2b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceBeisobmf.prx",
+      "size": 45568,
+      "mode": 493,
+      "sha256": "46713e7cdca58f4e0b1aacb743db35298bfd462cbc382f6f552a531710170f51",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceBemp2sys.prx",
+      "size": 38688,
+      "mode": 493,
+      "sha256": "948ec9709eacc7783503ee709b357a53eadce63f5d30f5fc6cb72ad0c304bcc5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceBgft.prx",
+      "size": 48704,
+      "mode": 493,
+      "sha256": "6a76cacb6c252a87fe596ca0bed801011627671c58c2e96ff6b8ae82bb60cd41",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceBgsStorage.prx",
+      "size": 34128,
+      "mode": 493,
+      "sha256": "8dc53a48f9981c8547f683235d7956315ab5eab94787367bb952096f03c679c7",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceBluetoothHid.prx",
+      "size": 41968,
+      "mode": 493,
+      "sha256": "720ffd1c57d87f6db9f528cf311dd0688f2fc1f6ffd566696d6890c92e184761",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCamera.prx",
+      "size": 63472,
+      "mode": 493,
+      "sha256": "16eecaf3381bcef0531583508717a6d1f7b131aac10a944ffe69a5de2edcb397",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCdlgAdIdClient.prx",
+      "size": 31888,
+      "mode": 493,
+      "sha256": "f42ba5216baf77b28ca6360798de4e43103d6d7d70afc6f3cdd69bca6ecd5506",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCdlgG2P.prx",
+      "size": 35808,
+      "mode": 493,
+      "sha256": "c0b08721b64acd10e7e139e51f758bb83e8c2b42d3f5a544d1cb87ab03008819",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCdlgPlayerReview.prx",
+      "size": 35888,
+      "mode": 493,
+      "sha256": "ffcbb376488c05a4c5003e5c302623f780acb55ff5b030451dba84d6f1830647",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCdlgUtilServer.prx",
+      "size": 44496,
+      "mode": 493,
+      "sha256": "41c7c095d7f6f4962740794db6d02da91d4c8ddc2bc88c09c557921b303b5600",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCesCs-module.prx",
+      "size": 451088,
+      "mode": 493,
+      "sha256": "b3030a8ea4a674f103bd2b0be826f6cecaf1fcbb73cead71212a54aabb983454",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCesCs.prx",
+      "size": 451088,
+      "mode": 493,
+      "sha256": "30b8750c636af271b66c75d0554dd32dd4770df06bcf7d4add88e58ffe271b11",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCffMgr.prx",
+      "size": 32352,
+      "mode": 493,
+      "sha256": "0e196899787a6c85e1029e18ec95b4662378248f6ae4a2750f2dcc477b348368",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCloudMessaging.prx",
+      "size": 31632,
+      "mode": 493,
+      "sha256": "bfd5ab2646cff3e071ec54ea5d7d9e01e87efe9059a97773d01710fcca9af587",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCommonDialog.prx",
+      "size": 41024,
+      "mode": 493,
+      "sha256": "e5165982fe59f535834dfb715fd18f701d9fbdc0f09e21a83c9df390e3ac4b68",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCompanionHttpd.prx",
+      "size": 32320,
+      "mode": 493,
+      "sha256": "fdb7f5b0d129c4dd498d2b020dbea966655237a89f76d4333053d754b9271d7c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCompanionUtil.prx",
+      "size": 26992,
+      "mode": 493,
+      "sha256": "afe071c9575737a1a23e86b6e80496e0806f424a07489f994b71fb99f35721d1",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceComposite.prx",
+      "size": 56688,
+      "mode": 493,
+      "sha256": "b30a0f2560b7ecc2da1a5d001c9c3f07dd3cf1bf0d30861db26cc6b3c540dc1b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCompositeExt.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "4f867383ba69088dc428f10e7abeafe11b1c00953a069947a0ee12e1e0910615",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceConnectAccountDialog.prx",
+      "size": 31664,
+      "mode": 493,
+      "sha256": "27f00d5c69e804cc183fb415ad6d19c0f25b3dbee3e385b92f3bb9f3ebb13baa",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceContentDelete.prx",
+      "size": 37840,
+      "mode": 493,
+      "sha256": "43aef6cb4db4fa4c799d4935e1b819c75a7285b3240ffe83c058d41691f8a183",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceContentExport.prx",
+      "size": 67296,
+      "mode": 493,
+      "sha256": "354182c38d67da334df0f3d4325071574326e34e3f293bc1a4ae2f29931d0c1b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceContentListController.prx",
+      "size": 32304,
+      "mode": 493,
+      "sha256": "a3887029218f63488f1799ac18378309d2c1b759a438e996b48c59692a4084e2",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceContentSearch.prx",
+      "size": 54112,
+      "mode": 493,
+      "sha256": "c739398e7959e00f1c7e97cd54293611dc36ef0605ab3bdb86949fdf9bb6950e",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceConvertKeycode.prx",
+      "size": 178112,
+      "mode": 493,
+      "sha256": "085fc308a7fdd1e06033011b93dffce6ff0b53925b80875c9777868daedfdbbc",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCtrlp.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "6e947257534c0305137d6e0e6d9b5d1d3e26a3a973ff58b227ab363e2df2b526",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCustomMusicAudioOut.prx",
+      "size": 41408,
+      "mode": 493,
+      "sha256": "03e959dd9f572ef9221fa4ddaebfced97f5acb1d4471c047ff1078fd88815fe3",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCustomMusicCore.prx",
+      "size": 38400,
+      "mode": 493,
+      "sha256": "46f665b4f93419f7ff21dde3561b4c4e515a4cc293792eb81038f36f5ba07f1a",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCustomMusicPlayReady4.prx",
+      "size": 52752,
+      "mode": 493,
+      "sha256": "a7fd223cddb0fde3f6624365f3be91ea848e2f71d02570a953a4646c2a5e826f",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceCustomMusicSysCallWrapper.prx",
+      "size": 61904,
+      "mode": 493,
+      "sha256": "d326e8c44fd8be209b54d4712c49479f7acb6ae15404539332dcb40ec02f4f25",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDataTransfer.prx",
+      "size": 41840,
+      "mode": 493,
+      "sha256": "c144f89a5d9dcfaa1e36ad2a2ba3d7465716b9854645da6a04df01de43af5968",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDbg.prx",
+      "size": 32912,
+      "mode": 493,
+      "sha256": "7b57c7b3c07315f8e65684d1be8469b6223750b4b25915486f0a213f8c47ac6b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDbgAssist.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "19a2a447ae586875230c63489f16ef2dd93bf609134b5df22fc7872aafb134ae",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDbgThreadSanitizer.prx",
+      "size": 26752,
+      "mode": 493,
+      "sha256": "8a2eda4da5777a14f15474677432e4aa4e3725b96a8731076bd2b02a00926e19",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDeci5.prx",
+      "size": 31296,
+      "mode": 493,
+      "sha256": "d4bc0d1e606462d425d061d0db17133da3221ca7173e3f961f81e3c548d4c1d4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDeci5Appmp.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "0152a816b7bf616a7e00bbc777a98f1c1e9a8d02c73afa7f5636bb1e7327495c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDeci5CpComm.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "9be18a2183b5d60eeca17df02c900c1ab79e734087eb3f7039f06cab0bb969f8",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDeci5Ctrlp.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "7e0c43dcbdfdb11aa76ddc89b21b78df1d0c60f34870ccdd83751f01958dddbb",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDeci5Dbgp.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "43e3dce67759e4fd65dea538bd2c9f38bf89b893264841cfb98ba5fa6230185b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDeci5Drfp.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "56cfd71f489ef54a4dd78fb27a586892db86bd3fc8cada98a1de1d933c0919e8",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDeci5Eventp.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "26dee96345aa72f8311ebe9fd0d7166903f91560c12cafe40a9c23940d48e2c8",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDeci5Fsmp.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "32e15967e853bf69c93c8556f5b27292f3b9610e925e119465d67932177f9d8a",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDeci5Pgcmp.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "91d79187317fb28af8a3db1d0d5d2c72bf285ea12184777c697df1fa978666c4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDeci5Rdrfp.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "dd0dbf1afd644a2b6f335a1b5bf7bf1f1eac3a9160906212152ae967f5e6fba6",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDeci5Tsmp.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "aed3d60046f94a43d7056cc5d0d58946529845fdea111dd6f1bcd0f50e78278c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDeci5Ttyp.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "5e202ebe4c50d5e45fefa3c520be215245edddb660a6318ec5f0c0a7915b06d8",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDeci5UlpCommon.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "81d3063cd4440c62e8547c8a8943bcee33fcee518ea91b0d14d6a699a6fe9cbc",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDepth.prx",
+      "size": 34032,
+      "mode": 493,
+      "sha256": "c196c8adbc0d1bcbf0704332a559ab7f9e529068803e49f2156e2d9b73c1c308",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDepth2.prx",
+      "size": 31952,
+      "mode": 493,
+      "sha256": "bed7041939dc718a28b176aef39cb68b758ff7cc9a0b38abdfce96666dcde92f",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDipsw.prx",
+      "size": 31584,
+      "mode": 493,
+      "sha256": "4efb1aefe7f1067cc2cc079de8d2242f8a8be0baf03bd9a7987434d012ba9c7a",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDiscId.prx",
+      "size": 31168,
+      "mode": 493,
+      "sha256": "08776fcea28c5db0d38fe4d56aa36983f492687fdceeea58f3141479a014309f",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDiscMap.prx",
+      "size": 27312,
+      "mode": 493,
+      "sha256": "d35d9f2044430243d434d45e87ac37deec277bfbb18cde994e0dc7d7d05c126f",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDolbyVision.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "ad04c00c310f28b569f2b2cdefee0b46ba5f4ad138e37519826e0d52aeefb7f2",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDseehx.prx",
+      "size": 31120,
+      "mode": 493,
+      "sha256": "d44ade6ed033ae1848897c08f823d143a6d34b9f9786eab8a32b182d652758d3",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDtcpIp.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "470f307e26e7423d0af91adae95088b4fe29d4c544fa06ee17d4539472bb99df",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceDtsEnc.prx",
+      "size": 32256,
+      "mode": 493,
+      "sha256": "d5e74397b65be4cad62412ef4e41050c0179eb9bea2cbf47afb6e1a6079f16d5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceEditMp4.prx",
+      "size": 31776,
+      "mode": 493,
+      "sha256": "ce7e935e594b49aba9c208ca8b2451a3fb0ccda40c87d213592b0abd6a1f5d78",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceEmbeddedTts.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "2e3442ae3eb405ff7692458ddd700c5bfe7eae0a27d34c922ebc1e6f0a216708",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceEmbeddedTtsCoreG3.prx",
+      "size": 31008,
+      "mode": 493,
+      "sha256": "0e477b9535ad10c4a906c354b347e41a6752f4194ca0f9eee4998b6b00bb8aa3",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceErrorDialog.prx",
+      "size": 48080,
+      "mode": 493,
+      "sha256": "ea909470385a245e75836775d4a23b22308d933feb9e2b54872c0f91673edcc8",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceEsvm.prx",
+      "size": 38656,
+      "mode": 493,
+      "sha256": "e43d32cd2da44d9ecaa4f8d67205d545e0f19df1c05fb35f95bc74600f8056e4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceEsvmEngine.prx",
+      "size": 39776,
+      "mode": 493,
+      "sha256": "fbdb94e8a6e2b9e4d8242dab94a699424b1f9c0dc12b27a8f9f94c41158a33c5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceEsvmPlayReady.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "f9833961ddb66f7456af0c2829489fb9a9dd5a5dc64b7359fd151bce0a055801",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFace.prx",
+      "size": 37328,
+      "mode": 493,
+      "sha256": "028361d85d7b2ccb7f993622c797bcd7b6de4413a8f7377e2ea21f2ef2b7b0e6",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFaceTracker.prx",
+      "size": 37456,
+      "mode": 493,
+      "sha256": "7feffa93f8cd960f091c927385bbd6f7de62271683c9124c958cab6147057f01",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFiber.prx",
+      "size": 53952,
+      "mode": 493,
+      "sha256": "3987820534b7df22d5375b4b3f7e3f05a74e29cafbd75aebe671d32993278a3a",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFios2.prx",
+      "size": 296992,
+      "mode": 493,
+      "sha256": "bfde6cd3bcda3c5718b164151e3474493d622348d7f6d7e8f87b803b637c7e84",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFlexContent.prx",
+      "size": 32064,
+      "mode": 493,
+      "sha256": "b109fa9c618598e6826b91def14c8083a1ce2f7dcbfa6ce0b5a3940ca08e1e91",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFont-module.prx",
+      "size": 1006688,
+      "mode": 493,
+      "sha256": "50dc345cdf168e75e52c427d60a9bfe20079053e5331a96ef119578e6ef0d24b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFont.native.prx",
+      "size": 1006656,
+      "mode": 493,
+      "sha256": "7ea2a73e5c02cd855bf200344af7ed06c564ade7eeaa0da573395f9236b13c09",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFont.prx",
+      "size": 1006688,
+      "mode": 493,
+      "sha256": "628efe66f68172c88cc1649c790cea4b1c216541e076a661e9f7f14b54e789a2",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFontFt-module.prx",
+      "size": 861728,
+      "mode": 493,
+      "sha256": "c02592c27ce73b0da1d0c67a871eb81ddf1dc573a8b42a32147e9d163eb2a820",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFontFt.prx",
+      "size": 861728,
+      "mode": 493,
+      "sha256": "3897579fa4dbbcb267f8ab732c2cfddca0993a086b64747bcb889000a2fabd95",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFontGs.native.prx",
+      "size": 43088,
+      "mode": 493,
+      "sha256": "9fa7743f3fbc9ae69eb9868dc64ce6d9342cf7bf91849a09c4cc52ebba905fb7",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFontGs.prx",
+      "size": 46736,
+      "mode": 493,
+      "sha256": "826d833cc6038c17a275efc039a221a1de7145762288c1a4aedf0ae5da34d7c3",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFreeType.prx",
+      "size": 1013552,
+      "mode": 493,
+      "sha256": "4a6095466d3391bff693de3094b21df820f6e34eee4e3426e7cb364797b661af",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFreeTypeOl.prx",
+      "size": 935344,
+      "mode": 493,
+      "sha256": "1274a6b8b5bc24d5f160cd352622fee501a4d4228a46258df73557e0c00bd3ee",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFreeTypeOptOl.prx",
+      "size": 31344,
+      "mode": 493,
+      "sha256": "a8f0764f6ca43a7d0746f783a9bfbfe17fa6b184c3a928f49f45d9c45c76af2f",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFreeTypeOt.prx",
+      "size": 223120,
+      "mode": 493,
+      "sha256": "cb35df64055225fdb737c4db85a294ea06d392adfb33a0e751f2b74470259ada",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFrontPanelDisplay.prx",
+      "size": 26896,
+      "mode": 493,
+      "sha256": "104754bcf136dfee39be5f0287d1c7bad6a521cae12f4f75facda62cf342fe60",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceFsInternalForVsh.prx",
+      "size": 87888,
+      "mode": 493,
+      "sha256": "7012913a79057755269d5b037dd7350d6fa161a3071dd786eb985979bdf999dd",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceGameCustomDataDialog.prx",
+      "size": 41504,
+      "mode": 493,
+      "sha256": "20be291f519dc45b1796764844b6fa76493b746310a7731933cf3e7d9240f4fb",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceGameLiveStreaming.prx",
+      "size": 51440,
+      "mode": 493,
+      "sha256": "1c08a6efd86a08e6ef286024f78bd44cf583bfa5ede8574f2e9f1995cd972428",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceGameUpdate.prx",
+      "size": 41280,
+      "mode": 493,
+      "sha256": "a83c3c2494ec95aa7dc0a74d42ffad5476dff4bbe68debf8c9beb44a1b3cd017",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceGic.prx",
+      "size": 31056,
+      "mode": 493,
+      "sha256": "9db1834b606c18313cb0e62143290137371ac9e89f06bed2172cfdb29cef4aab",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceGifParser.prx",
+      "size": 66304,
+      "mode": 493,
+      "sha256": "3ae6f8391265c8baa6a6d5d472b50c6bfe7e42af5eed824dd5debba000a78cd4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceGLSlimVSH.prx",
+      "size": 205232,
+      "mode": 493,
+      "sha256": "46af884192ba63a184b19a6781982d4686303c2a32f91bfc3fcd49cba4d7c3be",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceGnmDriver.prx",
+      "size": 96928,
+      "mode": 493,
+      "sha256": "56f8e767c2052ff5576a00d260abc29b651626e7e82341cb49f3cf67735dbe0a",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceGnmDriverCompat1.prx",
+      "size": 36032,
+      "mode": 493,
+      "sha256": "dc3d542f632a3e44258dd83e111fe8729a7591b45b789801735435be3c71de82",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceGnmDriverForNeoMode.prx",
+      "size": 65680,
+      "mode": 493,
+      "sha256": "fadf7c4d1ce2d8c80633cedcafdb881c89b01f4bf38e3972d7a7d81adc56a5eb",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceGpuCapture.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "564f10744bbb31f97513b0ebac5c61ec544f58972f53e45a6fd384b35acf017d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceGpuTrace.prx",
+      "size": 31408,
+      "mode": 493,
+      "sha256": "968f05375981ed3d12ad9348030fae80735e6bd7559a3dcecfccad03c86c9950",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceGvMp4Parser.prx",
+      "size": 52304,
+      "mode": 493,
+      "sha256": "3856db62462ea9f88d5797c58707e1fc8f5fc8f0126d190c42073a817a2cfc53",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceHand.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "c013fbfc48dcd6bf52bd0d5d825b333fb445ea2584c1c403d18b1bef4b965802",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceHandTracker.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "f75d7490806e3a36a7e6aedf1d0b8b2cf8bd38d2cd0ff5837c4c59c3b320cc0f",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceHdrScopes.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "c120378433339d9bcf2a270e940a0117289a4586915fab864e17884b22593f8d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceHeadTracker.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "eac0eaae503709ec6adaa11ad8b32a56adb794c71a64522fc72a0a95fa6da5ca",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceHidControl.prx",
+      "size": 51616,
+      "mode": 493,
+      "sha256": "41c84e25b4dddbc93d5540aebba0dc50d6ee564fdcd127508e87bb0f0ae2fde4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceHmd.prx",
+      "size": 66176,
+      "mode": 493,
+      "sha256": "7fb0f8e07995c6db082d2e9de5ec8ca4724af242e51535abe3ae877612796f0b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceHmd2.prx",
+      "size": 81264,
+      "mode": 493,
+      "sha256": "3f885b2c39e1b24643c423210e07d88597d99c8864fb07c326484faf430ed2e3",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceHmdSetupDialog.prx",
+      "size": 31504,
+      "mode": 493,
+      "sha256": "d4a8511315e7cb1d89acdeb84a6589491d78c5a3d8781b35d586d9d8084611c4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceHttp.prx",
+      "size": 242448,
+      "mode": 493,
+      "sha256": "6db577894c76aac27b773c4ac7e62efa3f503ea844b71bd3970af978d5fafe0b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceHttp2.prx",
+      "size": 509296,
+      "mode": 493,
+      "sha256": "134e79cc395fa67ec3a13a498dda2401dca8ee7729cbbf4a208118cb341f4cf7",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceHttpCache.prx",
+      "size": 157248,
+      "mode": 493,
+      "sha256": "87fe2bcd7ff7f9079df9de6c345f1f63144cac0816696ab9532e73d832dfd8b7",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceHubAppUtil.prx",
+      "size": 31152,
+      "mode": 493,
+      "sha256": "7ce0ae0016a4e23a80270ab4f7f4c811f920f3b38e83131b16ffcd01aa352e5f",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceIcu.prx",
+      "size": 4947040,
+      "mode": 493,
+      "sha256": "c13810fbeb35f37c20682096af75b8a0a03dcc20251875c3244302a998df5251",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceIdu.prx",
+      "size": 38416,
+      "mode": 493,
+      "sha256": "29a4f6fb6ef6bdd8b7b769a5756e380ad186a5f62ee4c2631cb05051f8f54cd3",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceImageUtil.prx",
+      "size": 41024,
+      "mode": 493,
+      "sha256": "ade46a141c3596cedc1a36231458fce09ee0e194007a9a70a3d9cc7057938e5f",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceIme.prx",
+      "size": 277200,
+      "mode": 493,
+      "sha256": "5af9cb4dd944322461ace1745b75cff164db8263d292c448fc01e4fdd9290ca0",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceImeBackend.prx",
+      "size": 271568,
+      "mode": 493,
+      "sha256": "eace73fa44139d8b9b3b6b0d8db81d9450dfbaade02fe27b542a8e3a518530c7",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceImeDialog.prx",
+      "size": 81712,
+      "mode": 493,
+      "sha256": "14fdc057bfc4fa9907259afbf834381c88cc3790b3089e99582e99e00fad5cfc",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceImeDialogVoiceDictation.prx",
+      "size": 31024,
+      "mode": 493,
+      "sha256": "27be33f4686fc709308e2b8263112d2cd9e7616f86a8fea38747b1cc6d1bb7aa",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceInvitationDialog.prx",
+      "size": 48640,
+      "mode": 493,
+      "sha256": "a6c546b3e38f2aa40e9dfedc19295a80d971f198270e9bbd0a6bcaf479726442",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceIpmi.prx",
+      "size": 48128,
+      "mode": 493,
+      "sha256": "e57e346fd5fafa01d3ac8134673ea4fad7e39fbdef5456a6f0fac2f4e72f6069",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceJemspace.prx",
+      "size": 426112,
+      "mode": 493,
+      "sha256": "dfe78940b9722b7d7ff7859ce023a86e6713a423af6f7c87fabbdef3dc24d559",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceJitBridge.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "1bf5bf5bb4444ae612abeb1ae095a80de17c68cfc6e9b160757362e771d278a2",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceJobManager.prx",
+      "size": 76576,
+      "mode": 493,
+      "sha256": "f4d50a33f44de07162b3e381a2caba972fde5b6b8ec2c292722255bde760eaa3",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceJpegDec.prx",
+      "size": 1182256,
+      "mode": 493,
+      "sha256": "488b951c98a04259ba16f972f6ae3094ee1c863a5b2d01eb73da492762b5222e",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceJpegEnc.prx",
+      "size": 1168704,
+      "mode": 493,
+      "sha256": "7df63cda40f19d87e0efaa78f5033b1067c820784f5997c802a590128a9003d4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceJpegParser.prx",
+      "size": 1195424,
+      "mode": 493,
+      "sha256": "f53a11b92cc583525449768016cd57a9e7e35adc2f7b16a24d0357411fb256e2",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceJsc.prx",
+      "size": 480304,
+      "mode": 493,
+      "sha256": "5d87b9783f73e45af10ed1fb21894e109ab15a53a01094fcb08d02b983b89111",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceJscCompiler.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "fb252f190f0d0bcc7efa13e935b6b00da9af9d5b356baf5cdddc070301cfc16c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceJson.prx",
+      "size": 89152,
+      "mode": 493,
+      "sha256": "0ae4fe3a1304ba5eb03e93cc8aa74316406395f739ea94eb5beb1103d6b20bef",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceJson2.prx",
+      "size": 195152,
+      "mode": 493,
+      "sha256": "88b2c8d9417a731a0686f831082f38eff1f73d8d7049edd2b2d137da7f8bd923",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceJxr.prx",
+      "size": 632272,
+      "mode": 493,
+      "sha256": "3236768cfae5ebc0da6be118482100da84419e1866cf691b72ee9d1f37b01db6",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceJxrParser.prx",
+      "size": 32288,
+      "mode": 493,
+      "sha256": "67331f88c9b7119049c4014667a4c9543b2da87c1f647a4b295871964ce5ca31",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceKbEmulate.prx",
+      "size": 31056,
+      "mode": 493,
+      "sha256": "788fdd443adfb256c129cab6a6912c0882bf8c42e86db6d43d0b7397121bc920",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceKeyboard.prx",
+      "size": 48432,
+      "mode": 493,
+      "sha256": "8ccd613c2da0f79d261260cf1bcc38f8cbb88f6ac32afbddbcec07f30e74f987",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceLibcInternal.prx",
+      "size": 713808,
+      "mode": 493,
+      "sha256": "6415e9eee2c3cc13acdc321f6e2390d7e6dd4160fee95588a7a095dabfbe575a",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceLibreSsl.prx",
+      "size": 1670784,
+      "mode": 493,
+      "sha256": "d154a7fce58273097fb1d8e42abd2bb18559c1baa3f906b3672495a82281e928",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceLibreSsl3.prx",
+      "size": 1487056,
+      "mode": 493,
+      "sha256": "4dcb8d7772325d494e4b998ec66d457904ba5e7fcd9c2bcd41ffa25aea000c3c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceLoginDialog.prx",
+      "size": 31600,
+      "mode": 493,
+      "sha256": "d5fce8c7061b1bc9b2c2eb61b096ce8eae48049e302f11604a652f2d59e1b610",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceLoginMgrServer.prx",
+      "size": 34592,
+      "mode": 493,
+      "sha256": "3a6d5dcfa26f4fb7a7c2c1f6b75508767000eb1c7baca11e92eba74ea326d85e",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceLoginService.prx",
+      "size": 31408,
+      "mode": 493,
+      "sha256": "fa745c1a70a229381c26c59790e2530d2d55c38385e4c585c883f83b7f8a3016",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceM4aacEnc.prx",
+      "size": 36576,
+      "mode": 493,
+      "sha256": "0fa4553191c26669c15fb9e71db7d55da74a60a913862b8d26f33745cd3ab9c2",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceMarlin.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "9f2d2e0b464debfe9936d4c0c252f5284594f220a63f6265c83d761acd0046c7",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceMat.prx",
+      "size": 38176,
+      "mode": 493,
+      "sha256": "cfce0c8829ff7ecc75bde43e52b55bcb394b4fdff985fb60cfdfe2f3c9b11a8f",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceMbus.prx",
+      "size": 50128,
+      "mode": 493,
+      "sha256": "0ad6e58fb6642340197089d2071e30541d90ff3505c225513263a3be09d13761",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceMediaAppSharedStorage.prx",
+      "size": 34192,
+      "mode": 493,
+      "sha256": "ca4d633fd8243eaedfdb77d62272f0db4317a17558bd1b06ececaab305356857",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceMediaFrameworkInterface.prx",
+      "size": 62480,
+      "mode": 493,
+      "sha256": "44202c1ccaa4d4dc0164df0fae997c0558f1575be2ca60bd607713e3e72e3d6e",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceMediaFrameworkUtil.prx",
+      "size": 31472,
+      "mode": 493,
+      "sha256": "fa180c80bbd813432ac61865abd6b8a0b450caf0d30ca441c25d26373808b140",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceMetadataReaderWriter.prx",
+      "size": 47632,
+      "mode": 493,
+      "sha256": "51303a752d81cf4758af69a31565b0cbd3f52925d0a712af3840c4c2db0ced77",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceMouse.prx",
+      "size": 50064,
+      "mode": 493,
+      "sha256": "afb3ebf7e6fff3fb63c3839044ecba88ebcc9237254c4051bcdcb79d65e42af0",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceMove.prx",
+      "size": 47584,
+      "mode": 493,
+      "sha256": "60e9d28aaf1f9eae10964069ecd0790ec6d2f3d657d7dee42c2ad70284aafb60",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceMoveTracker.prx",
+      "size": 32944,
+      "mode": 493,
+      "sha256": "f97bc9ee3a5206f2358f675e155f799e97feb08fc98f0923d4abbe315337724d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceMsgDialog.native.prx",
+      "size": 48480,
+      "mode": 493,
+      "sha256": "3a96c6b9766d8b875a5fc8a641789dce93a46367b4a9cbd5cc96bff3ad129d42",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceMsgDialog.prx",
+      "size": 58768,
+      "mode": 493,
+      "sha256": "ef77f15090c308c34141ead74bc9eb749ebf165b840adeed13956bfce0a5cd6d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceMusicCoreInterface.prx",
+      "size": 32400,
+      "mode": 493,
+      "sha256": "7a822ceb5081a56df0836d124f40b1b6da511bc6134bbe47b4b457cc18057de9",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceMusicFrameworkInterface.prx",
+      "size": 37408,
+      "mode": 493,
+      "sha256": "b003c3338992158d7994c1bbc678d8994653e76a9570721692b92fbe215aa2f0",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNet.prx",
+      "size": 257872,
+      "mode": 493,
+      "sha256": "58670c07b359af9613c6652905786cec9a90b2263bfb02714bbf7e06fe6050cb",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNetCtl.prx",
+      "size": 98144,
+      "mode": 493,
+      "sha256": "ce175f0168054e50eafb6d780d0fc1b8babf08b21d64ecec3cfccf0b73bc3b5f",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNetCtlAp.prx",
+      "size": 41136,
+      "mode": 493,
+      "sha256": "c84d3b5bcad5c12cc8a5979083b53686327bdb736b9236cbd93bda7617a9a798",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNetCtlApDialog.prx",
+      "size": 31824,
+      "mode": 493,
+      "sha256": "d24a9f3272bb1b2fd74bc98f025cb80c26d75591e87e1ebf6c30b12cc8c67a73",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNgs2.native.prx",
+      "size": 529104,
+      "mode": 493,
+      "sha256": "c1c89fa37e67f5f35a244cc25fb110c8fcd92e4771f9354f234da22b7e3367b6",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNgs2.prx",
+      "size": 520368,
+      "mode": 493,
+      "sha256": "32ba7805753ed3dc39054c3900a9fb532ce0fbf90bdf19e66ffa1bd341d8da76",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNKWeb.prx",
+      "size": 31600,
+      "mode": 493,
+      "sha256": "4897c24ed44d2d8a2e8547c488bfe9b89b5ea642bbbddc5a6e4bc558b1a728cb",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNKWebCdlgInjectedBundle.prx",
+      "size": 31104,
+      "mode": 493,
+      "sha256": "c14be85812b9a24d210585ab022bf16c0ad47933eacbd35e5c13b6e60ecaf87b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNKWebKit.prx",
+      "size": 6547280,
+      "mode": 493,
+      "sha256": "4bc168d795574cfba1bbaf7c4f067291e4cff2448691367bfea84aa4c91739c5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNKWebKitRequirements.prx",
+      "size": 2165312,
+      "mode": 493,
+      "sha256": "1eec8ffb40f2719bb1be03af5428cb0fbf59a80d65b1a066e6b9d7d9d577145f",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNotification.prx",
+      "size": 36512,
+      "mode": 493,
+      "sha256": "b117026a69411205a33bc46bf5dd50dc2d81be27e3c05db39e37de3d3506cb29",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNotificationClient.prx",
+      "size": 31008,
+      "mode": 493,
+      "sha256": "9c5ad4e8363d23d69bcae2b72804ff4b62f6147eed010505c78da39cf7b9c5ad",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpAuth.prx",
+      "size": 46368,
+      "mode": 493,
+      "sha256": "1253fd693fe1efe9b9e156c86248351cdabad3f504acf6ebbd35ff95e9fc855c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpAuthAuthorizedAppDialog.prx",
+      "size": 36256,
+      "mode": 493,
+      "sha256": "1e048f5608b2986a95eb434ca5d13fb298eb397da445525f024cd1bd9c54dd7c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpCommerce.prx",
+      "size": 46416,
+      "mode": 493,
+      "sha256": "8bc3536d9869f9c15bbff4d8467a7c485eeba9618d501b8c094115cb36257c4d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpCommon.prx",
+      "size": 220688,
+      "mode": 493,
+      "sha256": "db2489fdce58107dd0396a8f9fc86ba18e75242fe62efb9a1ae0a4d1cc1a4ef5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpCppWebApi.prx",
+      "size": 508752,
+      "mode": 493,
+      "sha256": "8ac3f11e033c772e485e9466f6e11f6406f6d03a67bad5a55d18c17c37e4d582",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpEntitlementAccess.prx",
+      "size": 65792,
+      "mode": 493,
+      "sha256": "99792eaff7636deb7896fc32149e9f94a8a139ca38c8a6430d489df15f01dde7",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpEulaDialog.prx",
+      "size": 31632,
+      "mode": 493,
+      "sha256": "f4316ab336bc7a889de040cb4311fa57cdea7e4ae8d6162b19eebeb53fd43419",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpFriendListDialog.prx",
+      "size": 35904,
+      "mode": 493,
+      "sha256": "7c787691d32e9bcb09e3fb4e431fa28e173501c03b90255db121c66b120784a5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpGameIntent.prx",
+      "size": 39632,
+      "mode": 493,
+      "sha256": "aa437370ee3808fcdbbb681de66a1e0943fd8d80e4d1a3d3586d3c3d68ae007f",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpManager.prx",
+      "size": 164672,
+      "mode": 493,
+      "sha256": "ff3d5fa17539f921d288733165c59094216f2af08fe0bf00ed9328866e1087b2",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpMatching2.prx",
+      "size": 61104,
+      "mode": 493,
+      "sha256": "cb6e9b1d6b20b81d3a3483999d52b1840fd24a8708bd78921e616857d100167c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpPartner001.prx",
+      "size": 37360,
+      "mode": 493,
+      "sha256": "1dff22ced993daf766aeffdf2d3fe6c829f375ab00e6ee3e348e39d0f694af71",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpPartnerSubscription.prx",
+      "size": 26816,
+      "mode": 493,
+      "sha256": "4f69287cae4ea3b7c418c311ebb2366439801527499411c0e7d36471c607133b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpParty.prx",
+      "size": 42368,
+      "mode": 493,
+      "sha256": "38a4f53f3dd6cca9955834c19b6d6b20fce2afefb12aca1ef19c843c19a672e4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpProfileDialog.prx",
+      "size": 48032,
+      "mode": 493,
+      "sha256": "72a791258379773e17685fd1678ba5e0436ad8a13bbde2061466af87ce2a9c89",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpRemotePlaySessionSignaling.prx",
+      "size": 37968,
+      "mode": 493,
+      "sha256": "977cc13ceeb1e5713db4eaaf3b48797dfe918835ddd184019010a70f24f588a1",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpScoreRanking.prx",
+      "size": 60768,
+      "mode": 493,
+      "sha256": "2f6fd1d51964171a3b653aef934cc722adf9d10744f841c16e33ae9346f13b74",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpSessionSignaling.prx",
+      "size": 47328,
+      "mode": 493,
+      "sha256": "bbdb5aa648d73840a37e4192eb205f2dd8e4d18759871eb337024d13c3a242fa",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpSessionSignalingCrossplay.prx",
+      "size": 41776,
+      "mode": 493,
+      "sha256": "cabc880f4da2948a3579aa7e23b72ff528c6ea9c9c19e32c59b9d522aac7b6e3",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpSignaling.prx",
+      "size": 56544,
+      "mode": 493,
+      "sha256": "7e9098ac841b9f15063649597fedd8ca54dd564bee93307d8125f259bc4ba928",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpSns.prx",
+      "size": 32384,
+      "mode": 493,
+      "sha256": "34e986e29abe7693f7b117de64379c4c8e757f511a727468fb488b161bddb7d0",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpSnsFacebookDialog.prx",
+      "size": 31568,
+      "mode": 493,
+      "sha256": "7cbac5eae4a014e5250799f0e8c162be01878d81a571ce670060a29e28b368cc",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpSnsYouTubeDialog.prx",
+      "size": 31648,
+      "mode": 493,
+      "sha256": "2b25575a6fa27791fb9f1d264a26613b116a2ae64698523cf3387f39c074ab22",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpSpeechToText.prx",
+      "size": 31712,
+      "mode": 493,
+      "sha256": "f60cc8ec714e3061ffdbd3ba5b14e53ec151515435005fade417c1365327048e",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpTcs.prx",
+      "size": 31632,
+      "mode": 493,
+      "sha256": "e4f26164ba40401b8a6ea62988466cbb205eed9c5b28485272628038b6daf991",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpTextToSpeech.prx",
+      "size": 32624,
+      "mode": 493,
+      "sha256": "715c73257cf0c492313893a24d8dee2cf63ee1171b688b9bb29e9041e3316903",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpTrophy.prx",
+      "size": 97600,
+      "mode": 493,
+      "sha256": "295382ee28aef3372dfcdfc30013ce4960afb07236eaa97060150282befa3590",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpTrophy2.prx",
+      "size": 275744,
+      "mode": 493,
+      "sha256": "42ee180fba7922bf11fcd33ba9ebe1ef8bf7bcf9d9df3348aa61569398ac127d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpTus.prx",
+      "size": 85792,
+      "mode": 493,
+      "sha256": "2980aa32605958170ade609b8a5c0b986987b9719e7705aeefeec2beecbe80b5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpUniversalDataSystem.prx",
+      "size": 190928,
+      "mode": 493,
+      "sha256": "3d802a4ebb50d4f71a51a4254dc6512770b626ad1830bad3d9fdf76d20bd3fdc",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpUtility.prx",
+      "size": 68496,
+      "mode": 493,
+      "sha256": "75be55a7c052c97b463c99c4d1d047faaaa396b055865b6015546a2abc17bd87",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpWebApi.prx",
+      "size": 82208,
+      "mode": 493,
+      "sha256": "61e80ded74670cc7b913b6d796e5f4cf28eb2f5f318073b87500a9b9d10b2717",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceNpWebApi2.prx",
+      "size": 61168,
+      "mode": 493,
+      "sha256": "f5e3e21cd06997dba81ed516e35b8078216486d96baa2f640459282b928c8da0",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceOpusCeltDec.prx",
+      "size": 270624,
+      "mode": 493,
+      "sha256": "1888deab83727437294d874d9509e5804031cc2bef87094cd4205c67cd12ee74",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceOpusCeltEnc.prx",
+      "size": 534496,
+      "mode": 493,
+      "sha256": "8679b97adc082298439f3a5fca4ff371809841d8c0894de785191e5cf8c656d2",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceOpusDec.prx",
+      "size": 276320,
+      "mode": 493,
+      "sha256": "f5fac6f5ea6673acb804ab2cfa00e10df58157ec320d556a896189e74bb862be",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceOpusSilkEnc.prx",
+      "size": 533968,
+      "mode": 493,
+      "sha256": "dd851522bd55832a78ba391697007ab272a4d8b0ffc03fad5a9af837193baa58",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceOrbisCompat.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "e8b4e65e91a1fb5c2edceaf511b29ee5041a62479381f3731dbffe1ebd9be1b6",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePad.prx",
+      "size": 202176,
+      "mode": 493,
+      "sha256": "797b9b2b62aaaa74c8a1a47496ff035265f5a49e38f39b8a9d996800ce7899eb",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePadTracker.prx",
+      "size": 36176,
+      "mode": 493,
+      "sha256": "04644f886f16b8a0742af9a68fb25696c3c9ce9ddd2893f8a608919db7993db4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePatchCheckerClient.prx",
+      "size": 31776,
+      "mode": 493,
+      "sha256": "f6237bddfa978dc19dd42b4489c9aef88f95cb02abff0c392212129c61c7a6e4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePerf.prx",
+      "size": 40400,
+      "mode": 493,
+      "sha256": "9ab31034ec23b0502245f4f5b703beaebfa61935eb77ce5090afed5ec747b175",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePfs.prx",
+      "size": 40816,
+      "mode": 493,
+      "sha256": "67dc530693c2405b111c47a3110025e7083b8c0f89dea7c46f8468618aee8247",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePlayerInvitationDialog.prx",
+      "size": 41584,
+      "mode": 493,
+      "sha256": "ac2934b3059a89cfa2060cb6a32f188388cdbd197efca3e4c390757a263dba00",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePlayerSelectionDialog.prx",
+      "size": 36208,
+      "mode": 493,
+      "sha256": "95414a979ddfa51a1559157fc99640b9ce66a76a02a1b9b3ce31ceda65c30c06",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePlayGo.prx",
+      "size": 592800,
+      "mode": 493,
+      "sha256": "337b4f32fb9ca5f9f21028250ac0d88a78c23c6c96b83f4e46b7c761979167b0",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePlayGoDialog.prx",
+      "size": 31568,
+      "mode": 493,
+      "sha256": "271ab86904a085d4610d11a3956593c6518652df8e0c6ae5abc8328b58e772ed",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePlayReady.prx",
+      "size": 38912,
+      "mode": 493,
+      "sha256": "a7900b1e81bc3fb9721b36c08114e1d4ae1fdd0c74b0cd99153d0f9c72c0dd17",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePlayReady2.prx",
+      "size": 36480,
+      "mode": 493,
+      "sha256": "859e2fb79a28da3970c2416036470d27135250a16db4586b95296c0c2d330b32",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePlayReady4.prx",
+      "size": 57824,
+      "mode": 493,
+      "sha256": "8a2c59590f480f3f7a3709d25c087bd63e76baf0102137aae8c311aca2d57deb",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePlayReady4L.prx",
+      "size": 32000,
+      "mode": 493,
+      "sha256": "54b2f7ceb285fd9f22b3d5e5a03015291dec4f3044bf921b6aea9d0065286052",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePngDec.prx",
+      "size": 390368,
+      "mode": 493,
+      "sha256": "159b8eb2e6c92ecb4444824ac28a1849026d2e158f3821f0d4bb83016ab4624a",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePngEnc.prx",
+      "size": 138912,
+      "mode": 493,
+      "sha256": "cb24941a2cecf261c648b25d17dd51a0500373d712eed351c73e8498d20be170",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePngParser.prx",
+      "size": 167552,
+      "mode": 493,
+      "sha256": "fe8485fa66c6782d912a1e2b232195d70d1586ccff91e474234b4323fce24620",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePosixForWebKit.prx",
+      "size": 119936,
+      "mode": 493,
+      "sha256": "7dd48e8d797d8bedc2710e9d666433a161d80b69b2662818c54a06d00243b9ea",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceProprietaryVoiceChatHelper.native.prx",
+      "size": 30976,
+      "mode": 493,
+      "sha256": "5ed403f65b4f1d176d25a3c55a2af02daa62ca02cf9dbea8ae54977b6e1a0ce5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceProprietaryVoiceChatHelperPrx.prx",
+      "size": 42432,
+      "mode": 493,
+      "sha256": "82054cfca0e8d0681ab6310a9d2cda78e6897ab43eca2e462cbe2099010d2005",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePs2EmuMenuDialog.prx",
+      "size": 27104,
+      "mode": 493,
+      "sha256": "9c6bb920a9700f59027fcacd3bb5123b8e055275840340fe3d19d1983984cc23",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePsm.prx",
+      "size": 65888,
+      "mode": 493,
+      "sha256": "129596ed9ca5bb199f307ba021152b012b4d88ed35552a6ea3b979fed8dfd504",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePsml_debug.prx",
+      "size": 38800,
+      "mode": 493,
+      "sha256": "0587138aa62177d88643fa50d568bf65d84965785914223477eded6285e46201",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePsml.prx",
+      "size": 38800,
+      "mode": 493,
+      "sha256": "31f1f46051670c226bfab6b3c61febb8c331588550d732f13ca1767d28ee0d58",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePsmUtil.prx",
+      "size": 31168,
+      "mode": 493,
+      "sha256": "ab6ec23f49b8c0e2d78a37b8841a3a45a2a22dbaf5cac806ec176999c50670fc",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libScePSNowGkp.prx",
+      "size": 31504,
+      "mode": 493,
+      "sha256": "bbec68a15507311d959c48b994b77097308c43a90e4b61cf5c705db8b7d32ef4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceRandom.prx",
+      "size": 31232,
+      "mode": 493,
+      "sha256": "e9e0c646447bc37295fa0f724d66a164d645b128d340857fbf2fe2c717e2a6a1",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceRazorCpu_debug.prx",
+      "size": 31136,
+      "mode": 493,
+      "sha256": "d459b7ae3b13e6ee99b20641e5a313e45a72ee8d0a5448c81983906deca6330c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceRazorCpu.prx",
+      "size": 39408,
+      "mode": 493,
+      "sha256": "2478d8f36be1ce5ba89e4342cdbe1ae12ec5edfd464d7932b1a3d7181e3172a2",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceRegMgr.prx",
+      "size": 57472,
+      "mode": 493,
+      "sha256": "d5307cdf98adade7827177d1cfc1bab420ceb4f883c3d9c12d28bf9adb87d96d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceRemoteplay.prx",
+      "size": 43376,
+      "mode": 493,
+      "sha256": "fcf05a17b05bd9313bc3447aaf5204466f8ec2ca8657d0a4febf8563c6577bbb",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceRemotePlayClientIpc.prx",
+      "size": 33888,
+      "mode": 493,
+      "sha256": "16d76e73ab51f640e5478c956e35518611c624fc1b5e1d1521554d32906f242d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceResourceArbitrator.prx",
+      "size": 32928,
+      "mode": 493,
+      "sha256": "0746ca42bed089998844314fdc967b7f1677e709f8841228f243cc7f22a19c03",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceRnpsAppMgr.prx",
+      "size": 33360,
+      "mode": 493,
+      "sha256": "0015f017ebd821ae74c5008f730ae5a90ab2bdfc7d034d67f221d474487a42ad",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceRnpsBundle.prx",
+      "size": 31200,
+      "mode": 493,
+      "sha256": "c99bc2da8611548c9b4ee5deae6fe742611f49634f7d44185d36f9ac80c8f14c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceRnpsNKInjectedBundle.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "6ff6136003ca9167b28ac64c472e3ed8f3ab808527e90f8998d89cb335ab40c2",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceRtc.prx",
+      "size": 67600,
+      "mode": 493,
+      "sha256": "3de4e0bd2dfdde011819420e94995094d7c78d32fc50959072269853387b1a19",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceRudp.prx",
+      "size": 85344,
+      "mode": 493,
+      "sha256": "64a0d333187d677be7a1a1816521637a69027bd26caac84cd5453606acd446f5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceS3da.prx",
+      "size": 35616,
+      "mode": 493,
+      "sha256": "8f0e3c0ee4bf8d0cf0dc54fbdd15a1154ee19044fecf9c69eef062bdab009cd8",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceS3DConversion.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "acbbb5d83ba8d6f0be45cc6ac900f1691c6f5af594c8e905b8447937a4a03a5b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSaveData.native.prx",
+      "size": 279616,
+      "mode": 493,
+      "sha256": "ae69911b1fd880e492a24b06b76cc1705b96454ca5198166938bafc47ca3c8ef",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSaveData.prx",
+      "size": 282752,
+      "mode": 493,
+      "sha256": "aa2201c71f17af00ca4942c25d7edaf5f906be3f4dbf26ed21bd9c1ee209b42c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSaveDataDialog.native.prx",
+      "size": 36864,
+      "mode": 493,
+      "sha256": "8d7c1dd1218d0f184ad5289b103ac21ac08a0707a5833852e7111987e9858c53",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSaveDataDialog.prx",
+      "size": 36896,
+      "mode": 493,
+      "sha256": "ff9f7092663095afa95d3f13f213cd1ed9c8948a4c4b31891eef6a14a25f0975",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceScm.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "8c392b2d12b1aae97a2e18e4a557bf20a409568da58319374e253723c716c40b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceScreenShot.prx",
+      "size": 43104,
+      "mode": 493,
+      "sha256": "58fee9f2fb10673cdb96ff761f81c22f02feb1601a5ab5a7039c1a9a8a836f84",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSdma.prx",
+      "size": 73584,
+      "mode": 493,
+      "sha256": "fbd6efce56dbd10c2289e0b5118cc9483b54849753d007bf7a6b54d0d235b977",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceShaderTranscode_minimal.prx",
+      "size": 31008,
+      "mode": 493,
+      "sha256": "e225063540bd803f232cd853f0ac46cc341d2299a6ca3342d6675fe025555e84",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceShare.native.prx",
+      "size": 30960,
+      "mode": 493,
+      "sha256": "c07490d68d5d9aa65ef81ef0a5e3cd243fad72a550caa942a43495edaba61e17",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceShare.prx",
+      "size": 43424,
+      "mode": 493,
+      "sha256": "9239a0f0d0c852daadcd73deca8afdc159abea48d8aca6fddaeefe30a78b68a0",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceShareFactoryUtil.prx",
+      "size": 31408,
+      "mode": 493,
+      "sha256": "f67e9d21378ac946d053aa5f1e38e279ad125726af5843371d75534965829643",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceShareInternal.native.prx",
+      "size": 37584,
+      "mode": 493,
+      "sha256": "4d7cff57636d9a3f47c398162bbaaed9c88d53d8946babeba940a0dfa643a511",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSharePlay.prx",
+      "size": 42064,
+      "mode": 493,
+      "sha256": "e441f03e1134976231afab9897b12f0a93adeecb27c3cf880fdc6d599ce32f13",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceShareUtility.prx",
+      "size": 41888,
+      "mode": 493,
+      "sha256": "abe9b67a81e99b027bb2ec06e0ddc6e56b600a7efdb1bfe11508ccd64af4894e",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceShellUIUtil.prx",
+      "size": 37504,
+      "mode": 493,
+      "sha256": "492fc53a844895451c3ff6e84578834405fc70cd57b416fd418898956e46e88b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSigninDialog.prx",
+      "size": 31472,
+      "mode": 493,
+      "sha256": "b5a1305097c6bad5581a9c45a96fa8b3096145dc86e15ccf5c3beb773b586be4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSisrSys.prx",
+      "size": 31040,
+      "mode": 493,
+      "sha256": "e31f3cf4b79b9365947998efb85e67be52a32349975260cbca37a87b04af58ae",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSmart.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "bd6d050de32c631d3d882579b5716d01b164039fb2a294ca73ebecb03b222195",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSocialScreen.prx",
+      "size": 32064,
+      "mode": 493,
+      "sha256": "2a281ffb9430ef94a972771b8124f4bd4dbd51dd45536cbeabb6fbc1e3d161f3",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSocialScreenDialog.prx",
+      "size": 31552,
+      "mode": 493,
+      "sha256": "e5df285cd76fac4ad447b26881238488bf45e529cc0613cb33b17e6c26f51125",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSpSysCallWrapper.prx",
+      "size": 41328,
+      "mode": 493,
+      "sha256": "e35b90d3b8f7227be9dee246d5dd3b35dbcc5eaa91523649f134153bf2a4f650",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSrcUtl.prx",
+      "size": 42944,
+      "mode": 493,
+      "sha256": "f830348b24e7a712c66a6e950522bd4634495839ce3fc7357b0d79e39d6fb942",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSsl.prx",
+      "size": 756112,
+      "mode": 493,
+      "sha256": "693f4a8172c93a4953f4eb236541615903f0d2db05535406d6cae34327f2c3b4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSulphaDrv.prx",
+      "size": 31776,
+      "mode": 493,
+      "sha256": "11cd2cfa4d4800a89a41403cb976b738abf35e6df89212f60e9f25ed10e5b7b4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSysBridge.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "1e595340081c84e3b70cc8f1c17544f1a9504ceefa8e1278929ec8aac040000f",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSysCore.prx",
+      "size": 37568,
+      "mode": 493,
+      "sha256": "a4c08619957284a3c86afd5a58b6428d2148980663208eb0dc09e3a2f624c451",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSysmodule.prx",
+      "size": 89408,
+      "mode": 493,
+      "sha256": "8f27ece3dd310191bbbd9198ad98dd7873ae6e6fe3fb412a86412e9e52624fb5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSystemGesture.prx",
+      "size": 48416,
+      "mode": 493,
+      "sha256": "516c69ef4454bf09a7e5376512df48495445595b0e508b00e73d678583276acf",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSystemLogger.prx",
+      "size": 40272,
+      "mode": 493,
+      "sha256": "fd18e9e117264d5a0259994dca76e68affe82419221bfc72a8f606be11cfa876",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSystemLogger2.prx",
+      "size": 42496,
+      "mode": 493,
+      "sha256": "32d2559f194daa1e26d31024530d160e4531b864592c0df99727f985d39070df",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSystemLogger2Delivery.prx",
+      "size": 31472,
+      "mode": 493,
+      "sha256": "f7ed128a1d5612bd78c29ba8bc731e14cba5c1c22d643caefd423186cdc1a8f6",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSystemLogger2Game.prx",
+      "size": 31248,
+      "mode": 493,
+      "sha256": "3995f64f022a9d8f5298cc308d549e871bbe646324ffa419a232c269bc079ae9",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSystemLogger2NativeQueueClient.prx",
+      "size": 61184,
+      "mode": 493,
+      "sha256": "a434b52bc91db101b36755a2b2c7f02bbd77eac1726df04420128cca9c5c90f7",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSystemService.prx",
+      "size": 263152,
+      "mode": 493,
+      "sha256": "8a30cc8db6c86eac08a08c0ea6486a5cfcb9ef809bb506e2a92a40d4c933bc37",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSystemTts.prx",
+      "size": 31696,
+      "mode": 493,
+      "sha256": "73e21e922cc7950468267df176942ac9b574693c74660ae837e0f396fec1feca",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceSysUtil.prx",
+      "size": 41808,
+      "mode": 493,
+      "sha256": "60ad2cc080cd68890462cc21260fb82f504e712be49e447248aebe9215f0c785",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceTEEClient.prx",
+      "size": 32704,
+      "mode": 493,
+      "sha256": "af8375dcfcf487baf7fbdb2862a8ab7db443448b8bb52d3ebd8679d875d7068e",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceTextToSpeech.prx",
+      "size": 32032,
+      "mode": 493,
+      "sha256": "c6c378c03d854a8afd879c6b5da97754eeb358dd93b405c2a94103a8ebdb7e67",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceTextToSpeech2.prx",
+      "size": 27552,
+      "mode": 493,
+      "sha256": "5c5aee2d6c81abe7ba5d9dda1f343421525db9253be3d73075916609637bc108",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceTtsCoreG3Bc.prx",
+      "size": 34400,
+      "mode": 493,
+      "sha256": "d5a311f9d8f3501a483f5621980ddbc84e0e0805acbb1d85f17543d1b715b8f0",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceTtsEngine.prx",
+      "size": 31696,
+      "mode": 493,
+      "sha256": "5f6d5b46c66d9c93e0bdbf8ee73a4c6fead32fdbcd28da5ea5e9261b6c391a8b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceUgcBgUploaderClient.prx",
+      "size": 32960,
+      "mode": 493,
+      "sha256": "e80ab6494e6ddf81dfb6aea02709626707f704d9574a4cda17262d4933bdcffe",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceUgcServiceS3.prx",
+      "size": 32608,
+      "mode": 493,
+      "sha256": "0d6fe5600a4e1a1f410aab29057b1bae549c4b631d12446b5ccd6b231d03c75f",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceUlt.prx",
+      "size": 147904,
+      "mode": 493,
+      "sha256": "c6c2f879e0ea4966705f41a29a6aef2100f343c88dcf61d6587bfd150dd5d4ea",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceUpdateService.prx",
+      "size": 35776,
+      "mode": 493,
+      "sha256": "6c946d7501efa5521a46de5302509f7da6c6896fb4b7dbf10d16f65df0c53514",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceUrlConfigResolver.prx",
+      "size": 46512,
+      "mode": 493,
+      "sha256": "9449ab06a824b9c5aa1ef0087c30238b1f7a1d8f2d90db516f3e17f811b94b25",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceUsbd.prx",
+      "size": 213232,
+      "mode": 493,
+      "sha256": "b883a59b9b83dbd8428869c0ff3e423e37cc429f6df8e34d0d18f6511d1589f5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceUsbStorage.prx",
+      "size": 137808,
+      "mode": 493,
+      "sha256": "3e8810dfc8387312b858c3dbd78f5dc374c6652f3b2cfae8829fe2ce2d2e3be7",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceUsbStorageDialog.prx",
+      "size": 41248,
+      "mode": 493,
+      "sha256": "4e9808acdb6eea0b2670a4c852b79c994a0192091d6d23d479480f469dbfc49b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceUserService.prx",
+      "size": 185344,
+      "mode": 493,
+      "sha256": "98fd1b496d9e832f88c918e2d3f106798a863667b9d64b087d644d224f45d213",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVcodec.prx",
+      "size": 41408,
+      "mode": 493,
+      "sha256": "1aa684b5ed6eb843cf495d7edcaf048d3a8ecd8679f3986ed80eed0eacd4b9ec",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVdecCore.native.prx",
+      "size": 31152,
+      "mode": 493,
+      "sha256": "99e489a9dc108a1413389cf0e39da8e634787722a2199d198783cc724e6fbba3",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVdecCore.prx",
+      "size": 8813328,
+      "mode": 493,
+      "sha256": "9986d56eb3b8d883ecb0700edaec6819c20bb957a92ca79cc0452eb68258819c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVdecSavc.prx",
+      "size": 35728,
+      "mode": 493,
+      "sha256": "bdc25b977e5e05ff7e9650417c72640505bb2e6063511a6455f038b2d9d38a5c",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVdecSavc2.native.prx",
+      "size": 30960,
+      "mode": 493,
+      "sha256": "42ccab138facab9a4eb925bc803903e581a5dd35ba362f5f7be7b2fd4f932095",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVdecSavc2.prx",
+      "size": 45024,
+      "mode": 493,
+      "sha256": "ed13e13c6dabfda2493ae89a3ffde3590ed7395d91b4f7ba26f83339a790732e",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVdecShevc.native.prx",
+      "size": 30960,
+      "mode": 493,
+      "sha256": "42caad5455c4d827b4dc31aef84d61060de21025f6c7ae040bf7b561c78c18a4",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVdecShevc.prx",
+      "size": 41072,
+      "mode": 493,
+      "sha256": "b8bbe807e32695f3708f0ee8a97e343b0cd993176bd95e0398e404228dd4741d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVdecSvp9.native.prx",
+      "size": 30960,
+      "mode": 493,
+      "sha256": "99e546bb3cf585df9d6182a70940561834f529fe3e961309ade885fc7683c37b",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVdecSvp9.prx",
+      "size": 33024,
+      "mode": 493,
+      "sha256": "ff21d033750bd44faf9fc59aa077901eaf8d215d97a3164f90700ca19d9711bd",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVdecsw.prx",
+      "size": 81040,
+      "mode": 493,
+      "sha256": "b3cd3bec730316edc574a480e53e2b3567ccba1f9eaea09e551f08630015c7b6",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVdecwrap.prx",
+      "size": 36480,
+      "mode": 493,
+      "sha256": "0765f4965a708763885af2a058b3fd6ce3bb890612dc54932e1473650a5ff242",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVenc.prx",
+      "size": 37904,
+      "mode": 493,
+      "sha256": "245c764af139d2fc01d5111e138bb44865795ef24208e93d279075808ba1033a",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideoArbitration.prx",
+      "size": 35680,
+      "mode": 493,
+      "sha256": "67baab1dfe51932814e730ba6d557f5a9a85a0da89b35ad689739e94edbce3eb",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideoCoreInterface.prx",
+      "size": 31232,
+      "mode": 493,
+      "sha256": "bdec6e7a17a7d418d01ce24be1b2b70bdc72a04bbe47e3c59d27345c8ad3d159",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideoCoreServerInterface.prx",
+      "size": 40528,
+      "mode": 493,
+      "sha256": "b6c72d6f0bca40b069d00d9d3394fc5d7482229daa9e73988dc19f4d409b3dfe",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideodec.prx",
+      "size": 54224,
+      "mode": 493,
+      "sha256": "14dbb5e65003f78ca104fda646c74c73c2d4109d30542a163110e39f51d1db32",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideodec2.prx",
+      "size": 8916688,
+      "mode": 493,
+      "sha256": "5017c0b2b065f7919b392666024f3fe4ac632e2d537064367cc3d00a1d7e8af5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideoDecoderArbitration.prx",
+      "size": 40528,
+      "mode": 493,
+      "sha256": "f63650dea23d3c3d8c8b701c6bb07a7b42701156372b0b9aaef9062919c6ba99",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideoNativeExtEssential.prx",
+      "size": 37056,
+      "mode": 493,
+      "sha256": "7c3bd326566a9fec043965155ae9ee343aef8c117c6d0c1817aba6e5c66ef0c7",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideoOut.prx",
+      "size": 560432,
+      "mode": 493,
+      "sha256": "1003bc65431cd6e80afef7d7f24f67a1b4edde72e0b80f21def1ee005b402bb9",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideoOutSecondary.prx",
+      "size": 31424,
+      "mode": 493,
+      "sha256": "81605247240e2cb3df55989a89f619892cfd25dfa7ab7bf48c93d57fed48624d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideoRecording.native.prx",
+      "size": 37616,
+      "mode": 493,
+      "sha256": "ea37c4c5b86d3d7770eed4f02c8976329884067eb7472735d86805d1a148b184",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideoRecording.prx",
+      "size": 35728,
+      "mode": 493,
+      "sha256": "cb96fbf6f6f689f21553aaf226bd5cca76f5091ccfc07ece68f9be3a37491a31",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideoRecordingP.prx",
+      "size": 46848,
+      "mode": 493,
+      "sha256": "0eae27ca4293f41369b9154915217ae09bcd19a5a8e238e2c3ea1430fbbf8b51",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideoStreamingEngine_sys.prx",
+      "size": 31008,
+      "mode": 493,
+      "sha256": "6e09c9a88e1efa323f0143696dcd4dfe29285b519d6ee08ffc306f2ff571a027",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideoStreamingEngine.prx",
+      "size": 40928,
+      "mode": 493,
+      "sha256": "af6c114b23fadba65979672ca3dcf3293576d10ea33cc53e73e3909e94ba2511",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVideoStreamingEngineAudioOnly.prx",
+      "size": 31568,
+      "mode": 493,
+      "sha256": "6546ae951079b7d31a3f66e823bf7aae3feea94e1b8f0013a44c2b13d627bacb",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVisionManager.prx",
+      "size": 42048,
+      "mode": 493,
+      "sha256": "54ddc52be594f5aad4745db22a99bbaea1a3679bc969c328c42417a31d30d798",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVnaInternal.prx",
+      "size": 40800,
+      "mode": 493,
+      "sha256": "0cc234b12af23886270d71cfc0054cf6378826616513fe3d40c6d3343a47cca6",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVnaWebsocket.prx",
+      "size": 41040,
+      "mode": 493,
+      "sha256": "177eb720a60611922bad3b48b1301aa94c7a6be871e9f9eb5a0e741fe713a179",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVoice.prx",
+      "size": 63728,
+      "mode": 493,
+      "sha256": "45a19ecf25cd61c288f1ac3b1b6768c80351401d6fb0968c735c4c2c7f96472d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVoiceChat.prx",
+      "size": 53280,
+      "mode": 493,
+      "sha256": "439f9e31823c961b5c15062581536ddc7ba474e9c157113ea5d6ad2b2b6d7975",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVoiceCommand.prx",
+      "size": 32688,
+      "mode": 493,
+      "sha256": "425d8343c026f4bb6ebc23157876401e6cbd34f4344e45f694aa44fec434c4d6",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVoiceQoS.prx",
+      "size": 53488,
+      "mode": 493,
+      "sha256": "181648445a81230503fc769d004b38c59ea9a36ef6ea7d183530e039f30bae06",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVorbisDec.prx",
+      "size": 369104,
+      "mode": 493,
+      "sha256": "9cd4d0aef3edfed264fa5afbe43ac94fc369964eb70c594b14362574b5067c10",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVrHand.prx",
+      "size": 31728,
+      "mode": 493,
+      "sha256": "dbaca8a51b14758ff1f15333017d12cc9d78950e8db2e1cd8b38ed2f52ebaab8",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVrServiceDialog.prx",
+      "size": 31424,
+      "mode": 493,
+      "sha256": "87fe659f712ff647625eeca49cad1609f21f01158830f05a85a5e11ef57cbf8a",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVrSetupDialog.prx",
+      "size": 31616,
+      "mode": 493,
+      "sha256": "6e2f07627a3b7ea7bbd8ef5b2c34c97c3aefbf8e5397949a8e64f8c6a7d84779",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVrTracker.prx",
+      "size": 43664,
+      "mode": 493,
+      "sha256": "213da6cd7fa4db688b996207fac7a92a40d9d3d60fdb45edf256b1a9db575afd",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVrTracker2.prx",
+      "size": 58800,
+      "mode": 493,
+      "sha256": "5f1bcd2fa3665e2323d9be1afc397e4e77a089d355e56e22d14e8fa33c236abc",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceVsePlugin.prx",
+      "size": 35456,
+      "mode": 493,
+      "sha256": "4d0fa633a91624f17232b90e06ffc7622541c978134c020b222e24030299ae82",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceWeb.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "d36cc135e17169dbb5ed94306b189c3c81c97c6b390d82f0b3e3f73694a6a26e",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceWebBrowserDialog.prx",
+      "size": 46176,
+      "mode": 493,
+      "sha256": "c97beeec532182c38480baedfce24b552da9a0c594b4df407b2fc83877782660",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceWebKit2.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "ea43b95c8da0519377f4c830db55faef4a8ec93509891f08fea571c8fcd28b25",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceWebKit2Secure.prx",
+      "size": 30992,
+      "mode": 493,
+      "sha256": "a1749672ee0affbc4f85d939aba03a4799f898138c3781d396781ab9fc154010",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceWebmParserMdrw.prx",
+      "size": 32272,
+      "mode": 493,
+      "sha256": "69fe39a5963b55bd43c912d2bdc57907d4f0370b6488aaf3be50bc7c826e9738",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceWebRtc.prx",
+      "size": 31936,
+      "mode": 493,
+      "sha256": "9d869980b7124f72fd25afc43703f158c55129f5e70232f561c246a62601b272",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceWebTransport.prx",
+      "size": 42304,
+      "mode": 493,
+      "sha256": "ded09a8995a0b4a43e3e558301a170a753cc92e60aedcd20adcf41aa495f9f25",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceWkFontConfig.prx",
+      "size": 41248,
+      "mode": 493,
+      "sha256": "618d3a514fbe0a819e44c330183109c9160694f70b4c9a1f9010ba4456ac7364",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceWorkspace.prx",
+      "size": 32128,
+      "mode": 493,
+      "sha256": "7f6ab5a00af285944fa174402e69ca480f10b154f3aef6601cd99d1862f54c16",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceXml.prx",
+      "size": 272304,
+      "mode": 493,
+      "sha256": "5171bbed9bd83057dab1db2a4779a92f61b6ba2c1398352f92ed42a6ab315ef1",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSceZlib.prx",
+      "size": 103712,
+      "mode": 493,
+      "sha256": "45c13c0e877632dfa94fcca588e7fa566ef9c824414398cefd9b2415e74e51b5",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libSDL2-2.0.0.dylib",
+      "size": 1494512,
+      "mode": 493,
+      "sha256": "87137197f5abd0bf4a88389be6bb9c73c657cd080cc1e353b4abe496fef1aaba",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libwebrtc.prx",
+      "size": 1682064,
+      "mode": 493,
+      "sha256": "95217eac29e4b4fb9e03a4c9ae2d266d5e3b17fa2a71b36124ab15622ba41826",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/libwvoec.prx",
+      "size": 45040,
+      "mode": 493,
+      "sha256": "a9888349c78199d4f25577ece23874ae2e5437ec70e512ffa63949a24592c297",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/Party.prx",
+      "size": 32720,
+      "mode": 493,
+      "sha256": "936a0ecba6a0e1b89cfaf5ce1eeeaa24d4ccf01afd9b4377c65b6dcf4bc9481d",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "libs/ulobjmgr.prx",
+      "size": 31712,
+      "mode": 493,
+      "sha256": "1e95c3947764e8162ec968aafba284f54773eec9384317f475673cc5acd9791a",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "licenses/3rdparty-cairo-2.txt",
+      "size": 26533,
+      "mode": 420,
+      "sha256": "9e9e8608c4cdda51a78cc3a385f4ec9a2e4c96d5ecad74ac8bca5fca3e563b7d"
+    },
+    {
+      "path": "licenses/3rdparty-cairo-3.txt",
+      "size": 25755,
+      "mode": 420,
+      "sha256": "53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f"
+    },
+    {
+      "path": "licenses/3rdparty-cairo.txt",
+      "size": 1576,
+      "mode": 420,
+      "sha256": "67228a9f7c5f9b67c58f556f1be178f62da4d9e2e6285318d8c74d567255abdf"
+    },
+    {
+      "path": "licenses/3rdparty-curl.txt",
+      "size": 1088,
+      "mode": 420,
+      "sha256": "6fd1a1c008b5ef4c4741dd188c3f8af6944c14c25afa881eb064f98fb98358e7"
+    },
+    {
+      "path": "licenses/3rdparty-ffmpeg-core.txt",
+      "size": 26526,
+      "mode": 420,
+      "sha256": "b634ab5640e258563c536e658cad87080553df6f34f62269a21d554844e58bfe"
+    },
+    {
+      "path": "licenses/3rdparty-fontconfig.txt",
+      "size": 8616,
+      "mode": 420,
+      "sha256": "51a51aa9823704fd90bccc616cdd17ebabb5b2b3e9cbde886ca02c7002288067"
+    },
+    {
+      "path": "licenses/3rdparty-freetype-subprojects-dlg.txt",
+      "size": 1338,
+      "mode": 420,
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    {
+      "path": "licenses/3rdparty-freetype.txt",
+      "size": 2149,
+      "mode": 420,
+      "sha256": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b"
+    },
+    {
+      "path": "licenses/3rdparty-glslang-2.txt",
+      "size": 1731,
+      "mode": 420,
+      "sha256": "e6ead88c5894007be86546cfd24d6c0b9fafcbf832fc27d8330eb7d46cedc84a"
+    },
+    {
+      "path": "licenses/3rdparty-glslang.txt",
+      "size": 54705,
+      "mode": 420,
+      "sha256": "adb783e734e906d1f46db5df29991dbde84bdb0ceab502ac2febb44fe3c2b5f4"
+    },
+    {
+      "path": "licenses/3rdparty-harfbuzz.txt",
+      "size": 1971,
+      "mode": 420,
+      "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+    },
+    {
+      "path": "licenses/3rdparty-icu.txt",
+      "size": 27718,
+      "mode": 420,
+      "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af"
+    },
+    {
+      "path": "licenses/3rdparty-jemalloc.txt",
+      "size": 1709,
+      "mode": 420,
+      "sha256": "94aa2caa98c25d942f58b956c71dba6a99ff98fc3a31cbc669fe2a4cd0268b53"
+    },
+    {
+      "path": "licenses/3rdparty-jxrlib.txt",
+      "size": 1313,
+      "mode": 420,
+      "sha256": "c5f651028d89cdc3b3825d6571deebb58b6081c2465a3d061d8a8e1263de8ca4"
+    },
+    {
+      "path": "licenses/3rdparty-LibAtrac9.txt",
+      "size": 1068,
+      "mode": 420,
+      "sha256": "cdb280ff931233bdefef0dfdd1d884217d97cb24a96530a41ce7848790df86f7"
+    },
+    {
+      "path": "licenses/3rdparty-libfvad.txt",
+      "size": 1543,
+      "mode": 420,
+      "sha256": "78b16d4e803975e0c5d826339c607d0676192a40e2c510c10b2cb4ab4cde416a"
+    },
+    {
+      "path": "licenses/3rdparty-libjpeg-turbo.txt",
+      "size": 6077,
+      "mode": 420,
+      "sha256": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579"
+    },
+    {
+      "path": "licenses/3rdparty-libpng-2.txt",
+      "size": 878,
+      "mode": 420,
+      "sha256": "8876cdca96eb380d16d5ea32bf4529d85e87dedc7765ae2861a9bec7f34acbed"
+    },
+    {
+      "path": "licenses/3rdparty-libpng-3.txt",
+      "size": 1036,
+      "mode": 420,
+      "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+    },
+    {
+      "path": "licenses/3rdparty-libpng.txt",
+      "size": 5345,
+      "mode": 420,
+      "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+    },
+    {
+      "path": "licenses/3rdparty-libpsl-list.txt",
+      "size": 16727,
+      "mode": 420,
+      "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
+    },
+    {
+      "path": "licenses/3rdparty-libpsl.txt",
+      "size": 1060,
+      "mode": 420,
+      "sha256": "322392e6001b2b3b0fca705dc9f11f26e12441188ecde50eb1d22909980b2925"
+    },
+    {
+      "path": "licenses/3rdparty-libwpe.txt",
+      "size": 1317,
+      "mode": 420,
+      "sha256": "35bef295cedbbf179eaee14328002587a0e7dc08ebf3f15ea080a6f2815f0d7b"
+    },
+    {
+      "path": "licenses/3rdparty-libxml2.txt",
+      "size": 1289,
+      "mode": 420,
+      "sha256": "c5c63674f8a83c4d2e385d96d1c670a03cb871ba2927755467017317878574bd"
+    },
+    {
+      "path": "licenses/3rdparty-libyuv.txt",
+      "size": 1506,
+      "mode": 420,
+      "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f"
+    },
+    {
+      "path": "licenses/3rdparty-mbedtls-framework.txt",
+      "size": 29861,
+      "mode": 420,
+      "sha256": "11402351e38392230bb8934ba1095c0c0049a296c0f8821f76e4672dff54b490"
+    },
+    {
+      "path": "licenses/3rdparty-mbedtls.txt",
+      "size": 29852,
+      "mode": 420,
+      "sha256": "9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b"
+    },
+    {
+      "path": "licenses/3rdparty-mimalloc.txt",
+      "size": 1096,
+      "mode": 420,
+      "sha256": "82ade5d7d9b029044b5fbbc326207fc47c2d44ee4dd71e8a559c36d728217de9"
+    },
+    {
+      "path": "licenses/3rdparty-nghttp2-tests-munit.txt",
+      "size": 1106,
+      "mode": 420,
+      "sha256": "551a04ab9278e48e3d4ef8b0381ad54e54e84fac1a225c50247fa3669dfdef75"
+    },
+    {
+      "path": "licenses/3rdparty-nghttp2-third-party-mruby.txt",
+      "size": 1061,
+      "mode": 420,
+      "sha256": "07dc3c033f3f0ee600f76ac52211a04cbb67e722f8da44767687e86151586170"
+    },
+    {
+      "path": "licenses/3rdparty-nghttp2-third-party-neverbleed.txt",
+      "size": 1094,
+      "mode": 420,
+      "sha256": "5d9c50d175db903e7b777ca8a72f8f03cb9345e1ea6b0d466d83728a2a92d357"
+    },
+    {
+      "path": "licenses/3rdparty-nghttp2-third-party-urlparse-http-parser.txt",
+      "size": 1077,
+      "mode": 420,
+      "sha256": "79e6ba8b687cb54786207342b9b6fcee0ac10218453ed9009b84d949b2233cc0"
+    },
+    {
+      "path": "licenses/3rdparty-nghttp2-third-party-urlparse.txt",
+      "size": 1082,
+      "mode": 420,
+      "sha256": "2751a9e2545f4e971f7daf4e9fb3fb7a48770eac6b02d4f3cfa5ae3034f1c86f"
+    },
+    {
+      "path": "licenses/3rdparty-nghttp2.txt",
+      "size": 1156,
+      "mode": 420,
+      "sha256": "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a"
+    },
+    {
+      "path": "licenses/3rdparty-ogg.txt",
+      "size": 1466,
+      "mode": 420,
+      "sha256": "d2ab5758336489da61c12cc5bb757da5339c4ae9001f9bb0562b4370249af814"
+    },
+    {
+      "path": "licenses/3rdparty-opus-2.txt",
+      "size": 703,
+      "mode": 420,
+      "sha256": "7efb4989e0cd1b256229bdf2f09300c5d14e35db0e7476bfb87fac243498273d"
+    },
+    {
+      "path": "licenses/3rdparty-opus.txt",
+      "size": 1945,
+      "mode": 420,
+      "sha256": "01e1167d54a096d123cf6dfbbeb19587278845c6481d2d66d545669846079551"
+    },
+    {
+      "path": "licenses/3rdparty-pixman.txt",
+      "size": 2087,
+      "mode": 420,
+      "sha256": "fac9270f0987b96ff4533fca3548c633e02083cbba4a0172a3b149b2e4019793"
+    },
+    {
+      "path": "licenses/3rdparty-quickjs.txt",
+      "size": 1212,
+      "mode": 420,
+      "sha256": "96f73f9d2a16c21a36b418f06073be26e7d6d5e7c1bc99756b21a4f2c74ef171"
+    },
+    {
+      "path": "licenses/3rdparty-SDL2.txt",
+      "size": 884,
+      "mode": 420,
+      "sha256": "1c040b8271b37e5076359f8fd54240e371114112924d2df81ef87c7d6a1dfdfd"
+    },
+    {
+      "path": "licenses/3rdparty-SPIRV-Headers-2.txt",
+      "size": 17023,
+      "mode": 420,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    {
+      "path": "licenses/3rdparty-SPIRV-Headers-3.txt",
+      "size": 1087,
+      "mode": 420,
+      "sha256": "6d7c9e9d7d12c8d3753bdb24417b84819ba4d6c2f025c37948113d86dc81eef9"
+    },
+    {
+      "path": "licenses/3rdparty-SPIRV-Headers.txt",
+      "size": 23503,
+      "mode": 420,
+      "sha256": "ea43b1de38a6f90c488800d66dec1ed671e68cda530266bc96951fb5b6307613"
+    },
+    {
+      "path": "licenses/3rdparty-sqlite.txt",
+      "size": 3850,
+      "mode": 420,
+      "sha256": "ee6af51062b30d532991face5164136ae6f84e265ecf8abe89dc69dac45ca1e7"
+    },
+    {
+      "path": "licenses/3rdparty-stb.txt",
+      "size": 2510,
+      "mode": 420,
+      "sha256": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63"
+    },
+    {
+      "path": "licenses/3rdparty-tracy.txt",
+      "size": 1618,
+      "mode": 420,
+      "sha256": "27ab6b51e57f7e263a6e953d9c8984cd26e69d2f7606bde81e4b3048acf30732"
+    },
+    {
+      "path": "licenses/3rdparty-vgmstream.txt",
+      "size": 1314,
+      "mode": 420,
+      "sha256": "fcc26d35c4c4365e31f21734f846e4ee362ff0b57ba696085605a7b4768d8763"
+    },
+    {
+      "path": "licenses/3rdparty-vorbis.txt",
+      "size": 1470,
+      "mode": 420,
+      "sha256": "ec1815db59fcd302846df949d7424876cb2e2dc5ed1606c5fb0b36787b1cf43a"
+    },
+    {
+      "path": "licenses/3rdparty-Vulkan-Headers-2.txt",
+      "size": 11358,
+      "mode": 420,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "licenses/3rdparty-Vulkan-Headers-3.txt",
+      "size": 1084,
+      "mode": 420,
+      "sha256": "1ca3502222d967f3be5751c55f6b7ee735b5383909c3b501495f54b216dbf227"
+    },
+    {
+      "path": "licenses/3rdparty-Vulkan-Headers.txt",
+      "size": 458,
+      "mode": 420,
+      "sha256": "ac24e5ea920e4318e4d02c4086ae51f53cfb03feed06c18df1019e7ada1ec7bc"
+    },
+    {
+      "path": "licenses/3rdparty-VulkanMemoryAllocator.txt",
+      "size": 1099,
+      "mode": 420,
+      "sha256": "52df2c03d6cfc9ffec13c9d3626c530fc9ce0cbe41d5ea3d10cd46edeb1aeb38"
+    },
+    {
+      "path": "licenses/3rdparty-ZArchive.txt",
+      "size": 899,
+      "mode": 420,
+      "sha256": "efe6b7a9113e0dbe3a8922026fc72ae3ee835c163d182967a015783f7d72e562"
+    },
+    {
+      "path": "licenses/3rdparty-zlib-2.txt",
+      "size": 4479,
+      "mode": 420,
+      "sha256": "60ef26d755e81534829b19039ef6bbf51a135ed19808cd42cc49e1ac280817ea"
+    },
+    {
+      "path": "licenses/3rdparty-zlib-3.txt",
+      "size": 21682,
+      "mode": 420,
+      "sha256": "565ecded3f1592813404cc6915f894c883b8f5db3833ebfb644101531af9a6fb"
+    },
+    {
+      "path": "licenses/3rdparty-zlib-4.txt",
+      "size": 104881,
+      "mode": 420,
+      "sha256": "2c404dcaa08709c2a129aea18f3dad4fb5acc5cb52ef12b6223bf8e78c195801"
+    },
+    {
+      "path": "licenses/3rdparty-zlib-5.txt",
+      "size": 1662,
+      "mode": 420,
+      "sha256": "684411bd6fbcd5b377ca5a3e813e4195ac5e7db1976c8f975875b6204d1d6a8e"
+    },
+    {
+      "path": "licenses/3rdparty-zlib-6.txt",
+      "size": 284,
+      "mode": 420,
+      "sha256": "f557e63c059ed4fbee21d387d87b1173a78fcf2e460922b6c9c7ef199f8e14b1"
+    },
+    {
+      "path": "licenses/3rdparty-zlib-7.txt",
+      "size": 268,
+      "mode": 420,
+      "sha256": "b40b72f1726380f0575283b6a4a4bec781d4d3d994638b490a10b3156a10f508"
+    },
+    {
+      "path": "licenses/3rdparty-zlib.txt",
+      "size": 1002,
+      "mode": 420,
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    {
+      "path": "licenses/3rdparty-zstd-2.txt",
+      "size": 1549,
+      "mode": 420,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+    },
+    {
+      "path": "licenses/3rdparty-zstd.txt",
+      "size": 18091,
+      "mode": 420,
+      "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+    },
+    {
+      "path": "licenses/anyps5.txt",
+      "size": 17983,
+      "mode": 420,
+      "sha256": "de124e5a899ae4074ebf5c0f790494178ab66d310606b86203d67a6f3ef45168"
+    },
+    {
+      "path": "licenses/components.txt",
+      "size": 3113,
+      "mode": 420,
+      "sha256": "51d86eeb8b57774339686e8fd9e0543802b962348aacca1fd77a0b693606a629"
+    },
+    {
+      "path": "licenses/FidelityFX-FSR.txt",
+      "size": 1094,
+      "mode": 420,
+      "sha256": "db089274ce766da70f5b7d791029c3486f9f9e27c8c79c652689603d3192e802"
+    },
+    {
+      "path": "licenses/FreeType-2.txt",
+      "size": 17994,
+      "mode": 420,
+      "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18"
+    },
+    {
+      "path": "licenses/FreeType.txt",
+      "size": 6743,
+      "mode": 420,
+      "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f"
+    },
+    {
+      "path": "licenses/libjpeg-turbo.txt",
+      "size": 12799,
+      "mode": 420,
+      "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6"
+    },
+    {
+      "path": "runtime.json",
+      "size": 156876,
+      "mode": 420,
+      "sha256": "e0a87ab6bdf28d86c71d67e63794c59770d7e17bad6c447ccebcb0b76735df16"
+    },
+    {
+      "path": "source.json",
+      "size": 67599,
+      "mode": 420,
+      "sha256": "b448a8915aeff17ed27d7213feb00a18682955de84175352a46d4c54acb16552"
+    },
+    {
+      "path": "tools/relinker",
+      "size": 2304096,
+      "mode": 493,
+      "sha256": "b05d77edd70973b6a254ff1e5b2f7657981bbaa43ee94d00e37017cfe8812a37",
+      "architectures": [
+        "x86_64"
+      ],
+      "executionArchitecture": "x86_64"
+    },
+    {
+      "path": "tools/unwrap-self.cjs",
+      "size": 15721,
+      "mode": 420,
+      "sha256": "d9ea89b354dfc6e1b2058ac34d4e68d73c413b5236b9afba8a0abe87eab9a9a6"
+    }
+  ],
+  "redistribution": "bundle"
+}
