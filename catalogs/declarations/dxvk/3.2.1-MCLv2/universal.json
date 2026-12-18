@@ -1,0 +1,258 @@
+{
+  "id": "dxvk",
+  "version": "3.2.1-MCLv2",
+  "arch": "universal",
+  "launcherArchitectures": [
+    "arm64",
+    "x64"
+  ],
+  "minimumMacOS": "13.0",
+  "directoryRelative": "dxvk/3.2.1-MCLv2/universal",
+  "sourceRelative": "source.json",
+  "sourceSha256": "117a6e83637d3132246f1cb9b683e27b4c73c462dfe8a9e20e779bb4b698005a",
+  "manifestRelative": "manifest.json",
+  "manifestSha256": "002e9f12dc28ca2e2bb5adf016294f0659e9abecff45627d3c71991bc025108d",
+  "files": [
+    {
+      "path": "licenses/components.txt",
+      "size": 693,
+      "sha256": "a334375037fd35b91523b74813ef23a853cbde6026c99f0a263d50ddc8a90350",
+      "mode": 420
+    },
+    {
+      "path": "licenses/DXBC-SPIRV.txt",
+      "size": 1071,
+      "sha256": "0f8a5e687bea942a30a8e39b9915294fbe44eca866e71307a9b7083ee0e69ad8",
+      "mode": 420
+    },
+    {
+      "path": "licenses/DXVK.txt",
+      "size": 1074,
+      "sha256": "a5cb1a6ded7d2d7e92d550ba28edd21be2d1d4044662b399887351023e30ce64",
+      "mode": 420
+    },
+    {
+      "path": "licenses/libdisplay-info.txt",
+      "size": 1089,
+      "sha256": "15b396244e58830c5614b9394f4deccfe684970cd507f299383ab57ad339eedd",
+      "mode": 420
+    },
+    {
+      "path": "licenses/LLVM-MinGW.txt",
+      "size": 15141,
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "mode": 420
+    },
+    {
+      "path": "licenses/MacLauncher.txt",
+      "size": 1081,
+      "sha256": "cd6baee943e564e7f405204fd5ade2c995b45ff6dfe6f7609c020b07509a17f7",
+      "mode": 420
+    },
+    {
+      "path": "licenses/MinGW-w64-x64-2.txt",
+      "size": 12155,
+      "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f",
+      "mode": 420
+    },
+    {
+      "path": "licenses/MinGW-w64-x64-3.txt",
+      "size": 5905,
+      "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1",
+      "mode": 420
+    },
+    {
+      "path": "licenses/MinGW-w64-x64-4.txt",
+      "size": 2883,
+      "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+      "mode": 420
+    },
+    {
+      "path": "licenses/MinGW-w64-x64-5.txt",
+      "size": 1099,
+      "sha256": "fa7368d1f93d890c173177475d8ec7aff265a7d08f1f364d66f74d138978ce36",
+      "mode": 420
+    },
+    {
+      "path": "licenses/MinGW-w64-x64.txt",
+      "size": 2326,
+      "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f",
+      "mode": 420
+    },
+    {
+      "path": "licenses/SPIRV-Headers-2.txt",
+      "size": 17023,
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "mode": 420
+    },
+    {
+      "path": "licenses/SPIRV-Headers-3.txt",
+      "size": 1087,
+      "sha256": "6d7c9e9d7d12c8d3753bdb24417b84819ba4d6c2f025c37948113d86dc81eef9",
+      "mode": 420
+    },
+    {
+      "path": "licenses/SPIRV-Headers.txt",
+      "size": 23503,
+      "sha256": "ea43b1de38a6f90c488800d66dec1ed671e68cda530266bc96951fb5b6307613",
+      "mode": 420
+    },
+    {
+      "path": "licenses/Vulkan-Headers-2.txt",
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "mode": 420
+    },
+    {
+      "path": "licenses/Vulkan-Headers-3.txt",
+      "size": 1084,
+      "sha256": "1ca3502222d967f3be5751c55f6b7ee735b5383909c3b501495f54b216dbf227",
+      "mode": 420
+    },
+    {
+      "path": "licenses/Vulkan-Headers.txt",
+      "size": 495,
+      "sha256": "95ad366d23fadf701d355bc45fb8b82ae2d700239471d35d41286ac3b08ff903",
+      "mode": 420
+    },
+    {
+      "path": "manifest.json",
+      "size": 326,
+      "sha256": "002e9f12dc28ca2e2bb5adf016294f0659e9abecff45627d3c71991bc025108d",
+      "mode": 420
+    },
+    {
+      "path": "source.json",
+      "size": 267,
+      "sha256": "117a6e83637d3132246f1cb9b683e27b4c73c462dfe8a9e20e779bb4b698005a",
+      "mode": 420
+    },
+    {
+      "path": "version",
+      "size": 6,
+      "sha256": "3822728783049fc2f22a56d1ee74d62352c49fbf81c6b54b50830d6f61c3af22",
+      "mode": 420
+    },
+    {
+      "path": "x32/d3d10core.dll",
+      "size": 438272,
+      "sha256": "d5189d16037eb7ade34009a3a3862ea08cba20dec741897289766861843c360a",
+      "mode": 493,
+      "format": "pe",
+      "architectures": [
+        "x86"
+      ]
+    },
+    {
+      "path": "x32/d3d11.dll",
+      "size": 8368128,
+      "sha256": "b48c48ff33843623152533d990d52fb76fd24041d1acc1aa3ffa0b885d0b7cc2",
+      "mode": 493,
+      "format": "pe",
+      "architectures": [
+        "x86"
+      ]
+    },
+    {
+      "path": "x32/d3d8.dll",
+      "size": 1835008,
+      "sha256": "4f38a6dabe02e29a5dd17d885c0e4235f94a4b059e437a138ae9612e69ffea24",
+      "mode": 493,
+      "format": "pe",
+      "architectures": [
+        "x86"
+      ]
+    },
+    {
+      "path": "x32/d3d9.dll",
+      "size": 7483392,
+      "sha256": "59c92f9e2c9f6ff3059d077b2a7654f53249f0c83a25c2f9b5172f418a5b4abd",
+      "mode": 493,
+      "format": "pe",
+      "architectures": [
+        "x86"
+      ]
+    },
+    {
+      "path": "x32/dcomp.dll",
+      "size": 563712,
+      "sha256": "eaa0bd03ee68d9b6d53b37ee1fbe8a92c2774e77ae5ac672000fcf9a2d208e91",
+      "mode": 493,
+      "format": "pe",
+      "architectures": [
+        "x86"
+      ]
+    },
+    {
+      "path": "x32/dxgi.dll",
+      "size": 5603328,
+      "sha256": "b118fad31cc3ab953466d5de7a5a2e55d5fb6690883fdf5f030767c473c4cd25",
+      "mode": 493,
+      "format": "pe",
+      "architectures": [
+        "x86"
+      ]
+    },
+    {
+      "path": "x64/d3d10core.dll",
+      "size": 401408,
+      "sha256": "acac4aec3611bac63d4dae2671d1d7ae242433e26c37c85798f6d4d27c710a43",
+      "mode": 493,
+      "format": "pe",
+      "architectures": [
+        "x86_64"
+      ]
+    },
+    {
+      "path": "x64/d3d11.dll",
+      "size": 7974912,
+      "sha256": "0a4a4d3bfd1055fed1bfabfc669f6c6a51d6acbfdb152b66b7e36e53a880cfcb",
+      "mode": 493,
+      "format": "pe",
+      "architectures": [
+        "x86_64"
+      ]
+    },
+    {
+      "path": "x64/d3d8.dll",
+      "size": 1703936,
+      "sha256": "aa8df23572fab1bc87af60335aef20fb389e9d82bd299459aa32509ecdba8ec3",
+      "mode": 493,
+      "format": "pe",
+      "architectures": [
+        "x86_64"
+      ]
+    },
+    {
+      "path": "x64/d3d9.dll",
+      "size": 7122944,
+      "sha256": "3bfd6925e1c2000a39192e438e9a1d004792914231ae05ad1962f1fedf67babc",
+      "mode": 493,
+      "format": "pe",
+      "architectures": [
+        "x86_64"
+      ]
+    },
+    {
+      "path": "x64/dcomp.dll",
+      "size": 522752,
+      "sha256": "d3d6b34078e368a87252ddb451e9dd4b841f10d5ad7ae0ae5fc18e09e0a6fd72",
+      "mode": 493,
+      "format": "pe",
+      "architectures": [
+        "x86_64"
+      ]
+    },
+    {
+      "path": "x64/dxgi.dll",
+      "size": 5324800,
+      "sha256": "e14d963b1e778ecb6f93432ac173002359a312dede02aa83f78cfa2186348a3e",
+      "mode": 493,
+      "format": "pe",
+      "architectures": [
+        "x86_64"
+      ]
+    }
+  ],
+  "redistribution": "bundle"
+}

@@ -6,6 +6,49 @@
     {
       "schemaVersion": 2,
       "id": "dxvk",
+      "version": "3.2.1-MCLv2",
+      "arch": "universal",
+      "launcherArchitectures": [
+        "arm64",
+        "x64"
+      ],
+      "minimumMacOS": "13.0",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "002e9f12dc28ca2e2bb5adf016294f0659e9abecff45627d3c71991bc025108d",
+      "sourceSha256": "117a6e83637d3132246f1cb9b683e27b4c73c462dfe8a9e20e779bb4b698005a",
+      "updatePolicy": "manual",
+      "capabilities": {
+        "opaqueComposition": true
+      },
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "5daa0a7bab7b98805f914574a7d93fc7ded77015"
+      },
+      "asset": {
+        "filename": "dxvk-3.2.1-MCLv2-universal.tar.gz",
+        "sha256": "0f6d106461fc4e667a96fc4d39399799020a195d73070a97e7b9f0cf3e82f23b",
+        "bytes": 16702531,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/dxvk%2Fv3.2.1-MCLv2%2Funiversal/dxvk-3.2.1-MCLv2-universal.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "5daa0a7bab7b98805f914574a7d93fc7ded77015",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50282393570",
+        "runAttempt": "1",
+        "definitionDigest": "f6cf99078280db1c6f526a3bdf81bd61bfdc75203557361c781ff26d89afad50"
+      },
+      "tag": "dxvk/v3.2.1-MCLv2/universal"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "dxvk",
       "version": "3.1.1-MCLv1",
       "arch": "universal",
       "launcherArchitectures": [
