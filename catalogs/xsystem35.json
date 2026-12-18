@@ -7,6 +7,48 @@
       "schemaVersion": 2,
       "id": "xsystem35",
       "version": "2.20.0-MCLv10",
+      "arch": "arm64",
+      "launcherArchitectures": [
+        "arm64"
+      ],
+      "minimumMacOS": "13.0",
+      "manifestRelative": "manifest.json",
+      "manifestSha256": "d1043378c1f3f9b08e424acad80a504361d10c7a1fb87e2ad0dab4c4cb41be0b",
+      "sourceSha256": "d1043378c1f3f9b08e424acad80a504361d10c7a1fb87e2ad0dab4c4cb41be0b",
+      "updatePolicy": "manual",
+      "capabilities": {
+        "debugAdapter": "dap-terminal-nul-v1"
+      },
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "f1a10a31b3ab77c82d082708aae79ef099ff0e10"
+      },
+      "asset": {
+        "filename": "xsystem35-2.20.0-MCLv10-arm64.tar.gz",
+        "sha256": "82f63b4d0e4a25a312f5350ef3402939e26f4560dc2397c47da3c2d1ac1c6c8b",
+        "bytes": 7377659,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/xsystem35%2Fv2.20.0-MCLv10%2Farm64/xsystem35-2.20.0-MCLv10-arm64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "f1a10a31b3ab77c82d082708aae79ef099ff0e10",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50208793776",
+        "runAttempt": "1",
+        "definitionDigest": "97ad725ccd732179d14483a732160dcd0b5f4c9e6a9a311200755107ebadf23d"
+      },
+      "tag": "xsystem35/v2.20.0-MCLv10/arm64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "xsystem35",
+      "version": "2.20.0-MCLv10",
       "arch": "x64",
       "launcherArchitectures": [
         "arm64",
