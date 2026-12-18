@@ -6,7 +6,10 @@
 // - RequiresGuestFormatting is true for every format, so printf-family exports format through
 //   LibcDetail::FormatWindows over the guest list;
 // - HasGuestWideScan is true for every format, so fscanf and vfscanf scan field by field, taking each target pointer
-//   from the guest list. The string scanf-family exports already scan in process on every host.
+//   from the guest list. The string scanf-family exports already scan in process on every host;
+// - vsnprintf formats through LibcDetail::FormatWindows over the guest list, as on Windows. Its non-Windows branch
+//   passes *reinterpret_cast<std::va_list*>(list) to FormatBounded: an x86-64 va_list is an array, so that expression
+//   is the list itself, while on arm64 it loads the guest list's first 8 bytes (gp_offset and fp_offset) as the list.
 // The x86-64 builds are unchanged.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,5 +25,7 @@ export function applyGuestVaListOverlay(root) {
         'bool RequiresGuestFormatting(const char* format) {\n    if (format == nullptr) return false;\n#if defined(__aarch64__)\n    return true;\n#endif\n');
     replace('bool HasGuestWideScan(const char* format) {\n    if (format == nullptr) return false;\n',
         'bool HasGuestWideScan(const char* format) {\n    if (format == nullptr) return false;\n#if defined(__aarch64__)\n    return true;\n#endif\n');
+    replace('#ifdef _WIN32\n    return LibcDetail::FormatWindows(str, size, format, c);\n#else\n    return FormatBounded(str, size, format, *reinterpret_cast<std::va_list*>(c));\n',
+        '#if defined(_WIN32) || defined(__aarch64__)\n    return LibcDetail::FormatWindows(str, size, format, c);\n#else\n    return FormatBounded(str, size, format, *reinterpret_cast<std::va_list*>(c));\n');
     fs.writeFileSync(file, source);
 }
