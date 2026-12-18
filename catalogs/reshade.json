@@ -6,6 +6,46 @@
     {
       "schemaVersion": 2,
       "id": "reshade",
+      "version": "0.3.15",
+      "arch": "universal",
+      "launcherArchitectures": [
+        "arm64",
+        "x64"
+      ],
+      "minimumMacOS": "13.0",
+      "manifestRelative": "runtime.json",
+      "manifestSha256": "2fb3c36521686c2916a2f1dc053f624a0214eca7ce9fafb12b6002dbf4ff9516",
+      "sourceSha256": "d1e9cc0c14dee1bdec2245cd6ab12ceac7f25b1df43677c31cb8dcf5f3f72585",
+      "updatePolicy": "manual",
+      "asset": {
+        "filename": "reshade-0.3.15-universal.tar.gz",
+        "sha256": "f88822c9c07d6e575dacb2210d351c6fd5009f4df7e287547732fe82ccfe1c86",
+        "bytes": 62059886,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/reshade%2Fv0.3.15%2Funiversal/reshade-0.3.15-universal.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "45b0e31dfbbebec6b5382e49da87b7270762fdc8",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "50204521777",
+        "runAttempt": "1",
+        "definitionDigest": "8e7b2c04c9c2f0f51e06302fe6165a3ffbf7216c64cfc21ef2e6ae4b1057a6ba"
+      },
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "45b0e31dfbbebec6b5382e49da87b7270762fdc8"
+      },
+      "tag": "reshade/v0.3.15/universal"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "reshade",
       "version": "0.3.14",
       "arch": "x64",
       "launcherArchitectures": [

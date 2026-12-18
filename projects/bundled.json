@@ -501,10 +501,14 @@
       {
         "version": "0.3.14",
         "label": "MacLauncher graphics 0.3.14"
+      },
+      {
+        "version": "0.3.15",
+        "label": "MacLauncher graphics 0.3.15"
       }
     ],
     "build": {
-      "version": "0.3.14",
+      "version": "0.3.15",
       "command": "tools/build-graphics.mjs",
       "architectures": [
         "universal",
