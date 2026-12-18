@@ -1,0 +1,70 @@
+{
+  "id": "android-java-converter",
+  "version": "MCLv9",
+  "arch": "arm64",
+  "minimumMacOS": "13.0",
+  "launcherArchitectures": [
+    "arm64"
+  ],
+  "sourceRelative": null,
+  "sourceSha256": "28d029970b37537039f37615e4ce041c81f70a7325a8b961f4a3d0f4649cb150",
+  "directoryRelative": "android-java-converter/MCLv9/arm64",
+  "manifestRelative": "input.json",
+  "manifestSha256": "00a04996dbca16f653363234e560f35e98fad03e6a1b48b4db6ae22b7298b74d",
+  "files": [
+    {
+      "path": "android-api-headers.jar",
+      "size": 1504476,
+      "sha256": "f3e8f6a56341b7ae5806175f2b232ea159c2cc29355017a8457e511d8a924e0c",
+      "mode": 420
+    },
+    {
+      "path": "converter-overlay.jar",
+      "size": 410622,
+      "sha256": "42faf9233b073b4a08b5d8789252e843dcf4105c1fbf579ae4a7d0a4b8cea28c",
+      "mode": 420
+    },
+    {
+      "path": "dex2jvm.jar",
+      "size": 401722,
+      "sha256": "a9045522a138a5d27550cbe1d7e77119ceec08f87ffc00342edfddaac202cb21",
+      "mode": 420
+    },
+    {
+      "path": "input.json",
+      "size": 4039,
+      "sha256": "00a04996dbca16f653363234e560f35e98fad03e6a1b48b4db6ae22b7298b74d",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android-java-converter.txt",
+      "size": 1081,
+      "sha256": "cd6baee943e564e7f405204fd5ade2c995b45ff6dfe6f7609c020b07509a17f7",
+      "mode": 420
+    },
+    {
+      "path": "licenses/ASM.txt",
+      "size": 1651,
+      "sha256": "34b8dd2e1b4b5f822ba633602676297fa82328d9438ba4d7336ec7393d212e06",
+      "mode": 420
+    },
+    {
+      "path": "licenses/components.txt",
+      "size": 108,
+      "sha256": "e283eb7c82f42b16be1861165459e36e4be28e8b03b324fa85cad40b4da00e5a",
+      "mode": 420
+    },
+    {
+      "path": "licenses/dex2jvm-2.txt",
+      "size": 968,
+      "sha256": "55c94a158002be1acec8e0743afaee31901fc03a80ff3ee0dca10b50230fac53",
+      "mode": 420
+    },
+    {
+      "path": "licenses/dex2jvm.txt",
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "mode": 420
+    }
+  ]
+}

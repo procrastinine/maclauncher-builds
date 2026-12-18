@@ -6,6 +6,42 @@
     {
       "schemaVersion": 2,
       "id": "android-java-converter",
+      "version": "MCLv9",
+      "arch": "arm64",
+      "launcherArchitectures": [
+        "arm64"
+      ],
+      "minimumMacOS": "13.0",
+      "manifestRelative": "input.json",
+      "manifestSha256": "00a04996dbca16f653363234e560f35e98fad03e6a1b48b4db6ae22b7298b74d",
+      "sourceSha256": "28d029970b37537039f37615e4ce041c81f70a7325a8b961f4a3d0f4649cb150",
+      "updatePolicy": "manual",
+      "asset": {
+        "filename": "android-java-converter-MCLv9-arm64.tar.gz",
+        "sha256": "9418e7db81989a452b3ca40bdba0aa5933f4f732a2972dfd99c987c5bd9395e1",
+        "bytes": 1152867,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/android-java-converter%2FvMCLv9%2Farm64/android-java-converter-MCLv9-arm64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "341905f2142499c5055f757dff56738b98472c4a",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.22.3",
+          "zlib": "1.3.2.1-motley-285e94b"
+        },
+        "runId": "50236020322",
+        "runAttempt": "1",
+        "definitionDigest": "19716a6e62afc0488698cece7ca1fc42e92dba7233981a75e75386ef6b83587d"
+      },
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "341905f2142499c5055f757dff56738b98472c4a"
+      },
+      "tag": "android-java-converter/vMCLv9/arm64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "android-java-converter",
       "version": "MCLv8",
       "arch": "arm64",
       "launcherArchitectures": [
