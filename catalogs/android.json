@@ -6,6 +6,48 @@
     {
       "schemaVersion": 2,
       "id": "android",
+      "version": "0.2.9",
+      "arch": "arm64",
+      "launcherArchitectures": [
+        "arm64"
+      ],
+      "minimumMacOS": "13.0",
+      "manifestRelative": "runtime.json",
+      "manifestSha256": "42a6ca0fa3ce1fb681522598c0c3f83a073c73eba9ba6832c41d334e8da2c288",
+      "sourceSha256": "42a6ca0fa3ce1fb681522598c0c3f83a073c73eba9ba6832c41d334e8da2c288",
+      "updatePolicy": "manual",
+      "capabilities": {
+        "artExecutionVersion": 1
+      },
+      "asset": {
+        "filename": "android-0.2.9-arm64.tar.gz",
+        "sha256": "d1f8cbf93ab4fe6f0403639ca6034f79ce36d87e2b7318024faa06351c750280",
+        "bytes": 387517828,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/android%2Fv0.2.9%2Farm64/android-0.2.9-arm64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "8e1b513ed1e5f1315ebeb18c459e98a735cdb7ec",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "51509820220",
+        "runAttempt": "1",
+        "definitionDigest": "a0ff46befd70a0b26bd18deb6795c134f90c7b6a331d856d621d4d08d5261b49"
+      },
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "8e1b513ed1e5f1315ebeb18c459e98a735cdb7ec"
+      },
+      "tag": "android/v0.2.9/arm64"
+    },
+    {
+      "schemaVersion": 2,
+      "id": "android",
       "version": "0.2.8",
       "arch": "arm64",
       "launcherArchitectures": [
