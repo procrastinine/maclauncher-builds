@@ -1,0 +1,3568 @@
+{
+  "id": "android-art-hwui",
+  "version": "16.0.0-MCLv1",
+  "arch": "arm64",
+  "minimumMacOS": "13.0",
+  "launcherArchitectures": [
+    "arm64"
+  ],
+  "sourceRelative": null,
+  "sourceSha256": "a93a2baca0bcb45eaf963dee21fff97b0d55b4b926a0021bd99625b0f7592bae",
+  "directoryRelative": "android-art-hwui/16.0.0-MCLv1/arm64",
+  "manifestRelative": "input.json",
+  "manifestSha256": "91038af83603f73f5e7ddefc7f25f3cf54fd4f5a2dedde2ff9cae7d788c36eb7",
+  "files": [
+    {
+      "path": "gui/include/com_android_graphics_libgui_flags.h",
+      "size": 7753,
+      "sha256": "652045b1345176fc9fe3032bfc57e426b4e9ec6224370fde118294406c1e7c42",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/common/Ashmem.h",
+      "size": 2007,
+      "sha256": "cdd1f3bc00e07a71102e1fe4f28fd8eae163e6983a4c9daadc1e46493147ecc1",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/common/BnAshmem.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/common/BnMappableFile.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/common/BnNativeHandle.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/common/BpAshmem.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/common/BpMappableFile.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/common/BpNativeHandle.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/common/MappableFile.h",
+      "size": 2326,
+      "sha256": "34c01740f5532353cfea3dda586dfebe4b22da88c7c3a1a48addad7e7ef68528",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/common/NativeHandle.h",
+      "size": 2083,
+      "sha256": "56aa9c9a7a4a5e806fc4145799aac40a7fd2beece4c1ade4b12ef35812292c6d",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/drm/BnHdcpLevel.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/drm/BnHdcpLevels.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/drm/BpHdcpLevel.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/drm/BpHdcpLevels.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/drm/HdcpLevel.h",
+      "size": 2415,
+      "sha256": "82fe036af30cdfdd78d429a66e8c6db59f8b7ff0ba0d0693c8de9654a717e349",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/drm/HdcpLevels.h",
+      "size": 2331,
+      "sha256": "d0251e33dbef9e4c6cd3d223aecb6146beda5c4e6be644cad4309f988898e9ed",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/AlphaInterpretation.h",
+      "size": 1867,
+      "sha256": "3a218275ee9324ebb40564dd785b6c639a67078da64ae3991e8896c170696a9e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BlendMode.h",
+      "size": 2069,
+      "sha256": "ae676a334745b1b5394d4a1dea84f811816feedf1a283ae284504cc7382da5a2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnAlphaInterpretation.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnBlendMode.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnBufferUsage.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnChromaSiting.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnColorTransform.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnCompression.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnCta861_3.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnDataspace.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnDisplayDecorationSupport.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnDisplayHotplugEvent.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnExtendableType.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnFRect.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnHardwareBuffer.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnHardwareBufferDescription.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnHdr.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnHdrConversionCapability.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnHdrConversionStrategy.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnInterlaced.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnPixelFormat.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnPlaneLayout.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnPlaneLayoutComponent.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnPlaneLayoutComponentType.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnPoint.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnRect.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnSmpte2086.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnStandardMetadataType.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnTransform.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BnXyColor.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpAlphaInterpretation.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpBlendMode.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpBufferUsage.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpChromaSiting.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpColorTransform.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpCompression.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpCta861_3.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpDataspace.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpDisplayDecorationSupport.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpDisplayHotplugEvent.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpExtendableType.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpFRect.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpHardwareBuffer.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpHardwareBufferDescription.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpHdr.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpHdrConversionCapability.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpHdrConversionStrategy.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpInterlaced.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpPixelFormat.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpPlaneLayout.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpPlaneLayoutComponent.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpPlaneLayoutComponentType.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpPoint.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpRect.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpSmpte2086.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpStandardMetadataType.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpTransform.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BpXyColor.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/BufferUsage.h",
+      "size": 6002,
+      "sha256": "b67dfb6267a3b002c3b5c33f9d8034d253bc542ca5119ea5ec57db4b2017da09",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/ChromaSiting.h",
+      "size": 2497,
+      "sha256": "47573bc9db32b56383356e4e08c8bd6364e0d67849138f47621f2278c1eb40d2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/ColorTransform.h",
+      "size": 2742,
+      "sha256": "46befd8c11b959bcf7ce5de5778d726b78d9639bd887ea7dfb972a879dbc4b2b",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/Compression.h",
+      "size": 1877,
+      "sha256": "0adf3ff5b5fe8a2ff05738cc1f8a0f874e96a652f49ae51b2aa73b46c3ddf20c",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/Cta861_3.h",
+      "size": 2337,
+      "sha256": "fddb6977399409c3e7ca479c6111cae18fc13c271b6a612cb9904ed55e4b373b",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/Dataspace.h",
+      "size": 11480,
+      "sha256": "848f45e78646a80432711a1c114eb739d0f367b00e8bc2608a8168201116cdd7",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/DisplayDecorationSupport.h",
+      "size": 2677,
+      "sha256": "595f4e627f6b79e146591f3054e29b50301c82f1c0e6dbb3db24bf984971489f",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/DisplayHotplugEvent.h",
+      "size": 2707,
+      "sha256": "a9321ffd220918f1f94cfe53d184b8ee2ca3cdd34ec02dcb3d269ff36a826f08",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/ExtendableType.h",
+      "size": 2122,
+      "sha256": "ba91f066f43234c6b39d60a137d20b6113580b8baf09af4cec8e24062b870b3e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/FRect.h",
+      "size": 2322,
+      "sha256": "4a76b322325ca478d003cc3305f93fe18f846dfc9e6b15b5bee36c19417d32b8",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/HardwareBuffer.h",
+      "size": 2757,
+      "sha256": "23d997f99bd16d9a9c9d5868bb69e1cd5fd759f74a9176884ba172e5d753405f",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/HardwareBufferDescription.h",
+      "size": 3119,
+      "sha256": "13edb00215ef383a9d5fca8ddbf88866e45695e9259d621abd3a46c151eeacbf",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/Hdr.h",
+      "size": 2263,
+      "sha256": "8008debd1cc476bf9580a80b0ec402743f6a7b480ce4fe1a22ea18d1062782f5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/HdrConversionCapability.h",
+      "size": 2678,
+      "sha256": "b8dbbb1d322831deb633161dd656b6e8ad7990693fe8bcb3fec38a49e213f3a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/HdrConversionStrategy.h",
+      "size": 6350,
+      "sha256": "9bbc068948e7706e6ec1453506b20b5a7df5c7b1cca8f9dea2130eb4bd36f138",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/Interlaced.h",
+      "size": 1949,
+      "sha256": "a73f4559fa23e39cd6a99bdf8b4e25ab00c0495d813f1537ededa269fec47a66",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/PixelFormat.h",
+      "size": 6429,
+      "sha256": "7cf36b8f3a3a588ec5fbd7ff6e840bf5d3d15b735a2522be372b849254678784",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/PlaneLayout.h",
+      "size": 3966,
+      "sha256": "73d6d8699c5abdba5b8b399086f2377f528f16c558a7dcd521467da8f4d2de23",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/PlaneLayoutComponent.h",
+      "size": 2631,
+      "sha256": "1538e839a89b88cd6a920b96337996eb4b5b2dae986971f4f8f93012d585f6eb",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/PlaneLayoutComponentType.h",
+      "size": 2725,
+      "sha256": "3766946243e343cb3be28f31bdf17f28dd06b57a0d0e8bc360d01435cd80907c",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/Point.h",
+      "size": 2000,
+      "sha256": "0457bf769d135f5b0e4a5259acabcb41f0818cd13041f643f64226f99ef74284",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/Rect.h",
+      "size": 2290,
+      "sha256": "e6d5e1ddfc1a44f89dc67f2f75609455d0236d98abf32e60d74eccfe7f2af796",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/Smpte2086.h",
+      "size": 3221,
+      "sha256": "99ad85b253253178f8b771fb14b3611bea675a7aae1eb75a7cf5876de0f4acf2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/StandardMetadataType.h",
+      "size": 5604,
+      "sha256": "3a424e7759db8bcbbddaedeca29071806e2436f5fa18455f67989698f800f238",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/Transform.h",
+      "size": 2287,
+      "sha256": "2c947625b39fbb86ef6a3355e979599eaddb62c4f380d041ce0b20366e5133e1",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/common/XyColor.h",
+      "size": 2028,
+      "sha256": "4a582cc66ac6a050c148aae1d7b5b7e3b56320e8b1febb981c109fdaf2c6bba6",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnBuffer.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnCapability.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnChangedCompositionLayer.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnChangedCompositionTypes.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnClientTarget.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnClientTargetProperty.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnClientTargetPropertyWithBrightness.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnClockMonotonicTimestamp.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnColor.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnColorMode.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnCommandError.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnCommandResultPayload.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnComposer.h",
+      "size": 2037,
+      "sha256": "d3a776a9b8b988164cd2e5e3a57a60f6f94997fdd8f7affe714b51382c34392a",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnComposerCallback.h",
+      "size": 3363,
+      "sha256": "465902d69913f3dbb98679d2be846425eb1b1c6f950c474f4304cbb34257b4c7",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnComposerClient.h",
+      "size": 13726,
+      "sha256": "8551bb651a19d44200adef75c997c129c7b4ebc40a5120151d19a27c80ccd5d7",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnComposition.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnContentType.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnDimmingStage.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnDisplayAttribute.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnDisplayBrightness.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnDisplayCapability.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnDisplayCommand.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnDisplayConfiguration.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnDisplayConnectionType.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnDisplayContentSample.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnDisplayContentSamplingAttributes.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnDisplayIdentification.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnDisplayLuts.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnDisplayRequest.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnFormatColorComponent.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnHdrCapabilities.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnLayerBrightness.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnLayerCommand.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnLayerLifecycleBatchCommandType.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnLutProperties.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnLuts.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnOutputType.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnOverlayProperties.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnParcelableBlendMode.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnParcelableComposition.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnParcelableDataspace.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnParcelableTransform.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnPerFrameMetadata.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnPerFrameMetadataBlob.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnPerFrameMetadataKey.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnPlaneAlpha.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnPowerMode.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnPresentFence.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnPresentOrValidate.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnReadbackBufferAttributes.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnRefreshRateChangedDebugData.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnReleaseFences.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnRenderIntent.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnScreenPartStatus.h",
+      "size": 339,
+      "sha256": "4e35526580071898f123d0429cc1bc43ba8782212f1c260da4b453a08bcf25a4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnVirtualDisplay.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnVrrConfig.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnVsyncPeriodChangeConstraints.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnVsyncPeriodChangeTimeline.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BnZOrder.h",
+      "size": 347,
+      "sha256": "cc2515745cb13d364f8794f1401866f4b76cc283575a9c9d513609e2dbee3af2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpBuffer.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpCapability.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpChangedCompositionLayer.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpChangedCompositionTypes.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpClientTarget.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpClientTargetProperty.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpClientTargetPropertyWithBrightness.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpClockMonotonicTimestamp.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpColor.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpColorMode.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpCommandError.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpCommandResultPayload.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpComposer.h",
+      "size": 1321,
+      "sha256": "9c049b663162a8d835ca5c8f8f19c4246d75ae7dee85d8e4e9ef3bcab88d216b",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpComposerCallback.h",
+      "size": 2146,
+      "sha256": "96e1a6acffd02c3b5701ec9855c90a505cec93312e6ec1f2b640d85e95f813df",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpComposerClient.h",
+      "size": 9263,
+      "sha256": "9f85e51a03734481cd13def96cba97df4281bca5e50b8bfff1b60352033dec44",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpComposition.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpContentType.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpDimmingStage.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpDisplayAttribute.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpDisplayBrightness.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpDisplayCapability.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpDisplayCommand.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpDisplayConfiguration.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpDisplayConnectionType.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpDisplayContentSample.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpDisplayContentSamplingAttributes.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpDisplayIdentification.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpDisplayLuts.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpDisplayRequest.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpFormatColorComponent.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpHdrCapabilities.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpLayerBrightness.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpLayerCommand.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpLayerLifecycleBatchCommandType.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpLutProperties.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpLuts.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpOutputType.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpOverlayProperties.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpParcelableBlendMode.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpParcelableComposition.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpParcelableDataspace.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpParcelableTransform.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpPerFrameMetadata.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpPerFrameMetadataBlob.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpPerFrameMetadataKey.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpPlaneAlpha.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpPowerMode.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpPresentFence.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpPresentOrValidate.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpReadbackBufferAttributes.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpRefreshRateChangedDebugData.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpReleaseFences.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpRenderIntent.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpScreenPartStatus.h",
+      "size": 339,
+      "sha256": "dbcd4bdcedac560e49199ee02dae7af319bce3d7d0b375f595f75bff2c19088e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpVirtualDisplay.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpVrrConfig.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpVsyncPeriodChangeConstraints.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpVsyncPeriodChangeTimeline.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/BpZOrder.h",
+      "size": 347,
+      "sha256": "b4eefc854cf8e60647b9414cc4985e35070d15f0ae59af165fea0cf609f76da5",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/Buffer.h",
+      "size": 2432,
+      "sha256": "c70711de3280e7834b77eee6240cc759d586fc30b971ffab987847884fecf81a",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/Capability.h",
+      "size": 3555,
+      "sha256": "5ce5719bc52683b90d04f63ab7add17d2ccdfc47933fb303277d0c96aaddc910",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ChangedCompositionLayer.h",
+      "size": 2428,
+      "sha256": "f428a3c6878b843f441c1c1dc756becb8abe8adf3cf6477640758ac6897607ca",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ChangedCompositionTypes.h",
+      "size": 2528,
+      "sha256": "4d4b55cb2fd382d4893eced935776ef98a6dd72d50b92fef7cc197f32a2df29f",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ClientTarget.h",
+      "size": 3095,
+      "sha256": "ffd841d4fbf01576c2dfdd0ea5f939cbdbbb04cb62d09fa3664da8c475ad12b6",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ClientTargetProperty.h",
+      "size": 2586,
+      "sha256": "70575037ccb78917a25dbada358a1a517a6fb118fe2f93cfcc1d8d4211b7f84c",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ClientTargetPropertyWithBrightness.h",
+      "size": 3220,
+      "sha256": "e839ba562f597c6be965a2b1d9c484cad1be351d4055cdf87efcb0e41043b13b",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ClockMonotonicTimestamp.h",
+      "size": 2142,
+      "sha256": "c42cbbf8968b9666807db6f85bddf15ec39ae2b32d3179c1c46f2dcbd94b44d1",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/Color.h",
+      "size": 2230,
+      "sha256": "ab2a02b2142c4feb215a3b889fa7ea3e40ab2b6da61eb400d6a4840d9db8e3c6",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ColorMode.h",
+      "size": 3744,
+      "sha256": "f1f84743a3f8249139da6f4e0a34c0e93d35c1b8708942141d627898017cf87c",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/CommandError.h",
+      "size": 2195,
+      "sha256": "9a9842b9726e4cdf5f063cb90608fa0ab8f9453ee87de584ff247117b92823a8",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/CommandResultPayload.h",
+      "size": 9958,
+      "sha256": "624a99c3ee4ffe4cd6f64619dab4ceec0e86195e41612b6a289361c476fd5125",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/Composition.h",
+      "size": 2763,
+      "sha256": "afd12dba4163b098adf1c284714f0cf7a0d5539a31870f57aef00fd9646f07c3",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ContentType.h",
+      "size": 2211,
+      "sha256": "0bbe881b11e9e671b522d4018e2a913cc0230693a90500671c1899e458e664e8",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/DimmingStage.h",
+      "size": 1977,
+      "sha256": "e9dbdb686f51d44995d41a143e31c193450e61a213242a852430f8b66f819c72",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/DisplayAttribute.h",
+      "size": 2617,
+      "sha256": "96b67f3c6d3f5a19c0a79b29c6d001b45d6f542018fdd2dc46dfd9c0386c11ed",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/DisplayBrightness.h",
+      "size": 2268,
+      "sha256": "c7fa7ab6c3f6e8117473d005fea0b06ffd5aca9c6cfb965c0071a4445b57950a",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/DisplayCapability.h",
+      "size": 3396,
+      "sha256": "f6df67e6b42419886f0e9cf8fc5a0a208e91606db1b547d254e8c0e0eda80476",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/DisplayCommand.h",
+      "size": 5444,
+      "sha256": "360248993552383edb9fc59a166eb4167e871140b97a12284db8b80fc59f6dd0",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/DisplayConfiguration.h",
+      "size": 4946,
+      "sha256": "6f65b9c410af368dcf705d952cbe20fd25a843c0c0b2bacee3518770dea16dcb",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/DisplayConnectionType.h",
+      "size": 1923,
+      "sha256": "9825e04e1d33f61ca188c8c8f125405f502dbdc10f4ecf5f0c7a8cc76aaba281",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/DisplayContentSample.h",
+      "size": 2946,
+      "sha256": "0d90624df944f0d95d21ce846a6f326886dbc2ef077bbc8e9b7dd36c48e5aa8b",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/DisplayContentSamplingAttributes.h",
+      "size": 3037,
+      "sha256": "d5d7cd2b024657f75b2d2e06506a1404873878184c17f100dfa91590d8fddb60",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/DisplayIdentification.h",
+      "size": 2593,
+      "sha256": "df51f7ddd81399d07faf02cf8f5715afc51f85e8e1d37a385c31c0b2c47b16b7",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/DisplayLuts.h",
+      "size": 3824,
+      "sha256": "da2ea5cddc9cc1c223128adb45a99fb81f6578ee193609326b54ff1727df201e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/DisplayRequest.h",
+      "size": 3958,
+      "sha256": "984f836bf1415a385a49cbeff430f6cfe973c46736341231eaf700f7c5a4dc77",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/FormatColorComponent.h",
+      "size": 2389,
+      "sha256": "635973073746add8c2ca5c911de44efa25f7e9f6759bc39db4fd0d5ba688589e",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/HdrCapabilities.h",
+      "size": 2717,
+      "sha256": "b74bf8b8cf368536cf358bdd72b423d0c3e0f1d2b517eb405ebb16b5ee280cc0",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/IComposer.h",
+      "size": 3057,
+      "sha256": "1b8ea8b51c8bda745e144905767b3957826746b0925348e47dda735930befa95",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/IComposerCallback.h",
+      "size": 5615,
+      "sha256": "c2e31bda073bae04fff37cc82e71f0095dbcc80a438f44a89132f0a71409c768",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/IComposerClient.h",
+      "size": 27143,
+      "sha256": "a2956652f5f032ab617d844e2cfee5925eaee1a578edfa150e7ebde991cdf5b8",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/LayerBrightness.h",
+      "size": 2055,
+      "sha256": "17a15bfc639adf34e5771e4bd19d04430ca11365c8096b98067325c95cea72c2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/LayerCommand.h",
+      "size": 9505,
+      "sha256": "1f6c68edd8419a6aa950910517ccabd8c74f023c67fe2f7ef0d7d89f53cdfef2",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/LayerLifecycleBatchCommandType.h",
+      "size": 2153,
+      "sha256": "1e2c00ff0c71e8ce3bc3285894e439cee86f344fcabc498884e252c79141e499",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/LutProperties.h",
+      "size": 5126,
+      "sha256": "030e5a943475ec131636055e473a91a4a0de1e478078393a6d6dd91262342a63",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/Luts.h",
+      "size": 2548,
+      "sha256": "c5c02cde980fec139b0dde1f1ddd43804299125fb05f7be770ce17147ed57705",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/OutputType.h",
+      "size": 2067,
+      "sha256": "d7904adcfb1e9b0bc718934b7982e8aa7f5522a5f10d566b24538c9c9e16fd5a",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/OverlayProperties.h",
+      "size": 5174,
+      "sha256": "1a4a08a5b687517c993a03ba05d8138e0c9176d22fedbd67109dee354ccc09ec",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ParcelableBlendMode.h",
+      "size": 2238,
+      "sha256": "a80400b9cc6045171eaae255824a78b35551ecf3216d9878aba704962b42b1cf",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ParcelableComposition.h",
+      "size": 2283,
+      "sha256": "2dcc6b51fba930433caa8d550131057ce3b6c77bca2f9f9ac7cf6182215ae98c",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ParcelableDataspace.h",
+      "size": 2238,
+      "sha256": "675ea75dc3ca193af468f359b5429a2a9a492719ef827feca87acf800f848296",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ParcelableTransform.h",
+      "size": 2238,
+      "sha256": "0dd4b99cfb165ad313819697c47ff35297d042955556c7a18e18f43f2ce8cb83",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/PerFrameMetadata.h",
+      "size": 2345,
+      "sha256": "0e1295c1dbbcd14de3aad8a7a11b35aef5d74703bb102ba9d64354204daf9b1a",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/PerFrameMetadataBlob.h",
+      "size": 2373,
+      "sha256": "fcf72e7cbca0e35eea2801e90f1aad07c393d497377d1890daad094d2ce0caca",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/PerFrameMetadataKey.h",
+      "size": 4211,
+      "sha256": "5d2fff5d716e9dd7b8d2803c22f1a2f71faab88e5249040b62312db199dacf97",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/PlaneAlpha.h",
+      "size": 1980,
+      "sha256": "0ec07b7685e733d6896cab45da7f8149198d7201e4fffcbf97a3d0110304cdaa",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/PowerMode.h",
+      "size": 2199,
+      "sha256": "c8f35beb179f18513ed3b2561bc7097f9d1af41449fce8210b9b524c91bbbd28",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/PresentFence.h",
+      "size": 4211,
+      "sha256": "e6c1e30394d552b563b4c86b88bbf270d32acdcf4aa5b31d6505011a166859bd",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/PresentOrValidate.h",
+      "size": 3622,
+      "sha256": "d90edcb6a073d905d38be426abf316d91c5897d48d6c53511d1ecd18a22ea9e8",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ReadbackBufferAttributes.h",
+      "size": 2583,
+      "sha256": "37856ffbda63b4dc716b01ad2894e839ab4ae4566959a36cfb32bca65b1f79f6",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/RefreshRateChangedDebugData.h",
+      "size": 2549,
+      "sha256": "3284ae205c7815ab48ea510d102734ea03952af717f55e671ecd06f111c081b6",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ReleaseFences.h",
+      "size": 3589,
+      "sha256": "d155d75a9826d68def5f72f838f73ab82f9e62b69352c97b415906cf27194c32",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/RenderIntent.h",
+      "size": 2231,
+      "sha256": "5095aff5c8c4c920315b590272d0d7397236164d1e4ca88c91d91d3bef2bf051",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ScreenPartStatus.h",
+      "size": 2045,
+      "sha256": "c3f685822f96cb0cacff0386f6141f967321ac4436de9758178552a8de01c7f6",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/VirtualDisplay.h",
+      "size": 2326,
+      "sha256": "c15f22a73206b10d1f1d403312a318eb4a182bfeb492f11e8e2db859338818e3",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/VrrConfig.h",
+      "size": 5989,
+      "sha256": "a8f0b1c5c244192a431af81c07333def4010e228f07f56931f6b1bb3eba2eea4",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/VsyncPeriodChangeConstraints.h",
+      "size": 2402,
+      "sha256": "ad614d1c545354e5e56d539570e40c2f7143396e54387b3fc2a326d4d48f359c",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/VsyncPeriodChangeTimeline.h",
+      "size": 2633,
+      "sha256": "b641e8f9bcb71efecc301db4d6a40447aa3498325e58789d7100dbf7838deaf8",
+      "mode": 420
+    },
+    {
+      "path": "include/aidl/android/hardware/graphics/composer3/ZOrder.h",
+      "size": 1914,
+      "sha256": "ff1dc9a806c41c3a259ad05d19641c5090d77333057935ba761412c0dcbbb892",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/ActivePicture.h",
+      "size": 2197,
+      "sha256": "7701aae00ed78852b193c621e9f4fa1728fb288aa54422e41aa377d53de487ee",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/ARect.h",
+      "size": 2118,
+      "sha256": "c2d9131110f9a277ef182edd96430b53c9ed823de880536e73389f4770973e69",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BitTube.h",
+      "size": 341,
+      "sha256": "7a2ffab4f45fd4deea37a868e67eee1298a829432ca5d426581f23d8cd01d2d7",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnActivePicture.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnActivePictureListener.h",
+      "size": 1609,
+      "sha256": "d981e2c165bae31ebb5c38fda1e0a27e485c93fcecdace5c7c63240e5fd58012",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnARect.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnBitTube.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnCachingHint.h",
+      "size": 338,
+      "sha256": "5e01697ae347552fb8468255ede91a1f6f7dc0b3d7d394809ba390f7a1c35ba1",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnCaptureArgs.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnColor.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnCompositionPreference.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnContentSamplingAttributes.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnCreateSurfaceResult.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnDeviceProductInfo.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnDisplayBrightness.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnDisplayCaptureArgs.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnDisplayConnectionType.h",
+      "size": 338,
+      "sha256": "5e01697ae347552fb8468255ede91a1f6f7dc0b3d7d394809ba390f7a1c35ba1",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnDisplayDecorationSupport.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnDisplayedFrameStats.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnDisplayEventConnection.h",
+      "size": 2599,
+      "sha256": "b2dd51e8817cba80c34dc0b347a60c36a626f209b85ba1a0f018de9bd76684d4",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnDisplayMode.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnDisplayModeSpecs.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnDisplayPrimaries.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnDisplayState.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnDisplayStatInfo.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnDynamicDisplayInfo.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnEdgeExtensionParameters.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnFpsListener.h",
+      "size": 1381,
+      "sha256": "d48e0e49d9d141cebbcf96e1931de7695b0ce76bd2c40c888eec730573efb2e2",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnFrameEvent.h",
+      "size": 338,
+      "sha256": "5e01697ae347552fb8468255ede91a1f6f7dc0b3d7d394809ba390f7a1c35ba1",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnFrameRateCategoryRate.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnFrameStats.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnFrameTimelineInfo.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnHdrCapabilities.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnHdrConversionCapability.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnHdrConversionConstants.h",
+      "size": 1305,
+      "sha256": "46fc95278edceea87aef9f0a98fc13947045747614e84bb20b6ed9129224952d",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnHdrConversionStrategy.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnHdrLayerInfoListener.h",
+      "size": 1666,
+      "sha256": "ffbbdff60dd1978f75b644d50f837a227b4ceb0a0b09c1b4e6a9ddecff37e9ab",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnJankData.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnJankListener.h",
+      "size": 1428,
+      "sha256": "67bd263d9858c9f3034d0b8f33b310de5ca0e42f4e7db0407d680e6bdcd1926e",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnLayerCaptureArgs.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnLayerMetadata.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnLutProperties.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnOverlayProperties.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnParcelableVsyncEventData.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnPullAtomData.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnRegionSamplingListener.h",
+      "size": 1550,
+      "sha256": "dc0d72c5e4d83e81c63d2e6fa1fe95966101aef37de0790ade83f2b64143069a",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnRotation.h",
+      "size": 338,
+      "sha256": "5e01697ae347552fb8468255ede91a1f6f7dc0b3d7d394809ba390f7a1c35ba1",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnSchedulingPolicy.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnScreenCaptureListener.h",
+      "size": 1604,
+      "sha256": "85fdba104e046253902a48f1bbb2e6655f75e2fefd1852183971f6e888f2c892",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnScreenCaptureResults.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnSize.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnStaticDisplayInfo.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnSurfaceComposer.h",
+      "size": 30289,
+      "sha256": "cc0b815b0aa70a2879fc8e4c6942b71a88df2d698eac8285abd33dd6cbd3b6f5",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnSurfaceComposerClient.h",
+      "size": 3267,
+      "sha256": "6a61e7a9fac6ffab826cb1a7d570670a654cb53405a6ad400111eff782a05744",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnTrustedPresentationThresholds.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnTunnelModeEnabledListener.h",
+      "size": 1609,
+      "sha256": "a88192da1a4d3c579592da94889a28d42ca1ea952679b7b8801f87b23a5759f3",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BnWindowInfosListenerInfo.h",
+      "size": 344,
+      "sha256": "3e11515c4eaab7ccb83409f3feca32d6c3b4d4cd27ddf791953503585d50fabc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpActivePicture.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpActivePictureListener.h",
+      "size": 932,
+      "sha256": "4b87fe72bbc168b8ccc1e1e3b444461eb23489353e135c6b11f8cf8fa9a21a32",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpARect.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpBitTube.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpCachingHint.h",
+      "size": 338,
+      "sha256": "a5146d510af003d838ae806160960fd2ed7f59437c82a7170bf9b74cc697c333",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpCaptureArgs.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpColor.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpCompositionPreference.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpContentSamplingAttributes.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpCreateSurfaceResult.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpDeviceProductInfo.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpDisplayBrightness.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpDisplayCaptureArgs.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpDisplayConnectionType.h",
+      "size": 338,
+      "sha256": "a5146d510af003d838ae806160960fd2ed7f59437c82a7170bf9b74cc697c333",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpDisplayDecorationSupport.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpDisplayedFrameStats.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpDisplayEventConnection.h",
+      "size": 1250,
+      "sha256": "a1d623f0fb331913b2276197218a97dfa3f870f355339d2c7bbc06f5d01e62dc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpDisplayMode.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpDisplayModeSpecs.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpDisplayPrimaries.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpDisplayState.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpDisplayStatInfo.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpDynamicDisplayInfo.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpEdgeExtensionParameters.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpFpsListener.h",
+      "size": 805,
+      "sha256": "e482139afce06deaf0d7c56947956fa35a3004b8554a022e7beef4b8e74068df",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpFrameEvent.h",
+      "size": 338,
+      "sha256": "a5146d510af003d838ae806160960fd2ed7f59437c82a7170bf9b74cc697c333",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpFrameRateCategoryRate.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpFrameStats.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpFrameTimelineInfo.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpHdrCapabilities.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpHdrConversionCapability.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpHdrConversionConstants.h",
+      "size": 808,
+      "sha256": "30284929dd5d93ee9b2108568fa3d1889e5bc3e6631e157d715a83e8dd96dc5f",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpHdrConversionStrategy.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpHdrLayerInfoListener.h",
+      "size": 955,
+      "sha256": "f410029751b23bc643bfd6860e757b9620d0e915e068a077a660536d1458e427",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpJankData.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpJankListener.h",
+      "size": 850,
+      "sha256": "439196b15a715acb5fbe93112c691e76d3e8d40ea63ada77c6d703bf058ebc06",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpLayerCaptureArgs.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpLayerMetadata.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpLutProperties.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpOverlayProperties.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpParcelableVsyncEventData.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpPullAtomData.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpRegionSamplingListener.h",
+      "size": 882,
+      "sha256": "772c29b9c553a3c8b702ab20d565211fcee6010fe1a22370d71db676fc468dd0",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpRotation.h",
+      "size": 338,
+      "sha256": "a5146d510af003d838ae806160960fd2ed7f59437c82a7170bf9b74cc697c333",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpSchedulingPolicy.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpScreenCaptureListener.h",
+      "size": 925,
+      "sha256": "a2b37ce64c527eafd0992a716cad03a60a278a576a55121d47dc73fec744c953",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpScreenCaptureResults.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpSize.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpStaticDisplayInfo.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpSurfaceComposer.h",
+      "size": 10967,
+      "sha256": "084484a697511e8c71c41bc085d4841a88fb0c593e877498033ab8988080f7d2",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpSurfaceComposerClient.h",
+      "size": 1689,
+      "sha256": "9f5fd7e910329daa3d7d92d135f78222d18c40f962c5eb08160248315ae4d737",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpTrustedPresentationThresholds.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpTunnelModeEnabledListener.h",
+      "size": 905,
+      "sha256": "f3d3aca8dd96775b46fcbe0f98203dca75386322587ae67fd7a3048561d5b227",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/BpWindowInfosListenerInfo.h",
+      "size": 344,
+      "sha256": "b3f9f43bf46cf86231497b35b34d21960c65700c7a86afc6bfbabd85f3fe5b4b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/CachingHint.h",
+      "size": 1272,
+      "sha256": "bf9e5f48bc8e314ab924e8511f93830ba4f5174defc459db65fe2e402a8ac00a",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/CaptureArgs.h",
+      "size": 3900,
+      "sha256": "0abdef8f2eab82b3746584a94f474e303b7743a806aeb43a36ecd8e0bec19e42",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/Color.h",
+      "size": 2025,
+      "sha256": "d51a7dda92c0f677ae92a9b56dcce6bd0dc08941da7b9b33f1f45b7b523b8978",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/CompositionPreference.h",
+      "size": 2726,
+      "sha256": "41282b453485535529ae3ff738a80f52187f01ac895af3c5e74ed083d1947e02",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/ContentSamplingAttributes.h",
+      "size": 2294,
+      "sha256": "583a05430bfeac4ccc497ab028a606586985fbc47fe605cd62c34e5e81147fa8",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/CreateSurfaceResult.h",
+      "size": 2435,
+      "sha256": "bdccda62d5f712ea22ce2fa95195310488721f6919ee0d1299f99cd4e92aff05",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/DeviceProductInfo.h",
+      "size": 13143,
+      "sha256": "963afbeb1bb34bb472ca575526c6f4fa559bd986e5110137e0647c11ffce8906",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/DisplayBrightness.h",
+      "size": 2595,
+      "sha256": "3309552184ea1e2213c8c0640c529a0d19f2e5d60be923a909aaeff6264694e6",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/DisplayCaptureArgs.h",
+      "size": 2536,
+      "sha256": "de5ac8d96c03b5ddc71b5e5c95f846e822d4760f25b83a0b0812f711af47aa7b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/DisplayConnectionType.h",
+      "size": 1356,
+      "sha256": "e031e9c50f4449fdd09f3ee1ade4c268e811cad9025189e9c50b1ae11c02ff15",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/DisplayDecorationSupport.h",
+      "size": 2171,
+      "sha256": "71e648ca53fe08e6e9b8dc308f913ba5865b0eb186cae224948df7e8d7d25a49",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/DisplayedFrameStats.h",
+      "size": 2855,
+      "sha256": "e6230a333b64fbcb8f6ca3a054834be954208cb45e5e87bd9e33a3b14aa145c1",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/DisplayMode.h",
+      "size": 3656,
+      "sha256": "94608a7dc7b5c8612b259b32dfcdae94aeed4f658ae77865ee02b49232f4fd92",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/DisplayModeSpecs.h",
+      "size": 7894,
+      "sha256": "84e26e73b32426a316799190b367c2664e0615fe2d22107d40d3785632def6e0",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/DisplayPrimaries.h",
+      "size": 3867,
+      "sha256": "256fc128c005f9c55a9f566fc7016c727adfb494a5f156e76e37ddd8353c7d7e",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/DisplayState.h",
+      "size": 2439,
+      "sha256": "016a39c83e21ac8b1517de1d4ad4356c2ef7de101d2f75d92861c15268f725d0",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/DisplayStatInfo.h",
+      "size": 2048,
+      "sha256": "2beab2198ec4ff8a75431f636101afcca98dc0498d7a6819809fd8b30f8f3576",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/DynamicDisplayInfo.h",
+      "size": 4878,
+      "sha256": "ef2d6b2a33bd7c2503bbe7b203d6cc21e7478bb2a5ca7f7f111c4a3ae428c8d0",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/EdgeExtensionParameters.h",
+      "size": 2451,
+      "sha256": "1caa407c0af96727387e8cd1c18a79a42cedf499635c2f3bad94bbf10321258e",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/FrameEvent.h",
+      "size": 2442,
+      "sha256": "5897a536440a5f242afd0cd9cf857ea0672414c90b95d5041fc5390fc88e0bc2",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/FrameRateCategoryRate.h",
+      "size": 2029,
+      "sha256": "b71483585845ffd308af8409e9f8a4f9523ac03aab5cfd9f64c8c4a853e5a46a",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/FrameStats.h",
+      "size": 2661,
+      "sha256": "3efb5efae90c2a05e5c330bd6b48ca0360c33fa6b640e63b910c0f75f52251d5",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/FrameTimelineInfo.h",
+      "size": 3078,
+      "sha256": "964a2343c71e50a9c3949443941d12d38ae0d3b078535c653a6de5844dc58f04",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/HdrCapabilities.h",
+      "size": 2559,
+      "sha256": "7132ecd57eb9178c6f83be1eb98e2ef19a97a9d9516a4b4b661bffd829088a58",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/HdrConversionCapability.h",
+      "size": 2297,
+      "sha256": "2f76d5a0cc434d56ca6ae1c8ba0d5b14ca7ae235cb3e8d5fcd2fef042b0fd140",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/HdrConversionStrategy.h",
+      "size": 5733,
+      "sha256": "1fbdf5e4d9f26440c1cce057b80059402eb1b25b77a558bd8ed07b94cbcff5c8",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/IActivePictureListener.h",
+      "size": 1489,
+      "sha256": "c0ea8fc47c7acfce5d82c2a2600682c051b8313ba72c19e014937991e7e2ac5e",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/IDisplayEventConnection.h",
+      "size": 2569,
+      "sha256": "057282ce7ed4640493e9fb52e56277168153a1ffc4a587b4802950e461474c37",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/IFpsListener.h",
+      "size": 1143,
+      "sha256": "8f764357ace3da50740c12ef12439f9f7b454ecf066af8352f427ee6b42296ca",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/IHdrConversionConstants.h",
+      "size": 1181,
+      "sha256": "c8336d0242d004629caf35ea1aface11d72a49d581b80e5b3f481dc66d0ddb2f",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/IHdrLayerInfoListener.h",
+      "size": 1442,
+      "sha256": "553952414bf9394c93bbaf59c8f293542e9f378bdc99ae58e210b1666220e28d",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/IJankListener.h",
+      "size": 1351,
+      "sha256": "8c8fba3aa2ac95766147846a46f2ec798b816b08c4767c629a4825f7c8ea6806",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/IRegionSamplingListener.h",
+      "size": 1253,
+      "sha256": "7a49bb59f799c1e286aa22d539d415f91876a10bc39ec7641d578cc0727b6058",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/IScreenCaptureListener.h",
+      "size": 1381,
+      "sha256": "cddcce2065ccb1198ff8a138480b61edd1e1fa61e262b55d4b1d7f08c3a7206d",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/ISurfaceComposer.h",
+      "size": 34601,
+      "sha256": "403defbc351999aca004ee8ec5c39bed9dd6b03285ea5a23ef09876f735b2e9d",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/ISurfaceComposerClient.h",
+      "size": 4352,
+      "sha256": "a2e3ddff37449e2c4d3e384bb5b35a7e04494a738cdd28ce2d2ff42be487f218",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/ITunnelModeEnabledListener.h",
+      "size": 1287,
+      "sha256": "374213112d5af4765798bd1a8262bee9b3dd236f30e87da9e6cca28763995e1a",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/JankData.h",
+      "size": 2665,
+      "sha256": "43cf46a19c373ef80840b85302bd5ec21d32a4ac4acc7b7ef8fccffcf5b3be6e",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/LayerCaptureArgs.h",
+      "size": 2405,
+      "sha256": "5ed1e1748574af5cd6e363348c1dc20007ddc4c06db214da616214f7b004b6cf",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/LayerMetadata.h",
+      "size": 341,
+      "sha256": "7a2ffab4f45fd4deea37a868e67eee1298a829432ca5d426581f23d8cd01d2d7",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/LutProperties.h",
+      "size": 4325,
+      "sha256": "86976b275c2513e3536167afc755cf84e923720617fe02605e57d833acf293ec",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/OverlayProperties.h",
+      "size": 4756,
+      "sha256": "c3251276003ce3258aee6f6821bbdc836ffb06516bfac3978279f3240d34c692",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/ParcelableVsyncEventData.h",
+      "size": 341,
+      "sha256": "7a2ffab4f45fd4deea37a868e67eee1298a829432ca5d426581f23d8cd01d2d7",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/PullAtomData.h",
+      "size": 1983,
+      "sha256": "eaae7793295e7fa69563ce7b7c6def9fc9111294f804877ee4958294c816a85c",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/Rotation.h",
+      "size": 1496,
+      "sha256": "2f9b38ad2e3cb74353a85c33169e9e3a5b0b50210407f4c5e2ef6db93018499f",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/SchedulingPolicy.h",
+      "size": 2014,
+      "sha256": "185ae1735c166df7f2029fd700e033268add5d887d94d6ec846bfade64477b59",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/ScreenCaptureResults.h",
+      "size": 341,
+      "sha256": "7a2ffab4f45fd4deea37a868e67eee1298a829432ca5d426581f23d8cd01d2d7",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/Size.h",
+      "size": 1875,
+      "sha256": "b8a647b742bb428c487a43c1492e55e56a8e257d2bfa7066b2a38c1735e756b6",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/StaticDisplayInfo.h",
+      "size": 3157,
+      "sha256": "86279e54681011eafdf2dd46709534dbcf919885c3bd5ddc814458e8ca104212",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/TrustedPresentationThresholds.h",
+      "size": 2496,
+      "sha256": "21f255d439b552a8d4b0341349db6310ed658d76befca39c475b30f450d031b5",
+      "mode": 420
+    },
+    {
+      "path": "include/android/gui/WindowInfosListenerInfo.h",
+      "size": 2368,
+      "sha256": "3195330a3fb74612eaa49d6c6b6bf335d93acf41948fd25390f48ca38cdeceaf",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/1.0/BnHwGraphicBufferProducer.h",
+      "size": 8411,
+      "sha256": "fc8ecffdc29727cb70444cbf7029d714cdb6667324cc0ba0f29a265196a7a37a",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/1.0/BnHwProducerListener.h",
+      "size": 2646,
+      "sha256": "20ba6f81cb2c875c09d63969b551d0288ab8b21c2a5c8089db0f8b6f7b4c48ec",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/1.0/BpHwGraphicBufferProducer.h",
+      "size": 11074,
+      "sha256": "f157845bb28bbd8769d68cad6fb8b812b2750153f1153aaac823026ff555265d",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/1.0/BpHwProducerListener.h",
+      "size": 3203,
+      "sha256": "c9ccb20101d9e20f0bed98be7d7341acd54fe4ad7c30bfa52b3c5def44298113",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/1.0/BsGraphicBufferProducer.h",
+      "size": 53438,
+      "sha256": "26628228bce4ec3ddba17af0e7cfd45e033f2d4d03d22c001af14d8730a9cbf4",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/1.0/BsProducerListener.h",
+      "size": 17480,
+      "sha256": "9fbfac6c1d476180922a2b3908fead8e62dbcef8bc37bab0effa8e0d463db908",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/1.0/IGraphicBufferProducer.h",
+      "size": 74202,
+      "sha256": "d49ef0ec1a09e2f3786a7654accca8c5a17f5d048eec873ac46ef43bbffdaad6",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/1.0/IHwGraphicBufferProducer.h",
+      "size": 3662,
+      "sha256": "a4aa74f9b21f8e37bc32cff11195ecb333e0e39d78d11952d5938c6db0ca2ee8",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/1.0/IHwProducerListener.h",
+      "size": 743,
+      "sha256": "36b163ec5d74c17a079179708eb43af6d835d41ffc63d515857e1dfa8b053b3c",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/1.0/IProducerListener.h",
+      "size": 12016,
+      "sha256": "822ec3004ac8d8ef503cf5f27a0cb6c54508d8a0117c7086d84c7a555e20bce6",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/2.0/BnHwGraphicBufferProducer.h",
+      "size": 7039,
+      "sha256": "c99b62ca2ccd297e9b75ac8689eaafb3b2327a347bb4eb9c7d9486951e918a11",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/2.0/BnHwProducerListener.h",
+      "size": 2372,
+      "sha256": "670c2ef3770afbb0961d3665f14428827c0095eeddd2d4637bb5366d318e17b0",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/2.0/BpHwGraphicBufferProducer.h",
+      "size": 10281,
+      "sha256": "6b0fb1d456261e9d6096e6d979993121080c8e0d8904ecc7dd9af7b2a9a7d12a",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/2.0/BpHwProducerListener.h",
+      "size": 2976,
+      "sha256": "135dcb5c45ba0373873df951da2ff639e0ca5d374abd74103c8e42bc99e90de0",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/2.0/BsGraphicBufferProducer.h",
+      "size": 46079,
+      "sha256": "373fa9b63d0568ca84df28068a9e33171a0f86acd024fe39336edb8b4adbca3c",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/2.0/BsProducerListener.h",
+      "size": 16117,
+      "sha256": "0bd572581184ac1abbd25513fc281256683fa57c7716e753d998d8b00ed74983",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/2.0/hwtypes.h",
+      "size": 607,
+      "sha256": "9c86218164ff553d8b1969a29def36f2792c4d0073c0e9656e86286f6c75675f",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/2.0/IGraphicBufferProducer.h",
+      "size": 51838,
+      "sha256": "58d61676dbc6752f28f081896d82426cf85c5269bc1052a2a44d1b81aac7b23e",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/2.0/IHwGraphicBufferProducer.h",
+      "size": 2092,
+      "sha256": "74a089271f74399f90eafeef6ccd6c07769bda7b303e24ccca164646e5914993",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/2.0/IHwProducerListener.h",
+      "size": 743,
+      "sha256": "93a9b8f989b19fd75b69f318bf2c52cf7d7769dd863f79e1fad16b211f717886",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/2.0/IProducerListener.h",
+      "size": 12077,
+      "sha256": "71d923a4705699948d3b1c273eb0df334c8178d6664ba3d3932e0b89501db86d",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/bufferqueue/2.0/types.h",
+      "size": 22227,
+      "sha256": "790d5548f7793c25ed8f4e31c7a736948bb04d0bbc42c9fcb6c55c19d267cc40",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/common/1.0/hwtypes.h",
+      "size": 577,
+      "sha256": "cd6e509ed1d680b21f4e247d663c8e95e66c3d1d37cd9ee076141862943f8d7a",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/common/1.0/types.h",
+      "size": 144323,
+      "sha256": "048d6891c3e2a4287f652a425384d0cac2a9f44afc5645571c2a988e89eb8726",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/common/1.1/hwtypes.h",
+      "size": 635,
+      "sha256": "8ec52b62003523cd275996e014a26d5e54c152cb6360253d176ee1df8026a055",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/common/1.1/types.h",
+      "size": 144078,
+      "sha256": "4bfc0fa25dcce5149c8f57be8012b71d0fc344d3ce0489bf05efbe9fd55c14fc",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/common/1.2/hwtypes.h",
+      "size": 1156,
+      "sha256": "36ef5b71392898491038a33e032c5c9cd83d9798fca781f970039fe5bbc5009e",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/graphics/common/1.2/types.h",
+      "size": 150662,
+      "sha256": "7fd182e490f2913501b243a1b2d37eff94d0082b8b7fad0f4de2de28aea3de78",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/media/1.0/hwtypes.h",
+      "size": 978,
+      "sha256": "d98753c75f387149855ca795fae29a9629813dc8924019ff66d8df6cbf340069",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hardware/media/1.0/types.h",
+      "size": 9295,
+      "sha256": "c90f2ad5432a8a39137b35273119c6e4a47629a8c886555a36c4a7da76802a6e",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/base/1.0/BnHwBase.h",
+      "size": 3939,
+      "sha256": "82e75b2bd2dbf738f01df0c5b2387e67821724d0313d558236df7f5ce254c564",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/base/1.0/BpHwBase.h",
+      "size": 4036,
+      "sha256": "1852fe9b420d3f637616f6602ef3ebcc81bd84dc98359937045b46997e63bc87",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/base/1.0/BsBase.h",
+      "size": 14011,
+      "sha256": "7cc423f01fc284246f248066c46805371c98d5a382c01a38a5527026265776ee",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/base/1.0/hwtypes.h",
+      "size": 459,
+      "sha256": "9afab3180b42afbd1a88f2f68fa3ae7c96de08af6e11e3703211047c6a1e88b5",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/base/1.0/IBase.h",
+      "size": 7848,
+      "sha256": "0717087eed32d712a31c337bebf53da3ddf650c0183140a57cbad0e69cdaff80",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/base/1.0/IHwBase.h",
+      "size": 502,
+      "sha256": "b0c01fbe8a382259e521dd20713785d17347f48b4aa727ef8a9c966dd6daa47b",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/base/1.0/types.h",
+      "size": 7949,
+      "sha256": "93cb25725b03778640e3f39e6bef49778be9d4f91c1cffc1a842cb39b7b0551e",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/manager/1.0/BnHwServiceManager.h",
+      "size": 4053,
+      "sha256": "2707c73a44d520f0b82062fe3d9006b19402bd3032683b42c7c525e6b7d6542c",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/manager/1.0/BnHwServiceNotification.h",
+      "size": 2248,
+      "sha256": "b04dc4a29e3026d07cd3cbf91305e10f4b2039433e0355b5d6bd94dc391cbd57",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/manager/1.0/BpHwServiceManager.h",
+      "size": 6041,
+      "sha256": "e8cf073f6c014d75ef6d4fdf86a6eda7da80b89d3700372e2390bb82344cd9f3",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/manager/1.0/BpHwServiceNotification.h",
+      "size": 3026,
+      "sha256": "b50735c333657159d37867bcb5528d05b8dd5be6a843e39167bb63243dfdf626",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/manager/1.0/BsServiceManager.h",
+      "size": 28883,
+      "sha256": "e055c618176266e2c3af0cab95a5699d403a2332403f0f3151a6e2936fb5cd39",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/manager/1.0/BsServiceNotification.h",
+      "size": 16231,
+      "sha256": "096c5b9d885837e5bbd2803553c721e59bf7f1fe9cea63d69dd1e663622e9899",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/manager/1.0/IHwServiceManager.h",
+      "size": 1249,
+      "sha256": "acfbea1be134932b85294130a9b3ffb0fa751506d34c94d7fc70065561a048c3",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/manager/1.0/IHwServiceNotification.h",
+      "size": 625,
+      "sha256": "0fbb4c6fe67cd5b58302c5e0ae94d4874431d204098789db97f06188f7d96983",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/manager/1.0/IServiceManager.h",
+      "size": 30176,
+      "sha256": "56e9cc202f420e9d1a56e0783dc6dd57000eb8716223cec9220d9b2fbd051c67",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/manager/1.0/IServiceNotification.h",
+      "size": 12212,
+      "sha256": "ccca51f78af3114e3d0c54206a66c681ce791a551dce25820d43cedebf861ece",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/token/1.0/BnHwTokenManager.h",
+      "size": 2651,
+      "sha256": "ef61aa861af7e814b37a2f92c4b3b97c7dc8a0a145975ad2d82ab08847373f6e",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/token/1.0/BpHwTokenManager.h",
+      "size": 3658,
+      "sha256": "94b208bfebeec50128c31d016f7b0bde5220d78b1265955e41c79a6e9665e088",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/token/1.0/BsTokenManager.h",
+      "size": 20090,
+      "sha256": "fec3ec61beb59c5a0daab33dd107b867cae393e010b087314119b1a9f6c0d26a",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/token/1.0/IHwTokenManager.h",
+      "size": 585,
+      "sha256": "f465c13a33d87fcd9393535837745c475e7d9d9bc8258745df7dbf017c779fb1",
+      "mode": 420
+    },
+    {
+      "path": "include/android/hidl/token/1.0/ITokenManager.h",
+      "size": 12938,
+      "sha256": "600adab9dac315fca9fbb352b0eeeedb0bb28c283207c6fcdd193c8ffe168d49",
+      "mode": 420
+    },
+    {
+      "path": "include/HWUIProperties.sysprop.h",
+      "size": 292,
+      "sha256": "5b18035d6e4c67f717df5f4a5c9e4683db42733a0438423418eeefbdec99a75d",
+      "mode": 420
+    },
+    {
+      "path": "include/perfetto_version.gen.h",
+      "size": 287,
+      "sha256": "e09b95d5d03cad67e75f7488d4ee06178dd96d18b07a0f2f1891a890b29ade02",
+      "mode": 420
+    },
+    {
+      "path": "include/statslog_hwui.h",
+      "size": 3783,
+      "sha256": "45108ddc2d38a89e97fc2e68efc5e07586269d2aea2d775926bb391ad02fa37e",
+      "mode": 420
+    },
+    {
+      "path": "input.json",
+      "size": 122117,
+      "sha256": "91038af83603f73f5e7ddefc7f25f3cf54fd4f5a2dedde2ff9cae7d788c36eb7",
+      "mode": 420
+    },
+    {
+      "path": "libhwui.so",
+      "size": 9004400,
+      "sha256": "0acb12be9cbbe7bd1eccea4d5c3202b1f926f2d2b1b583038c31fb6db9a499c1",
+      "mode": 493
+    },
+    {
+      "path": "licenses/aho-corasick-1.1.5-2.txt",
+      "size": 1081,
+      "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f",
+      "mode": 420
+    },
+    {
+      "path": "licenses/aho-corasick-1.1.5-3.txt",
+      "size": 1211,
+      "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+      "mode": 420
+    },
+    {
+      "path": "licenses/aho-corasick-1.1.5.txt",
+      "size": 126,
+      "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android_log-sys-0.3.2-2.txt",
+      "size": 1074,
+      "sha256": "bb3c0c388d2e5efc777ee1a7bc4671188447d5fbbad130aecac9fd52e0010b76",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android_log-sys-0.3.2.txt",
+      "size": 10258,
+      "sha256": "4d4c32b31308f5a992434c2cf948205852bb2c7bb85cea4c1ab051f41a3eefb3",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android_logger-0.15.0-2.txt",
+      "size": 1073,
+      "sha256": "35043211d1b7be8f7e3f9cad27d981f2189ba9a39d9527b275b3c9740298dfe2",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android_logger-0.15.0.txt",
+      "size": 10257,
+      "sha256": "99938c5864dd33decb62ab20fd883a9b00181d768ae887a4f19b2d0015c41dc9",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android-art-hwui-10.txt",
+      "size": 1676,
+      "sha256": "39cb0234065c92b9e6cee3830cbb52b1aa289aa8fe9ba2e66730fec5cf05c630",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android-art-hwui-11.txt",
+      "size": 4016,
+      "sha256": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android-art-hwui-12.txt",
+      "size": 1995,
+      "sha256": "f5062c9a188d81dfe66b56db4182dcf9e4b17c0d9b0d311a8e20b3a1b075c443",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android-art-hwui-2.txt",
+      "size": 14423589,
+      "sha256": "d518ae2d76bc7a1f0cbf0069b8deafb56efc39c2614cab74a859ef0b467f8373",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android-art-hwui-3.txt",
+      "size": 1267,
+      "sha256": "f32fb3b417a194167cfad068223fc975ba96c5960513a10f66a3c28720aec1df",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android-art-hwui-4.txt",
+      "size": 20137,
+      "sha256": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android-art-hwui-5.txt",
+      "size": 3320,
+      "sha256": "a3966c9410ef94a1efbfa9ec04e9c1994026a70623fbf0885ce36737bfba3b54",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android-art-hwui-6.txt",
+      "size": 34795,
+      "sha256": "05315fce6c35f79b8a35454828995fa26336f235895ac64557abc028f4ffcea2",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android-art-hwui-7.txt",
+      "size": 730,
+      "sha256": "0ff61769b238634e042ab759dddfd104a8e69d091e3600ae3410e401a6164381",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android-art-hwui-8.txt",
+      "size": 919,
+      "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android-art-hwui-9.txt",
+      "size": 1078,
+      "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0",
+      "mode": 420
+    },
+    {
+      "path": "licenses/android-art-hwui.txt",
+      "size": 1499465,
+      "sha256": "5647be074c8edf7339fd863055923a8fc80bc5610a8d4661ec3b767b9d392c27",
+      "mode": 420
+    },
+    {
+      "path": "licenses/anyhow-1.0.97-2.txt",
+      "size": 1023,
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "mode": 420
+    },
+    {
+      "path": "licenses/anyhow-1.0.97.txt",
+      "size": 9723,
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "mode": 420
+    },
+    {
+      "path": "licenses/autocfg-1.5.1.txt",
+      "size": 1054,
+      "sha256": "27995d58ad5c1145c1a8cd86244ce844886958a35eb2b78c6b772748669999ac",
+      "mode": 420
+    },
+    {
+      "path": "licenses/av.txt",
+      "size": 17680,
+      "sha256": "5f28c11f8b1b3f97b9d42c74b85371ebf4127f241b799279bcecd69f7ee542dc",
+      "mode": 420
+    },
+    {
+      "path": "licenses/base.txt",
+      "size": 12840,
+      "sha256": "e0afbb47be661ce2076d21a1d4dc02caa58b7c215ab7ff9d151b6724be341f77",
+      "mode": 420
+    },
+    {
+      "path": "licenses/bindgen-0.69.5.txt",
+      "size": 1512,
+      "sha256": "c23953d9deb0a3312dbeaf6c128a657f3591acee45067612fa68405eaa4525db",
+      "mode": 420
+    },
+    {
+      "path": "licenses/bitflags-2.13.2.txt",
+      "size": 1071,
+      "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+      "mode": 420
+    },
+    {
+      "path": "licenses/boringssl.txt",
+      "size": 12534,
+      "sha256": "756a61a8300d105ae68e7f2993e27d41a765c946f3400422e2403b01e7ded527",
+      "mode": 420
+    },
+    {
+      "path": "licenses/cexpr-0.6.0.txt",
+      "size": 1061,
+      "sha256": "d9771b8c6cf4426d3846de54c1febe20907f1eeadf7adfb5ade89a83bd9ea77f",
+      "mode": 420
+    },
+    {
+      "path": "licenses/cfg_aliases-0.2.2-2.txt",
+      "size": 1472,
+      "sha256": "1e2b7ade3fb228130408b9990cae6a7618eb314c75aa0b164bfe485d9d9756ee",
+      "mode": 420
+    },
+    {
+      "path": "licenses/cfg_aliases-0.2.2.txt",
+      "size": 1076,
+      "sha256": "31b94860253d8ec7b4529f51901044d3b459d6292d996504a36b1bae3a36a812",
+      "mode": 420
+    },
+    {
+      "path": "licenses/cfg-if-1.0.5.txt",
+      "size": 1057,
+      "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397",
+      "mode": 420
+    },
+    {
+      "path": "licenses/components.txt",
+      "size": 6754,
+      "sha256": "47d4e7b69ebdc7dd177fd7179f02371ad7a3614aeb531e02f4bd3c95eaea75a4",
+      "mode": 420
+    },
+    {
+      "path": "licenses/crabbyavif.txt",
+      "size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "mode": 420
+    },
+    {
+      "path": "licenses/dng-2.txt",
+      "size": 5157,
+      "sha256": "0c993758dd78dbb15ce6aae8aee79639b428d8ebeca6d416019939dc90fdc08f",
+      "mode": 420
+    },
+    {
+      "path": "licenses/dng-3.txt",
+      "size": 82,
+      "sha256": "4731d85e841e1d8b5dbf7e0ba07e0b524c012f9371db3508551f996cb40c8fe6",
+      "mode": 420
+    },
+    {
+      "path": "licenses/dng-4.txt",
+      "size": 5422,
+      "sha256": "b60660d2a5a3ee1a49366400e7e9b01c1872356d6f08942f095d356a44deb5f6",
+      "mode": 420
+    },
+    {
+      "path": "licenses/dng.txt",
+      "size": 5240,
+      "sha256": "012e875468ac2f9a2070ee25a950588afa2735b4b2d961f491e3d72c8f572306",
+      "mode": 420
+    },
+    {
+      "path": "licenses/either-1.19.0.txt",
+      "size": 1043,
+      "sha256": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545",
+      "mode": 420
+    },
+    {
+      "path": "licenses/env_filter-0.1.4-2.txt",
+      "size": 1062,
+      "sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6",
+      "mode": 420
+    },
+    {
+      "path": "licenses/env_filter-0.1.4.txt",
+      "size": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      "mode": 420
+    },
+    {
+      "path": "licenses/errno-0.3.14.txt",
+      "size": 1054,
+      "sha256": "8764a597675778ddfd4e25f81b08a05dbcf089ac05662df7613fe67f150e3aa2",
+      "mode": 420
+    },
+    {
+      "path": "licenses/expat.txt",
+      "size": 1144,
+      "sha256": "122f2c27000472a201d337b9b31f7eb2b52d091b02857061a8880371612d9534",
+      "mode": 420
+    },
+    {
+      "path": "licenses/fmt-2.txt",
+      "size": 1310,
+      "sha256": "560d39617dfb4b4e4088597291a070ed6c3a8d67668114ed475c673430c3e49a",
+      "mode": 420
+    },
+    {
+      "path": "licenses/fmt.txt",
+      "size": 1431,
+      "sha256": "07580f2a3b35709ce703d523f447b242f6dfec7582a8c0df102c7fa2849375f8",
+      "mode": 420
+    },
+    {
+      "path": "licenses/framework.txt",
+      "size": 18182,
+      "sha256": "cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530",
+      "mode": 420
+    },
+    {
+      "path": "licenses/freetype-2.txt",
+      "size": 2074,
+      "sha256": "2e3bbb7d7c5c396368dd0853a790ec29ce5b8647163dde42a0493fb0d6556b2b",
+      "mode": 420
+    },
+    {
+      "path": "licenses/freetype-3.txt",
+      "size": 673,
+      "sha256": "39fe4df0f7c34d5728e91b84539c7fa415e0623e09162b055a6ea7f41f2bde99",
+      "mode": 420
+    },
+    {
+      "path": "licenses/freetype-4.txt",
+      "size": 225,
+      "sha256": "b7bfde9a23ba466998fec71f267e30cb2f83642df9b00bf7f1619b6df49d7158",
+      "mode": 420
+    },
+    {
+      "path": "licenses/freetype-5.txt",
+      "size": 1246,
+      "sha256": "4f89ac2b2148ef8dcae99a616f4d2af67a2f69623328366646c2bf0419dd8566",
+      "mode": 420
+    },
+    {
+      "path": "licenses/freetype-6.txt",
+      "size": 916,
+      "sha256": "28e2415041eb8ac95e733c787a406e2c22402cb548b85b466d1874848719e4ec",
+      "mode": 420
+    },
+    {
+      "path": "licenses/freetype-7.txt",
+      "size": 6834,
+      "sha256": "c5338fe3379bb511d35a9dc81d722ca26dfaca0dca46a86d27b6c52ae97e02d4",
+      "mode": 420
+    },
+    {
+      "path": "licenses/freetype.txt",
+      "size": 100059,
+      "sha256": "2aab1cf6dfa62b1259c473965de2935897d58cbb532aa8ee63ad0cf40f7b38d9",
+      "mode": 420
+    },
+    {
+      "path": "licenses/giflib.txt",
+      "size": 1088,
+      "sha256": "0c9b7990ecdca88b676db232c226548ac408b279f550d424d996f0d83591dd8e",
+      "mode": 420
+    },
+    {
+      "path": "licenses/googletest.txt",
+      "size": 1475,
+      "sha256": "9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138",
+      "mode": 420
+    },
+    {
+      "path": "licenses/harfbuzz-2.txt",
+      "size": 229513,
+      "sha256": "f33ec0449bebe8c5c34fdd8d4d0d9e7ef262fe362762bea19ff8739c4eb3ad2f",
+      "mode": 420
+    },
+    {
+      "path": "licenses/harfbuzz-3.txt",
+      "size": 17604,
+      "sha256": "cc900de91d2472795a002faa183746934b7b27e733732da51dfa52a6aae9fc1c",
+      "mode": 420
+    },
+    {
+      "path": "licenses/harfbuzz-4.txt",
+      "size": 16772,
+      "sha256": "19e8791520d9436e60deffb870e47769ab17fe9592f4c7e672d72942422169d4",
+      "mode": 420
+    },
+    {
+      "path": "licenses/harfbuzz-5.txt",
+      "size": 34308,
+      "sha256": "68273486dcd1d6d34f4d8a325689d0289ff26834c6008d3cb973309734dd03a0",
+      "mode": 420
+    },
+    {
+      "path": "licenses/harfbuzz-6.txt",
+      "size": 1062,
+      "sha256": "ed09d15023308603b3da6e981a17979baba83e99d6391971b880c759767ba875",
+      "mode": 420
+    },
+    {
+      "path": "licenses/harfbuzz-7.txt",
+      "size": 683,
+      "sha256": "be8f198f2e1c9b30226e293255bbe6933ee6607a580ee5874185aa023bcc3c39",
+      "mode": 420
+    },
+    {
+      "path": "licenses/harfbuzz-8.txt",
+      "size": 4337,
+      "sha256": "30d4f05e8ac9b7dd534995c0d2e45b2a9dc7ab8f003604c69705d41f173ba0e2",
+      "mode": 420
+    },
+    {
+      "path": "licenses/harfbuzz-9.txt",
+      "size": 1690,
+      "sha256": "2a886915de4f296cdae5ed67064f86dba01d0c55286d86e8487f2a5caaf40216",
+      "mode": 420
+    },
+    {
+      "path": "licenses/harfbuzz.txt",
+      "size": 1971,
+      "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+      "mode": 420
+    },
+    {
+      "path": "licenses/home-0.5.12.txt",
+      "size": 10860,
+      "sha256": "8ada45cd9f843acf64e4722ae262c622a2b3b3007c7310ef36ac1061a30f6adb",
+      "mode": 420
+    },
+    {
+      "path": "licenses/humantime-2.3.0.txt",
+      "size": 1252,
+      "sha256": "f6deca8261a8f4a3403dc74c725c46051157fd36c27cd4b100277eb1f303ad11",
+      "mode": 420
+    },
+    {
+      "path": "licenses/is-terminal-0.4.17.txt",
+      "size": 1176,
+      "sha256": "bab426a663ce3d5bbbcea9cdc300da74e94d76c3c79e46699a953f967a08e533",
+      "mode": 420
+    },
+    {
+      "path": "licenses/jpeg.txt",
+      "size": 5213,
+      "sha256": "60c756742db3ad1913304e8b13f0e86e22e51adb50cc0b3333c163f7e45ceec1",
+      "mode": 420
+    },
+    {
+      "path": "licenses/lazycell-1.3.0.txt",
+      "size": 1162,
+      "sha256": "03f6ccb4e6040abccf12b31551bbbd1800a5069a17950bbd6db850d85744800f",
+      "mode": 420
+    },
+    {
+      "path": "licenses/libc-0.2.161.txt",
+      "size": 1076,
+      "sha256": "a8d47ff51ca256f56a8932dba07660672dbfe3004257ca8de708aac1415937a1",
+      "mode": 420
+    },
+    {
+      "path": "licenses/libloading-0.8.9.txt",
+      "size": 736,
+      "sha256": "b29f8b01452350c20dd1af16ef83b598fea3053578ccc1c7a0ef40e57be2620f",
+      "mode": 420
+    },
+    {
+      "path": "licenses/libyuv.txt",
+      "size": 1506,
+      "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f",
+      "mode": 420
+    },
+    {
+      "path": "licenses/linux-raw-sys-0.4.15-2.txt",
+      "size": 12243,
+      "sha256": "268872b9816f90fd8e85db5a28d33f8150ebb8dd016653fb39ef1f94f2686bc5",
+      "mode": 420
+    },
+    {
+      "path": "licenses/linux-raw-sys-0.4.15.txt",
+      "size": 881,
+      "sha256": "3290ae0fbc9ddb77d2239121d710f0bb9d31b3b4744e6d97fe01e652b4c1870b",
+      "mode": 420
+    },
+    {
+      "path": "licenses/memoffset-0.9.1.txt",
+      "size": 1055,
+      "sha256": "3234ac55816264ee7b6c7ee27efd61cf0a1fe775806870e3d9b4c41ea73c5cb1",
+      "mode": 420
+    },
+    {
+      "path": "licenses/minimal-lexical-0.2.1.txt",
+      "size": 2003,
+      "sha256": "dbe1fff0fb1314b6af94f161511406275cf01c5a32441fbf24528a57a051d599",
+      "mode": 420
+    },
+    {
+      "path": "licenses/nativehelper.txt",
+      "size": 10695,
+      "sha256": "38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a",
+      "mode": 420
+    },
+    {
+      "path": "licenses/nix-0.29.0.txt",
+      "size": 1097,
+      "sha256": "66e3ee1fa7f909ad3c612d556f2a0cdabcd809ad6e66f3b0605015ac64841b70",
+      "mode": 420
+    },
+    {
+      "path": "licenses/nom-7.1.3.txt",
+      "size": 1065,
+      "sha256": "4dbda04344456f09a7a588140455413a9ac59b6b26a1ef7cdf9c800c012d87f0",
+      "mode": 420
+    },
+    {
+      "path": "licenses/pdfium.txt",
+      "size": 12896,
+      "sha256": "1fe9dea718fbd75cf149adaf4d8a22a4335604d964ddb76d1b45383dec8668c9",
+      "mode": 420
+    },
+    {
+      "path": "licenses/perfetto.txt",
+      "size": 12787,
+      "sha256": "73f3b0eee3d8d064888f928c52211f33bdcc9145925a9e1340d07cd78ed62351",
+      "mode": 420
+    },
+    {
+      "path": "licenses/png.txt",
+      "size": 5345,
+      "sha256": "7317e078e2d3b5d7ba5a6159e650945153262b44b76f6700f8e9edb261c5143e",
+      "mode": 420
+    },
+    {
+      "path": "licenses/protobuf.txt",
+      "size": 1732,
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+      "mode": 420
+    },
+    {
+      "path": "licenses/rustix-0.38.44.txt",
+      "size": 853,
+      "sha256": "377c2e7c53250cc5905c0b0532d35973392af16ffb9596a41d99d202cf3617c9",
+      "mode": 420
+    },
+    {
+      "path": "licenses/shlex-1.3.0-2.txt",
+      "size": 1092,
+      "sha256": "4455bf75a91154108304cb283e0fea9948c14f13e20d60887cf2552449dea3b1",
+      "mode": 420
+    },
+    {
+      "path": "licenses/shlex-1.3.0.txt",
+      "size": 566,
+      "sha256": "553fffcd9b1cb158bc3e9edc35da85ca5c3b3d7d2e61c883ebcfa8a65814b583",
+      "mode": 420
+    },
+    {
+      "path": "licenses/skia-2.txt",
+      "size": 3528,
+      "sha256": "b9810289c5b3026adbff0fd4e033d9af4dd20a45c1e2ed381f28db61a6b6fd29",
+      "mode": 420
+    },
+    {
+      "path": "licenses/skia.txt",
+      "size": 1507,
+      "sha256": "5f787c1dee3c56547f09ccc2906ab5f5293c4d8dd6c8654e573216c38e908dbd",
+      "mode": 420
+    },
+    {
+      "path": "licenses/soong.txt",
+      "size": 31541,
+      "sha256": "563869c39dc54e57f10469065348a7ac8076c29f9a744a2f59ded9f7cc881127",
+      "mode": 420
+    },
+    {
+      "path": "licenses/unicode-ident-1.0.27.txt",
+      "size": 1995,
+      "sha256": "f7db81051789b729fea528a63ec4c938fdcb93d9d61d97dc8cc2e9df6d47f2a1",
+      "mode": 420
+    },
+    {
+      "path": "licenses/webp-2.txt",
+      "size": 2932,
+      "sha256": "6de6fe48ff7b249a51ec5522d1af618dd50effc6f030fd24e17878566ad2ca5d",
+      "mode": 420
+    },
+    {
+      "path": "licenses/webp.txt",
+      "size": 1496,
+      "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+      "mode": 420
+    },
+    {
+      "path": "licenses/which-4.4.2.txt",
+      "size": 1056,
+      "sha256": "0041560f5d419c30e1594567f3b7ac2bc078ff6a68f437e0348ba85d9cf99112",
+      "mode": 420
+    },
+    {
+      "path": "licenses/winapi-util-0.1.11.txt",
+      "size": 1081,
+      "sha256": "cb3c929a05e6cbc9de9ab06a4c57eeb60ca8c724bef6c138c87d3a577e27aa14",
+      "mode": 420
+    },
+    {
+      "path": "licenses/windows-link-0.2.1-2.txt",
+      "size": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "mode": 420
+    },
+    {
+      "path": "licenses/windows-link-0.2.1.txt",
+      "size": 11351,
+      "sha256": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+      "mode": 420
+    },
+    {
+      "path": "SOURCES.json",
+      "size": 13175,
+      "sha256": "dc2971b7a5c6988185c3db2cdd6b5c7b20bf9bf168e5e03a18767ceeed89c0cb",
+      "mode": 420
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "projectId": "android-art-hwui",
+  "updatePolicy": "manual",
+  "packages": [
+    {
+      "schemaVersion": 2,
+      "id": "android-art-hwui",
+      "version": "16.0.0-MCLv1",
+      "arch": "arm64",
+      "launcherArchitectures": [
+        "arm64"
+      ],
+      "minimumMacOS": "13.0",
+      "manifestRelative": "input.json",
+      "manifestSha256": "91038af83603f73f5e7ddefc7f25f3cf54fd4f5a2dedde2ff9cae7d788c36eb7",
+      "sourceSha256": "a93a2baca0bcb45eaf963dee21fff97b0d55b4b926a0021bd99625b0f7592bae",
+      "updatePolicy": "manual",
+      "asset": {
+        "filename": "android-art-hwui-16.0.0-MCLv1-arm64.tar.gz",
+        "sha256": "7bf296821aa1e19e04974611b090156879db821083c252798cec512f88d53c24",
+        "bytes": 4942355,
+        "url": "https://github.com/procrastinine/maclauncher-builds/releases/download/android-art-hwui%2Fv16.0.0-MCLv1%2Farm64/android-art-hwui-16.0.0-MCLv1-arm64.tar.gz"
+      },
+      "build": {
+        "sourceRevision": "03d3e78717a50534f0c415b3db16374dda904cee",
+        "workflow": "procrastinine/maclauncher-builds/.github/workflows/runtime-build.yml",
+        "toolchain": {
+          "node": "24.24.0",
+          "zlib": "1.4-02826db",
+          "clang": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+          "xcode": "Xcode 27.0\nBuild version 27A266a",
+          "macosSDK": "27.0"
+        },
+        "runId": "51562669446",
+        "runAttempt": "2",
+        "definitionDigest": "08a9bdc6e1bf67cd623bbcbf0f99fc6b020c8453a42964dfa9a735eba1b31b07"
+      },
+      "source": {
+        "repository": "procrastinine/maclauncher-builds",
+        "revision": "03d3e78717a50534f0c415b3db16374dda904cee"
+      },
+      "tag": "android-art-hwui/v16.0.0-MCLv1/arm64"
+    }
+  ]
+}
