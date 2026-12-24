@@ -80,3 +80,4 @@ vulkan-kosmickrisp-gles32=27.0.0-devel-MCLv11
 android-java-converter=MCLv10
 android-java-framework=16.0.0-MCLv9
 android-art-java=0.1.7
+android=0.2.9

@@ -1,17 +1,17 @@
 diff --git a/src/modules/android/art/build.mjs b/src/modules/android/art/build.mjs
-index f3982be..0750b1b 100644
+index 1561ee2..83b9391 100644
 --- a/src/modules/android/art/build.mjs
 +++ b/src/modules/android/art/build.mjs
-@@ -81,7 +81,7 @@ export function assembleArtSupplier({output,inputs,bootClasspath,sourceVersion,b
+@@ -82,7 +82,7 @@ export function assembleArtSupplier({output,inputs,bootClasspath,sourceVersion,b
  
  /** The producer may reuse original AIM build outputs. Optional complete HWUI
   * compilation is requested explicitly and preserves the original image ABI. */
 -export async function buildArt({output,host,runner,java,guest,sensors,composer,graphics,nativeBridge,hwui,inputs,bootClasspath,baseSupplier}){
 +export async function buildArt({output,host,runner,java,guest,sensors,composer,graphics,nativeBridge,hwui,inputs,bootClasspath,baseSupplier,includeImage=true,originalImage}){
   if(nativeBridge)host={...host,arm32:nativeBridge.arm32.cpu};
-  const runnerProducts=runner?buildArtRunner({...runner,output:path.join(output,'build/runner')}):{};
+  const runnerProducts=runner?buildArtRunner({...runner,withTranslator:!!(runner.withTranslator||inputs?.linuxTranslate),output:path.join(output,'build/runner')}):{};
   const guestProducts=guest?buildArtGuest({...guest,output:path.join(output,'build/guest')}):{};
-@@ -101,5 +101,5 @@ export async function buildArt({output,host,runner,java,guest,sensors,composer,g
+@@ -102,5 +102,5 @@ export async function buildArt({output,host,runner,java,guest,sensors,composer,g
   identity.update(boot.identity);
   for(const input of [...originalTreeFiles(import.meta.dirname),native.hostLibrary,bootstrap.bootstrapDex,...Object.entries(runnerProducts).filter(([key,value])=>typeof value==='string').map(([,value])=>value),...Object.values(guestProducts),...Object.values(sensorProducts),...Object.values(composerProducts),...Object.values(graphicsProducts),...Object.values({...bridgeProducts,...hwuiProducts})])
    for(const file of fs.statSync(input).isDirectory()?originalTreeFiles(input):[input])identity.update(fs.readFileSync(file));
