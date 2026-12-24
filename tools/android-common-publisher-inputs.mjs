@@ -55,10 +55,16 @@ export async function prepareAndroidCommonPublisherInputs({work}){
  const file=frameworkPin.files[0],framework=path.join(work,'framework');fs.mkdirSync(framework);
  const frameworkArchive=await buildInput({url:frameworkPin.url,sha256:file.sha256,bytes:file.size});
  fs.copyFileSync(frameworkArchive,path.join(framework,file.path),fs.constants.COPYFILE_EXCL|fs.constants.COPYFILE_FICLONE);
+ return {jdk,sdl,vulkanHeaders,framework,...await prepareAndroidBuildTools(work)};
+}
+
+/** Unpack the pinned AIDL executable with its companion libraries. */
+export async function prepareAndroidBuildTools(work){
+ const profile=JSON.parse(fs.readFileSync(descriptor));
  const sdkArchive=await buildInput(profile.buildTools),sdkOutput=path.join(work,'build-tools');fs.mkdirSync(sdkOutput);
  const sdkNames=archiveNames(sdkArchive),sdkAidl=unique(sdkNames.filter(name=>name.endsWith('/aidl')),'Android AIDL executable');
  read('/usr/bin/unzip',['-q',sdkArchive,'-d',sdkOutput]);
  const aidl=path.join(sdkOutput,sdkAidl),buildTools=path.dirname(aidl);
  if(!fs.statSync(path.join(buildTools,'lib64/libc++.dylib')).isFile()||!fs.statSync(path.join(buildTools,'source.properties')).isFile())throw Error('The original Android build tools have no AIDL runtime closure.');
- return {jdk,sdl,vulkanHeaders,framework,aidl,buildTools};
+ return {aidl,buildTools};
 }

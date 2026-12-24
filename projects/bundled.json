@@ -2035,6 +2035,104 @@
     ]
   },
   {
+    "id": "android-art-hwui",
+    "name": "Android ART HWUI input",
+    "purpose": "Android ARM64 graphics library and generated guest headers for the original image ABI.",
+    "producer": {
+      "kind": "maclauncher",
+      "repository": "https://github.com/procrastinine/maclauncher-builds",
+      "entries": [
+        "producers/android-art-inputs/hwui-build.patch",
+        "producers/android-art-inputs/hwui.json",
+        "producers/android-image-data/source.json",
+        "producers/android-inputs/aim.json",
+        "producers/android-inputs/common-publishers.json",
+        "runtimes/android/source.json",
+        "tools/python-build-tools.json"
+      ],
+      "sourceRepository": "https://github.com/procrastinine/maclauncher-android"
+    },
+    "upstreams": [
+      {
+        "id": "android",
+        "provider": "github",
+        "url": "https://github.com/procrastinine/maclauncher-android",
+        "repository": "procrastinine/maclauncher-android",
+        "pin": {
+          "gitlink": "sources/maclauncher-android"
+        }
+      }
+    ],
+    "packageProfiles": [
+      {
+        "version": "16.0.0-MCLv1",
+        "label": "Android ART HWUI 16.0.0-MCLv1"
+      }
+    ],
+    "build": {
+      "version": "16.0.0-MCLv1",
+      "command": "tools/build-android-art-hwui.mjs",
+      "architectures": [
+        "arm64"
+      ],
+      "submodules": [
+        "sources/maclauncher-android"
+      ],
+      "tools": [
+        "cmake",
+        "ninja",
+        "uv"
+      ],
+      "rustTargets": [
+        "aarch64-linux-android"
+      ],
+      "cleanupRunner": true,
+      "inputs": [
+        "android-aconfig",
+        "android-blueprint-parser",
+        "android-image-data-1",
+        "android-image-data-2",
+        "android-image-data-3",
+        "android-image-data-4",
+        "android-image-data-5"
+      ],
+      "archives": [
+        {
+          "file": "tools/python-build-tools.json",
+          "pointer": "/interpreters"
+        },
+        {
+          "file": "producers/android-inputs/aim.json",
+          "pointer": "/ndk"
+        },
+        {
+          "file": "producers/android-inputs/common-publishers.json",
+          "pointer": "/buildTools"
+        },
+        {
+          "file": "producers/android-art-inputs/hwui.json",
+          "pointer": "/protoc"
+        },
+        {
+          "file": "producers/android-art-inputs/hwui.json",
+          "pointer": "/hidlGen"
+        }
+      ],
+      "locks": [
+        {
+          "tool": "cargo",
+          "file": "sources/maclauncher-android/src/modules/android/native/hwui/Cargo.lock"
+        }
+      ]
+    },
+    "versionBindings": [
+      {
+        "file": "producers/android-art-inputs/hwui.json",
+        "pointer": "/version"
+      }
+    ]
+  },
+  {
     "id": "android-art-java",
     "name": "Android ART Java input",
     "purpose": "Original Android ART hooks DEX and delegated platform bodies.",

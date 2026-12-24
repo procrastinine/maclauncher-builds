@@ -1,20 +1,25 @@
-import {archiveInput} from '../lib/pins.mjs';
 import './producer-environment.mjs';
 import {androidSource} from '../lib/android-source.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
-import {checkoutSource,run} from './build-source.mjs';
+import {checkoutSource,run,recipeMain} from './build-source.mjs';
 import {buildInput} from './build-input.mjs';
 import {acquireArtProducer} from './android-art-producer.mjs';
 import {rustEnvironment} from './rust-build.mjs';
 
+import {profile,acquireHidl,acquireHwuiSources,hwuiIdentity} from './android-art-hwui-input.mjs';
+import {androidComponentInputs,resolveAndroidSignedInputs} from './android-signed-inputs.mjs';
+import {readImageDataInputs} from './android-image-data-input.mjs';
+import {androidCommonSourceRecords} from './android-common-sources.mjs';
+import {prepareAndroidNdk,writeAndroidNinjaLauncher} from './android-build-inputs.mjs';
+import {prepareAndroidBuildTools} from './android-common-publisher-inputs.mjs';
+import {buildPython} from './python-build-tools.mjs';
+import {helperPackage} from './helper-package.mjs';
+import {addLicenses,addCargoLicenses} from '../lib/licenses.mjs';
 const root=path.resolve(import.meta.dirname,'..');
-const profile=JSON.parse(fs.readFileSync(new URL('../producers/android-art-inputs/hwui.json',import.meta.url)));
 const read=(command,args,options={})=>execFileSync(command,args,{maxBuffer:Infinity,encoding:'utf8',...options}).trim();
-const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const native='src/modules/android/native/hwui';
 
 /** Original publisher tools used by the existing HWUI generators. */
@@ -23,27 +28,7 @@ export async function acquireHwuiTools(output){
  fs.mkdirSync(output,{recursive:true});
  const archive=await buildInput(profile.protoc),protoc=path.join(output,'protoc');fs.mkdirSync(protoc);
  run('/usr/bin/unzip',['-q',archive,'-d',protoc]);fs.accessSync(path.join(protoc,'bin/protoc'),fs.constants.X_OK);fs.accessSync(path.join(protoc,'include/google/protobuf/descriptor.proto'));
- const encoded=await buildInput(archiveInput(profile.hidlGen)),bytes=Buffer.from(fs.readFileSync(encoded,'utf8'),'base64');
- const gitBlob=crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
- if(bytes.length!==profile.hidlGen.bytes||sha(bytes)!==profile.hidlGen.sha256||gitBlob!==profile.hidlGen.gitBlob)throw Error('The original HIDL generator differs from its pinned Git object.');
- const hidlGen=path.join(output,'hidl-gen');fs.writeFileSync(hidlGen,bytes,{mode:0o755,flag:'wx'});
- return {protoc:path.join(protoc,'bin/protoc'),protocInclude:path.join(protoc,'include'),hidlGen};
-}
-
-/** Reuse exact common source checkouts and acquire only the remaining HWUI profiles. */
-export function acquireHwuiSources({android,common,work}){
- const manifest=JSON.parse(fs.readFileSync(path.join(android,profile.sourceManifest))),sources={};
- const candidates=new Map();
- for(const directory of new Set(Object.values(common.sources||{}).filter(value=>typeof value==='string'))){
-  try{const revision=read('git',['-C',directory,'rev-parse','HEAD']);if(!read('git',['-C',directory,'status','--porcelain','--untracked-files=no']))candidates.set(revision,directory);}catch{}
- }
- fs.mkdirSync(work,{recursive:true});
- for(const record of manifest.sources){
-  const existing=candidates.get(record.revision);
-  sources[record.key]=existing||checkoutSource({repository:record.repository,revision:record.revision,destination:path.join(work,record.key)});
-  candidates.set(record.revision,sources[record.key]);
- }
- return {sources,manifest};
+ return {protoc:path.join(protoc,'bin/protoc'),protocInclude:path.join(protoc,'include'),hidlGen:await acquireHidl(output)};
 }
 
 /** Use the shared toolchain flags and an owned Cargo cache for original HWUI. */
@@ -80,27 +65,21 @@ export async function prepareStatsGenerator({producer,compile,executable,bluepri
 }
 
 /** Prepare original host generators and a locked Cargo workspace before native HWUI compilation. */
-export async function prepareArtHwui({common,image,ndk,work}){
- if(!common?.buildWork||!common?.tools||!path.isAbsolute(image?.root||'')||!path.isAbsolute(ndk||'')||!path.isAbsolute(work||'')||fs.existsSync(work))throw Error('HWUI requires completed common source products, the original image, NDK and a new absolute work directory.');
+async function prepareArtHwui({android,sources,tools:host,image,ndk,work}){
  fs.mkdirSync(work,{recursive:true});
- const android=acquireArtProducer({source:androidSource(),work});
- const {sources,manifest}=acquireHwuiSources({android,common,work:path.join(work,'sources')});
  const producer=path.join(work,'producer'),archive=path.join(work,'producer.tar');fs.mkdirSync(producer);
  run('git',['-C',android,'archive','--format=tar','--output='+archive,androidSource().revision,'--','src']);
  run('/usr/bin/tar',['-xf',archive,'-C',producer]);fs.rmSync(archive);
  run('git',['apply',path.join(root,profile.buildOverlay)],{cwd:producer,env:{...process.env,GIT_CEILING_DIRECTORIES:path.dirname(producer)}});
  const original=await acquireHwuiTools(path.join(work,'publisher-tools'));
- const foundationHost=common.foundationHost||path.join(common.buildWork,'build/keystore/foundation/libkeymint-soft-host.a');
- if(!fs.statSync(foundationHost).isFile())throw Error('The common original host foundation archive is required.');
+ const foundationHost=await hostFoundation({android,sources,tools:host,work});
  const hostProtobufRoot=path.join(work,'host-protobuf');
  const maps=['-ffile-prefix-map='+work+'=/android-hwui-build','-fdebug-prefix-map='+work+'=/android-hwui-build'].join(' ');
  run('cmake',['-S',sources.protobuf,'-B',hostProtobufRoot,'-G','Ninja','-DCMAKE_BUILD_TYPE=Release','-DCMAKE_OSX_DEPLOYMENT_TARGET=13.0','-DCMAKE_POLICY_VERSION_MINIMUM=3.12','-DCMAKE_CXX_FLAGS='+maps+' -I'+path.join(sources.protobuf,'android'),'-Dprotobuf_BUILD_TESTS=OFF','-Dprotobuf_BUILD_CONFORMANCE=OFF','-Dprotobuf_BUILD_EXAMPLES=OFF','-Dprotobuf_BUILD_PROTOC_BINARIES=OFF','-Dprotobuf_BUILD_LIBPROTOC=ON','-Dprotobuf_BUILD_SHARED_LIBS=OFF']);
  run('cmake',['--build',hostProtobufRoot,'--parallel','2','--target','libprotobuf','libprotoc']);
  const buildEnvironment=artHwuiBuildEnvironment({work}),bin=path.join(ndk,'toolchains/llvm/prebuilt/darwin-x86_64/bin'),compile=path.join(work,'compile'),cargoHome=buildEnvironment.CARGO_HOME;fs.mkdirSync(cargoHome,{recursive:true});
- const tools={...original,clangxx:path.join(bin,'clang++'),ninja:common.tools.ninja,blueprintParser:common.tools.blueprintParser,
-  aidl:common.tools.aidl,aconfig:common.tools.aconfig,python:common.tools.python,rustc:read('which',['rustc']),cargo:read('which',['cargo']),cargoHome,
+ const tools={...original,clangxx:path.join(bin,'clang++'),...host,rustc:read('which',['rustc']),cargo:read('which',['cargo']),cargoHome,
   libclang:path.resolve(bin,'../lib'),foundationHost,hostProtobufRoot};
- for(const name of ['ninja','blueprintParser','aidl','aconfig','python'])if(!path.isAbsolute(tools[name]||''))throw Error('The completed common producer must supply '+name+'.');
  const {prepareHwuiInputs}=await import(pathToFileURL(path.join(producer,native,'inputs.mjs')));
  const ctx=await prepareHwuiInputs({work:compile,sources,tools,image});ctx.buildEnvironment=buildEnvironment;
  const {prepareHostGenerators}=await import(pathToFileURL(path.join(producer,native,'prepareHostGenerators.mjs')));
@@ -122,10 +101,76 @@ export async function prepareArtHwui({common,image,ndk,work}){
  return {producer,options:{work:compile,sources,tools,image,buildEnvironment}};
 }
 
-/** Build the unchanged complete HWUI target with sequential source groups and original notices. */
-export async function buildArtHwui(options){
- const prepared=await prepareArtHwui(options);
+/** Build the same host foundation that the Android generators link in the common producer. */
+async function hostFoundation({android,sources,tools,work}){
+ const checkouts={libbase:sources.base,fmt:sources.fmt,core:sources.core,logging:sources.logging,libhardware:sources.libhardware};
+ for(const record of await androidCommonSourceRecords(android)){
+  if(!['keymaster-source','libcppbor-source'].includes(record.option))continue;
+  const key=record.option.slice(0,-'-source'.length);
+  checkouts[key]=checkoutSource({...record,destination:path.join(work,key)});
+ }
+ const {buildKeyMintFoundation}=await import(pathToFileURL(path.join(android,native,'../keystore/keymint-foundation.mjs')));
+ const previous=process.env.ANDROID_BLUEPRINT_PARSER;
+ try{
+  process.env.ANDROID_BLUEPRINT_PARSER=tools.blueprintParser;
+  const result=await buildKeyMintFoundation({sources:checkouts,bionic:sources.bionic,boringssl:{include:path.join(sources.boringssl,'src/include')},
+   output:path.join(work,'foundation'),ninja:tools.ninja,python:tools.python});
+  return result.archive;
+ }finally{if(previous===undefined)delete process.env.ANDROID_BLUEPRINT_PARSER;else process.env.ANDROID_BLUEPRINT_PARSER=previous;}
+}
+
+/** Restore just the original ABI reference and link inputs from the verified image. */
+function hwuiImage({inputs,manifest,output}){
+ const parts=Object.entries(inputs).filter(([key])=>key.startsWith('image')).map(([,input])=>path.dirname(input.root));
+ const {profile,transport,objects}=readImageDataInputs(parts);
+ const files=transport.records.filter(row=>row.kind==='file');
+ const byDigest=new Map(files.map(row=>[row.sha256,row]));
+ const reference='system/lib64/libhwui.so';
+ const original=files.find(row=>Buffer.from(row.path).toString()===reference);
+ if(!original)throw Error('The original HWUI ABI reference is missing.');
+ fs.mkdirSync(path.join(output,'system/lib64'),{recursive:true});
+ for(const entry of [...manifest.imageFiles,{path:reference,sha256:original.sha256}]){
+  const file=byDigest.get(entry.sha256);
+  if(!file||!/^system\/lib64\/[^/]+\.so$/.test(entry.path))throw Error('Missing pinned HWUI image library: '+entry.path);
+  const destination=path.join(output,entry.path);
+  const members=file.chunks?.length?file.chunks:[file];
+  for(const chunk of members)fs.appendFileSync(destination,fs.readFileSync(objects.get(chunk.data).file));
+ }
+ return {root:output,contentSha256:profile.content.sha256};
+}
+
+export async function compile({project,version,arch,work,output}){
+ if(project!==profile.id||version!==profile.version||arch!=='arm64'||process.platform!=='darwin'||process.arch!=='arm64'||[work,output].some(dir=>!path.isAbsolute(dir||'')||fs.existsSync(dir)))throw Error('Select the declared Android HWUI build on Apple Silicon with new work and output directories.');
+ fs.mkdirSync(work,{recursive:true});
+ const inputs=await resolveAndroidSignedInputs({work:path.join(work,'inputs'),requirements:androidComponentInputs(project)});
+ const identity=hwuiIdentity(inputs),android=acquireArtProducer({source:androidSource(),work});
+ const {sources,manifest}=acquireHwuiSources({android,work:path.join(work,'sources')});
+ const image=hwuiImage({inputs,manifest,output:path.join(work,'image')});
+ const ndk=await prepareAndroidNdk({work,sdk:path.join(work,'sdk')});
+ const {aidl}=await prepareAndroidBuildTools(work);
+ const tools={aidl,blueprintParser:path.join(inputs.blueprint.root,'bin/android-blueprint-parser'),aconfig:path.join(inputs.aconfig.root,'files/bin/aconfig'),
+  python:await buildPython(work),ninja:writeAndroidNinjaLauncher({output:path.join(work,'ninja.mjs'),ninja:read('which',['ninja'])})};
+ const prepared=await prepareArtHwui({android,sources,image,tools,ndk,work:path.join(work,'hwui')});
  const {buildHwui}=await import(pathToFileURL(path.join(prepared.producer,native,'build.mjs')));
  const result=await buildHwui(prepared.options);
- return {...result,work:prepared.options.work,producer:prepared.producer,sources:prepared.options.sources,tools:prepared.options.tools};
+ // Compilation projects only selected source paths. Original notices often live above them.
+ const notices=path.join(work,'notices');
+ for(const [component,directory] of Object.entries(sources))addLicenses(notices,component,directory);
+ addCargoLicenses(notices,project,path.join(prepared.producer,native),prepared.options.buildEnvironment);
+ return {identity,result,notices,module:path.join(prepared.options.work,'module')};
 }
+
+/** Only the library, guest headers, source identities and notices cross the build boundary. */
+export async function assemble({project,version,arch,output,compiled:{identity,result,notices,module}}){
+ const payload=path.join(output,'payload');fs.mkdirSync(payload,{recursive:true});
+ fs.copyFileSync(result.path,path.join(payload,'libhwui.so'));
+ fs.copyFileSync(path.join(result.sourceRecords,'SOURCES.json'),path.join(payload,'SOURCES.json'));
+ fs.cpSync(path.join(notices,'licenses'),path.join(payload,'licenses'),{recursive:true,mode:fs.constants.COPYFILE_FICLONE});
+ for(const [from,to] of [['gen/include','include'],['gen/aconfig/gui/include','gui/include']]){
+  fs.cpSync(path.join(module,from),path.join(payload,to),{recursive:true,mode:fs.constants.COPYFILE_FICLONE});
+ }
+ const {exports,needed,pageAlignment,minimumAndroidAPI}=result;
+ return helperPackage({id:project,version,arch,output,minimumMacOS:'13.0',sourceSha256:identity,manifestRelative:'input.json',
+  record:{androidSource:androidSource(),exports,needed,pageAlignment,minimumAndroidAPI}});
+}
+recipeMain(import.meta,{compile,assemble});

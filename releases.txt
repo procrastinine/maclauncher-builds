@@ -81,3 +81,4 @@ android-java-converter=MCLv10
 android-java-framework=16.0.0-MCLv9
 android-art-java=0.1.7
 android=0.2.9
+android-art-hwui=16.0.0-MCLv1

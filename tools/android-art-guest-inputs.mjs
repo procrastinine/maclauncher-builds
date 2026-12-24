@@ -63,9 +63,7 @@ export async function prepareArtGuestInputs({common,hwui,image,ndk,work}){
  }
  for(const name of profile.hidlPackages)run(hwui.tools.hidlGen,['-Lc++-headers','-o',headers,'-R','-randroid.hardware:'+path.join(sourceRoot,'hardware/interfaces'),'-randroid.hidl:'+path.join(sourceRoot,'system/libhidl/transport'),name]);
  // The original release aconfig output is shared with HWUI instead of rebuilt.
- const guiFlags=path.join(hwui.work,'module/gen/aconfig/gui/include');
- const includeDirectories=[...new Set([...profile.includeDirectories.map(relative=>path.join(sourceRoot,relative)),guiFlags,
-  path.join(hwui.work,'module/gen/include')])];
+ const includeDirectories=[...new Set([...profile.includeDirectories.map(relative=>path.join(sourceRoot,relative)),hwui.guiFlags,hwui.include])];
  const bin=path.join(ndk,'toolchains/llvm/prebuilt/darwin-x86_64/bin');
  return {nativeSource:common.sources['native-source']||common.inputs['native-source'],sourceRoot,
   compiler:path.join(sourceRoot,profile.compiler),linkCompiler:path.join(bin,'aarch64-linux-android35-clang++'),cCompiler:path.join(bin,'aarch64-linux-android35-clang'),strip:path.join(bin,'llvm-strip'),

@@ -56,3 +56,53 @@ index 5714c0e..5097f7f 100644
 +const result=spawnSync(options.ninja,['-C',output,'-j','2','-k','12'],{stdio:'inherit'});if(result.status!==0)throw Error('Original HWUI static dependency compile failed: '+result.status);
  
  }
+diff --git a/src/modules/android/native/hwui/generateGraphicsAidl.mjs b/src/modules/android/native/hwui/generateGraphicsAidl.mjs
+index f52cda4..946f53b 100644
+--- a/src/modules/android/native/hwui/generateGraphicsAidl.mjs
++++ b/src/modules/android/native/hwui/generateGraphicsAidl.mjs
+@@ -17,7 +17,7 @@ const roots=interfaces.map(([dir,name,version])=>path.join(root,'module/source/h
+ for(const [number,[,name,version]]of interfaces.entries()){
+  const base=roots[number],files=fs.globSync('**/*.aidl',{cwd:base});
+  const hash=fs.readFileSync(path.join(base,'.hash'),'utf8').trim().split('\n').at(-1);
+- const flags=['--lang=ndk','--structured','--stability=vintf','--version='+version,'--hash='+hash,...roots.map(p=>'-I'+p),
++ const flags=['--omit_invocation','--lang=ndk','--structured','--stability=vintf','--version='+version,'--hash='+hash,...roots.map(p=>'-I'+p),
+   '-h',path.join(root,'module/gen/include'),'-o',path.join(root,'module/gen/src')];
+  for(let index=0;index<files.length;index+=4){
+   results.push(...await Promise.all(files.slice(index,index+4).map(async file=>{
+diff --git a/src/modules/android/native/hwui/generateGuiAidl.mjs b/src/modules/android/native/hwui/generateGuiAidl.mjs
+index 9f9b479..9513bfc 100644
+--- a/src/modules/android/native/hwui/generateGuiAidl.mjs
++++ b/src/modules/android/native/hwui/generateGuiAidl.mjs
+@@ -10,7 +10,7 @@ const parser=ctx.tools.blueprintParser;
+ const module=parseBlueprint(fs.readFileSync(path.join(gui,'Android.bp'),'utf8'),{file:'libs/gui/Android.bp',parser}).modules.find(m=>m.properties.name==='libgui_aidl').properties;
+ const files=[...new Set(module.srcs.flatMap(pattern=>fs.globSync(pattern,{cwd:gui})))];
+ const compiler=ctx.tools.aidl;
+-const flags=['--lang=cpp','-I'+path.join(gui,'aidl'),'-I'+gui,'-I'+path.join(root,'module/source/native/libs/binder/aidl'),
++const flags=['--omit_invocation','--lang=cpp','-I'+path.join(gui,'aidl'),'-I'+gui,'-I'+path.join(root,'module/source/native/libs/binder/aidl'),
+  '-h',path.join(root,'module/gen/include'),'-o',path.join(root,'module/gen/src')];
+ const results=[];
+ for(let index=0;index<files.length;index+=4){
+diff --git a/src/modules/android/native/hwui/generateHeaders.mjs b/src/modules/android/native/hwui/generateHeaders.mjs
+index a614152..f29a292 100644
+--- a/src/modules/android/native/hwui/generateHeaders.mjs
++++ b/src/modules/android/native/hwui/generateHeaders.mjs
+@@ -17,6 +17,6 @@ export function generateHeaders(ctx) {
+  const modules=dir=>parseBlueprint(fs.readFileSync(path.join(dir,'Android.bp'),'utf8'),{file:path.join(dir,'Android.bp'),parser:ctx.tools.blueprintParser}).modules;
+  const sourceGroups=[[gui,'android_gui_aidl'],[gui,'guiconstants_aidl'],[input,'inputconstants_aidl']];
+  const output=path.join(ctx.components,'native-gui');fs.mkdirSync(path.join(output,'include'),{recursive:true});fs.mkdirSync(path.join(output,'src'),{recursive:true});
+- for(const [dir,name] of sourceGroups){const group=modules(dir).find(m=>m.properties.name===name);if(!group)throw Error('Original HWUI interface group is absent: '+name);for(const pattern of group.properties.srcs){for(const file of /[*?[]/.test(pattern)?fs.globSync(pattern,{cwd:dir}):[pattern])run(ctx.tools.aidl,['--lang=cpp','-I'+gui,'-I'+path.join(gui,'aidl'),'-I'+path.join(s,'native/libs/binder/aidl'),'-I'+input,'-h',path.join(output,'include'),'-o',path.join(output,'src'),path.join(dir,file)]);}}
++ for(const [dir,name] of sourceGroups){const group=modules(dir).find(m=>m.properties.name===name);if(!group)throw Error('Original HWUI interface group is absent: '+name);for(const pattern of group.properties.srcs){for(const file of /[*?[]/.test(pattern)?fs.globSync(pattern,{cwd:dir}):[pattern])run(ctx.tools.aidl,['--omit_invocation','--lang=cpp','-I'+gui,'-I'+path.join(gui,'aidl'),'-I'+path.join(s,'native/libs/binder/aidl'),'-I'+input,'-h',path.join(output,'include'),'-o',path.join(output,'src'),path.join(dir,file)]);}}
+  return {packages,sourceGroups:sourceGroups.map(([,name])=>name)};
+ }
+diff --git a/src/modules/android/native/hwui/generatePerfetto.mjs b/src/modules/android/native/hwui/generatePerfetto.mjs
+--- a/src/modules/android/native/hwui/generatePerfetto.mjs
++++ b/src/modules/android/native/hwui/generatePerfetto.mjs
+@@ -9,7 +9,7 @@ export async function generatePerfetto(ctx) {
+ for(const g of p.generators){
+  if(g.name==='perfetto_src_base_version_gen_h'){
+   const file=path.join(root,'module/gen/include/perfetto_version.gen.h');
+-  execFileSync(ctx.tools.python,[path.join(source,'tools/write_version_header.py'),'--no_git','--changelog='+path.join(source,'CHANGELOG'),'--cpp_out='+file]);
++  execFileSync(ctx.tools.python,[path.join(source,'tools/write_version_header.py'),'--no_git','--changelog='+path.join(source,'CHANGELOG'),'--cpp_out='+path.relative(root,file)],{cwd:root});
+   results.push({name:g.name,outputs:[file],success:fs.existsSync(file)});continue;
+  }
+  const plugin=g.tools.find(t=>t!=='aprotoc'),options=g.cmd.match(/--plugin_out=([^: ]*):/)?.[1];

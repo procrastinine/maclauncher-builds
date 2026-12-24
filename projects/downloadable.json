@@ -31,7 +31,6 @@
         "producers/android-inputs/licenses/platform-packages",
         "producers/android-inputs/licenses/robolectric-portability",
         "producers/android-inputs/licenses/xmlpull",
-        "producers/android-inputs/verified-builds.json",
         "producers/dependencies/flac.json",
         "producers/dependencies/freetype.json",
         "producers/dependencies/graphite2.json",
@@ -163,6 +162,7 @@
         "android-angle",
         "android-art-elf",
         "android-art-ffi",
+        "android-art-hwui",
         "android-art-image-extractor",
         "android-art-java",
         "android-blueprint-parser",
@@ -214,10 +214,6 @@
         {
           "file": "sources/maclauncher-android/src/modules/android/native/framework-binary.json",
           "pointer": ""
-        },
-        {
-          "file": "producers/android-art-inputs/hwui.json",
-          "pointer": "/protoc"
         },
         {
           "file": "producers/android-art-inputs/hwui.json",

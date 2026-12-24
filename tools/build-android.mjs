@@ -11,6 +11,7 @@ import {androidBuildInputRequirements,verifyAndroidBuildInput,resolveAndroidSign
 import {prepareArtMacBuildContext} from './android-art-mac-context.mjs';
 import {prepareArtOriginalImage} from './android-art-image-volume.mjs';
 import {buildAndroidCommonInput} from './build-android-common.mjs';
+import {verifyArtHwuiInput} from './android-art-hwui-input.mjs';
 import {buildAndroidArtSupplier} from './build-android-art-supplier.mjs';
 import {repackageAndroid} from './repackage-android.mjs';
 import {packageAndroid} from './package-android.mjs';
@@ -24,7 +25,7 @@ function product(root,relative){const file=path.join(root,relative);if(!fs.statS
 export function androidBuildInputViews(inputs){
  const checked={};for(const requirement of androidBuildInputRequirements())checked[requirement.key]=verifyAndroidBuildInput(requirement,inputs[requirement.key]);
  const definition=angleDefinition(),profile=definition.profiles.find(profile=>profile.id==='common'),angleManifest=json(product(checked.angle.root,'angle-manifest.json'));
- return {checked,angle:{angle:checked.angle.root},
+ return {checked,hwui:verifyArtHwuiInput(checked),angle:{angle:checked.angle.root},
   codecs:{codecs:path.join(checked.codecs.root,'codecs'),include:path.join(checked.codecs.root,'include')},
   blueprint:{parser:product(checked.blueprint.root,'bin/android-blueprint-parser'),sources:product(checked.blueprint.root,'parser-sources.json')},
   aconfig:product(checked.aconfig.root,'files/bin/aconfig'),extractor:product(checked.extractor.root,'files/bin/android-image-extract'),
@@ -42,7 +43,7 @@ async function compileFromInputs({version,work,inputs}){
   if(platform.files.length!==1)throw Error('The original image package profile changed.');
   fs.copyFileSync(path.join(image.root,platform.suppliedImage.component),path.join(platformPackages,platform.files[0].path),fs.constants.COPYFILE_EXCL|fs.constants.COPYFILE_FICLONE);
   const common=await buildAndroidCommonInput({version,output:child('common-output'),work:child('common-work'),angle:views.angle,codecs:views.codecs,blueprint:views.blueprint,aconfig:views.aconfig,platformPackages,java:views.java,javaFramework:views.javaFramework});
-  const supplier=await buildAndroidArtSupplier({common,elf,ffiInput:views.ffiInput,artJava:views.artJava,output:child('supplier-output'),work:child('supplier-work')});
+  const supplier=await buildAndroidArtSupplier({common,elf,hwuiInput:views.hwui,ffiInput:views.ffiInput,artJava:views.artJava,output:child('supplier-output'),work:child('supplier-work')});
   return {android,views,common,supplier,image};
  }catch(error){image.detach();throw error;}
 }

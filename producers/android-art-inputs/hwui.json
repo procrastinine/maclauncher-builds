@@ -1,5 +1,7 @@
 {
   "schemaVersion": 1,
+  "id": "android-art-hwui",
+  "version": "16.0.0-MCLv1",
   "sourceManifest": "src/modules/android/native/hwui/sources.json",
   "buildOverlay": "producers/android-art-inputs/hwui-build.patch",
   "protoc": {

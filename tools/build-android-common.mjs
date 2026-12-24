@@ -8,6 +8,8 @@ import {verifyProducer} from './build-runtime.mjs';
 import {checkoutAndroidCommonSources} from './android-common-sources.mjs';
 import {prepareAndroidCommonPublisherInputs} from './android-common-publisher-inputs.mjs';
 import {packageAndroidCommon} from './package-android-common.mjs';
+import {writeAndroidNinjaLauncher} from './android-build-inputs.mjs';
+export {writeAndroidNinjaLauncher};
 import {run} from './build-source.mjs';
 import {buildPython} from './python-build-tools.mjs';
 import {verifyAndroidJavaConverterInput} from './build-android-java-converter.mjs';
@@ -17,12 +19,6 @@ const root=path.resolve(import.meta.dirname,'..');
 const read=(command,args,options={})=>execFileSync(command,args,{maxBuffer:Infinity,encoding:'utf8',...options}).trim();
 const javaSources=directory=>fs.readdirSync(directory,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?javaSources(path.join(directory,entry.name)):entry.isFile()&&entry.name.endsWith('.java')?[path.join(directory,entry.name)]:[]).sort();
 
-/** Forward declared Ninja invocations with bounded compiler concurrency. */
-export function writeAndroidNinjaLauncher({output,ninja}){
- if(!path.isAbsolute(output||'')||fs.existsSync(output)||!path.isAbsolute(ninja||'')||!fs.statSync(ninja).isFile())throw Error('The Android Ninja launcher requires a new absolute path and the declared Ninja executable.');
- const source='#!'+process.execPath+'\nimport {spawnSync} from "node:child_process";\nconst result=spawnSync('+JSON.stringify(ninja)+',["-j2",...process.argv.slice(2)],{stdio:"inherit"});\nif(result.error)throw result.error;process.exit(result.status??1);\n';
- fs.writeFileSync(output,source,{flag:'wx',mode:0o755});return output;
-}
 
 /** Build the complete common/JVM supplier from declared source and input groups. */
 export async function buildAndroidCommonInput({version,output,work,angle,codecs,aconfig,blueprint,platformPackages,java,javaFramework}){
@@ -64,5 +60,5 @@ export async function buildAndroidCommonInput({version,output,work,angle,codecs,
  run(process.execPath,[path.join(producer,recipe.buildEntry),'--inputs',inputFile],{env:{...buildEnvironment,PATH:path.dirname(python)+path.delimiter+process.env.PATH,CARGO_BUILD_JOBS:'2'}});
  const packaged=packageAndroidCommon({build,version,sourceRevision:androidSource().revision,output});
  return {...packaged,build,buildWork,inputs:options,sources,tools,sdl:publisher.sdl,codecs,buildTools:publisher.buildTools,
-  arm32Work:path.join(buildWork,'build/arm32'),arm32Inputs:{importsDirectory:path.join(buildWork,'build/arm32/imports'),syscalls:path.join(buildWork,'build/arm32/syscalls'),format:path.join(buildWork,'build/arm32/format'),ndkHeaders:options['ndk-headers']},foundationHost:path.join(buildWork,'build/keystore/foundation/libkeymint-soft-host.a')};
+  arm32Work:path.join(buildWork,'build/arm32'),arm32Inputs:{importsDirectory:path.join(buildWork,'build/arm32/imports'),syscalls:path.join(buildWork,'build/arm32/syscalls'),format:path.join(buildWork,'build/arm32/format'),ndkHeaders:options['ndk-headers']}};
 }

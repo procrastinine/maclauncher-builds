@@ -11,17 +11,30 @@ const root=path.resolve(import.meta.dirname,'..');
 const read=(command,args,options={})=>execFileSync(command,args,{maxBuffer:Infinity,encoding:'utf8',...options}).trim();
 function extractZip(archive,output){fs.mkdirSync(output,{recursive:true});run('/usr/bin/unzip',['-q',archive,'-d',output]);}
 
-/** Acquire the pinned Android compiler and original image inputs for one AIM source profile. Each archive is
- *  a build input the input step fetched, read in place from the shared build-input cache. */
-export async function prepareAndroidBuildInputs({source,work,image}){
- if(!path.isAbsolute(source||'')||!path.isAbsolute(work||'')||fs.existsSync(work))throw Error('Android build inputs require an absolute source and a new absolute work directory.');
+/** Forward declared Ninja invocations with bounded compiler concurrency. */
+export function writeAndroidNinjaLauncher({output,ninja}){
+ if(!path.isAbsolute(output||'')||fs.existsSync(output)||!path.isAbsolute(ninja||'')||!fs.statSync(ninja).isFile())throw Error('The Android Ninja launcher requires a new absolute path and the declared Ninja executable.');
+ const source='#!'+process.execPath+'\nimport {spawnSync} from "node:child_process";\nconst result=spawnSync('+JSON.stringify(ninja)+',["-j2",...process.argv.slice(2)],{stdio:"inherit"});\nif(result.error)throw result.error;process.exit(result.status??1);\n';
+ fs.writeFileSync(output,source,{flag:'wx',mode:0o755});return output;
+}
+
+/** Prepare the same NDK for standalone guest libraries and the complete runtime. */
+export async function prepareAndroidNdk({work,sdk}){
  const inputs=JSON.parse(fs.readFileSync(path.join(root,'producers/android-inputs/aim.json')));
- const sdk=path.join(work,'sdk');fs.mkdirSync(work,{recursive:true});
- fs.mkdirSync(path.join(source,'_build'),{recursive:true});
  const ndk=await buildInput(inputs.ndk);extractZip(ndk,path.join(work,'ndk'));
  const ndkRoot=path.join(work,'ndk',inputs.ndk.directory),properties=fs.readFileSync(path.join(ndkRoot,'source.properties'),'utf8');
  if(!new RegExp('^Pkg.Revision\\s*=\\s*'+inputs.ndk.version.replaceAll('.','\\.')+'\\s*$','m').test(properties))throw Error('The downloaded Android NDK has a different version.');
  const ndkTarget=path.join(sdk,'ndk',inputs.ndk.version);fs.mkdirSync(path.dirname(ndkTarget),{recursive:true});fs.renameSync(ndkRoot,ndkTarget);
+ return ndkTarget;
+}
+
+/** Acquire the pinned Android compiler and original image inputs for one AIM source profile. Each archive is
+ *  a build input the input step fetched, read in place from the shared build-input cache. */
+export async function prepareAndroidBuildInputs({source,work,image}){
+ if(!path.isAbsolute(source||'')||!path.isAbsolute(work||'')||fs.existsSync(work))throw Error('Android build inputs require an absolute source and a new absolute work directory.');
+ const sdk=path.join(work,'sdk');fs.mkdirSync(work,{recursive:true});
+ fs.mkdirSync(path.join(source,'_build'),{recursive:true});
+ await prepareAndroidNdk({work,sdk});
  const javaLock=path.join(source,'upstream/java-toolchain.lock');
  const buildTools=await buildInput({url:lockValue(javaLock,'BUILD_TOOLS_URL'),sha256:lockValue(javaLock,'BUILD_TOOLS_SHA256')});
  extractZip(buildTools,path.join(work,'build-tools'));

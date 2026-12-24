@@ -251,9 +251,11 @@ The producer prepares the original AIM source with mutable code enabled and pass
 
 ### Catalogs and images
 
-The `android` catalog contains the shared framework and JVM runtime. Its ART inputs are delivered through the `android-art-elf`, `android-art-ffi`, `android-art-java` and `android-art-image-extractor` packages. The native runtime, the ART producers and the ART package assembly are part of the MacLauncher Android source project.
+The `android` catalog contains the shared framework and JVM runtime. Its ART inputs are delivered through the `android-art-elf`, `android-art-ffi`, `android-art-hwui`, `android-art-java` and `android-art-image-extractor` packages. The native runtime, the ART producers and the ART package assembly are part of the MacLauncher Android source project.
 
 The Android runtime packages do not contain the Android system image; MacLauncher downloads Google's original image separately. MacLauncher's [Android](https://github.com/procrastinine/maclauncher/blob/master/docs/game-types/ANDROID.md) page describes how games use the runtime.
+
+The Android build reuses the signed `android-art-hwui` library and guest headers across host and Java changes. The input records the graphics source tree, build recipe, tool versions and verified Android image manifests. A change to these inputs requires a new HWUI package. The downloadable runtime contains the library and needs no separate graphics installation.
 
 The source project records its upstream checkouts and build prerequisites. Android images, toolchains and portable dependency artifacts are separate inputs and are not in its Git history. Framework and image updates stay on Android 16 (API 36).
 

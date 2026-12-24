@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url';
 import {sha} from './helper-package.mjs';
 import {checkoutSource,run} from './build-source.mjs';
 import {prepareArtJavaProducer} from './android-art-java-stage.mjs';
-import {buildArtHwui} from './build-android-art-hwui.mjs';
+import {readArtHwuiInput} from './android-art-hwui-input.mjs';
 import {prepareArtGuestInputs} from './android-art-guest-inputs.mjs';
 import {rustEnvironment} from './rust-build.mjs';
 import {readArtFfiInput} from './android-art-ffi-input.mjs';
@@ -51,7 +51,7 @@ export function artSupplierBuildEnvironment({work,target,sdk,python,env=process.
 }
 
 /** Build the complete existing ART supplier from source-built common and ELF inputs. */
-export async function buildAndroidArtSupplier({common,elf,ffiInput,artJava,output,work}){
+export async function buildAndroidArtSupplier({common,elf,hwuiInput,ffiInput,artJava,output,work}){
  if(process.platform!=='darwin'||process.arch!=='arm64'||[output,work].some(value=>!path.isAbsolute(value||'')||fs.existsSync(value))||!common?.tools||!elf?.build)throw Error('The ART supplier requires source-built common/ELF results and new absolute output/work paths on Apple Silicon macOS.');
  const android=path.join(root,androidSource().directory);
  const sourceProfile=JSON.parse(fs.readFileSync(path.join(android,'src/modules/android/art/supplier.json'))),inputsProfile=JSON.parse(fs.readFileSync(path.join(root,'producers/android-inputs/aim.json')));
@@ -77,7 +77,7 @@ export async function buildAndroidArtSupplier({common,elf,ffiInput,artJava,outpu
  const halRoot=path.join(work,'hal'),halManifests=path.join(work,'hal-manifests');fs.mkdirSync(halRoot);fs.mkdirSync(halManifests);
  for(const name of profile.halFiles)fs.copyFileSync(file(path.join(target,'aarch64-linux-android/android',name),'original HAL '+name),path.join(halRoot,name));
  for(const relative of profile.halManifests)fs.copyFileSync(file(path.join(aim,relative),'original HAL manifest'),path.join(halManifests,path.basename(relative)));
- const hwui=await buildArtHwui({common,image,ndk,work:path.join(work,'hwui')});
+ const hwui=await readArtHwuiInput({common,payload:hwuiInput,work:path.join(work,'hwui')});
  const guest=await prepareArtGuestInputs({common,hwui,image,ndk,work:path.join(work,'guest-inputs')});
  const libffi=checkoutSource({repository:sourceProfile.sources.libffi.url,revision:sourceRevision(sourceProfile.sources.libffi),destination:path.join(work,'libffi')});
  const {arm32BuildProducts}=await original(producer,'native/arm32/components.mjs');
@@ -95,7 +95,7 @@ export async function buildAndroidArtSupplier({common,elf,ffiInput,artJava,outpu
  const manifest=await buildArt({output,host:{aim,klepton:common.sources.klepton,sdl:common.sdl,jni:common.tools.jdk,ninja:common.tools.ninja,python:common.tools.python,env},
   runner:{aim,unicorn,jobs:2,env},guest:{...guest,libraryDirectories},sensors:rustGuest,composer:rustGuest,graphics:rustGuest,
   nativeBridge:{ndk,ffi,imports,ninja:common.tools.ninja,python:common.tools.python,bionicSource:common.sources['bionic-source'],artSource:common.sources['art-source'],image:image.root,arm32},java,
-  inputs:{image:image.root,art:elf.art,linuxTranslate:file(path.join(elf.build.target,'release/linux-translate'),'original source-built image translator'),halRoot,halManifests,vendorManifest:file(path.join(aim,'image/vendor/etc/vintf/manifest.xml'),'original derived vendor manifest'),hwuiLibrary:hwui.path},
+  inputs:{image:image.root,art:elf.art,linuxTranslate:file(path.join(elf.build.target,'release/linux-translate'),'original source-built image translator'),halRoot,halManifests,vendorManifest:file(path.join(aim,'image/vendor/etc/vintf/manifest.xml'),'original derived vendor manifest'),hwuiLibrary:hwui.path,licenses:path.join(hwuiInput,'licenses')},
   bootClasspath:profile.bootClasspath,includeImage:false,originalImage});
  const sourceArchiveInputs={sources:{source:elf.build.checkout,klepton:common.sources.klepton,glesHeaders,aosp:path.join(elf.build.fetched,'aosp'),xsdc:path.join(elf.build.fetched,'xsdc')},unicorn,
   sourceCheckouts:{'aosp-native':common.sources['native-source'],'aosp-bionic':common.sources['bionic-source'],'aosp-art':common.sources['art-source'],libffi,dynarmic:common.sources['dynarmic-source']},
