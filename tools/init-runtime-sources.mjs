@@ -71,21 +71,27 @@ export function initializeGitlinks({paths,directory,run,allowRecursive=false,sta
  return initialized;
 }
 export function initializeToolSources({directory=root,run=runGit}={}){return initializeGitlinks({paths:toolPaths(directory),directory,run});}
-/** Sources the planner reads to describe every package: each gitlink, at any depth, holding a file a
- * project names by path (an entry, a source record file or an archive pin file), and the app with its
- * declared nested gitlinks when any project reads the app. */
-export function initializeMetadataSources({directory=root,run=runGit,state=sourceState()}={}){
- const projects=registry(directory),appProjects=projects.filter(readsApp);
- const named=projects.flatMap(project=>[...(project.producer?.entries||[]),...(project.upstreams||[]).flatMap(upstream=>typeof upstream.pin?.file==='string'?[upstream.pin.file]:typeof upstream.pin?.gitlink==='string'?[upstream.pin.gitlink]:[]),
-  ...(project.build?require('../lib/projects.mjs').buildRecords(project):[]).flatMap(build=>(build.archives||[]).map(pin=>pin.file))]);
+const buildInputFiles=build=>[...(build.archives||[]),...(build.locks||[])].map(pin=>pin.file);
+/** A file can live inside a nested source checkout even when no symlink points to it. */
+function initializeFileSources({named,directory,run,state,extra=[]}){
  // A gitlink pin inside a gitlink (Mesa in the KosmicKrisp source) needs the containing checkout, not its own.
  const holding=(superproject,prefix)=>gitlinks(superproject,run,state).map(link=>prefix+link).filter(link=>named.some(name=>name.startsWith(link+'/')));
  const initialized=[];
  // A gitlink inside an initialized gitlink is listed from that checkout, one level at a time.
  for(let level=holding(directory,''),first=true;level.length||first;first=false){
-  initialized.push(...initializeGitlinks({paths:[...(first&&appProjects.length?toolPaths(directory):[]),...level],directory,run,state}));
+  initialized.push(...initializeGitlinks({paths:[...(first?extra:[]),...level],directory,run,state}));
   level=level.flatMap(link=>holding(path.join(directory,link),link+'/'));
  }
+ return initialized;
+}
+/** Sources the planner reads to describe every package: each gitlink, at any depth, holding a file a
+ * project names by path (an entry, a source record file or a build input), and the app with its
+ * declared nested gitlinks when any project reads the app. */
+export function initializeMetadataSources({directory=root,run=runGit,state=sourceState()}={}){
+ const projects=registry(directory),appProjects=projects.filter(readsApp);
+ const named=projects.flatMap(project=>[...(project.producer?.entries||[]),...(project.upstreams||[]).flatMap(upstream=>typeof upstream.pin?.file==='string'?[upstream.pin.file]:typeof upstream.pin?.gitlink==='string'?[upstream.pin.gitlink]:[]),
+  ...(project.build?require('../lib/projects.mjs').buildRecords(project):[]).flatMap(buildInputFiles)]);
+ const initialized=initializeFileSources({named,directory,run,state,extra:appProjects.length?toolPaths(directory):[]});
  return [...initialized,...initializeGitlinks({paths:nestedAppPaths(appProjects,directory),directory,run,state})];
 }
 /** Sources npm test reads: the planner's sources, every pinned source repository and the
@@ -97,8 +103,8 @@ export function initializeCheckSources({directory=root,run=runGit}={}){
  return [...initialized,...initializeGitlinks({paths:[...new Set(linked)],directory,run,state})];
 }
 /** One build initializes only its declared sources: its build submodules with the gitlinks their
- * own symlinks point into, and, when it declares app-source.json, the app and the app gitlinks its
- * declared app files lie in. */
+ * own symlinks point into, the checkouts holding archive pins and lock files, and, when it
+ * declares app-source.json, the app and the app gitlinks its declared files lie in. */
 export function initializeSources({project:id,version,directory=root,run=runGit}){
  const {resolveProject,buildRecord}=require('../lib/projects.mjs'),project=resolveProject(id,directory,{resolvePins:false}),build=buildRecord(project,version);
  // Recursion applies only to the build's own sources; the app and its gitlinks are never recursive.
@@ -108,7 +114,9 @@ export function initializeSources({project:id,version,directory=root,run=runGit}
  // A declared source's symlink into one of its own gitlinks (a helper or pinned shared source)
  // reads that gitlink's file, so the gitlink is a source of the build too.
  const linked=declared.filter(row=>!row.recursive).flatMap(row=>symlinkedGitlinks(path.join(directory,row.path),run).map(link=>row.path+'/'+link));
- return {project:id,version:build.version,initialized:[...app,...declared,...initializeGitlinks({paths:[...new Set(linked)],directory,run,state})]};
+ const linkedSources=initializeGitlinks({paths:[...new Set(linked)],directory,run,state});
+ const inputs=initializeFileSources({named:buildInputFiles(build),directory,run,state});
+ return {project:id,version:build.version,initialized:[...app,...declared,...linkedSources,...inputs]};
 }
 /** The one source preparation entry for every job: no arguments for the
  * publication and index tools, --metadata for planning, --checks for npm test,
