@@ -77,3 +77,6 @@ anyps5-fex=MCLv16
 reshade=0.3.16
 maclauncher-kosmickrisp=27.0.0-devel-MCLv17
 vulkan-kosmickrisp-gles32=27.0.0-devel-MCLv11
+android-java-converter=MCLv10
+android-java-framework=16.0.0-MCLv9
+android-art-java=0.1.7
